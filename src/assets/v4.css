@@ -27,6 +27,9 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 .v4-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
 .v4-link:hover { background: #ffdc8c; }
+.v4-btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.v4-btn-link:hover { background: #ffdc8c; }
+.v4-btn-link:disabled { opacity: .4; cursor: default; background: none; }
 
 .v4-spec { width: 100%; border-collapse: collapse; font-size: 15px; }
 .v4-spec th, .v4-spec td { border-top: 1px solid #b4b4b4; padding: 14px 16px; text-align: left; vertical-align: top; line-height: 1.7; }

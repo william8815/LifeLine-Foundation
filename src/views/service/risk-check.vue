@@ -1,9 +1,10 @@
 <script setup>
 import { ref, computed, nextTick } from 'vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4Label from '@/components/v4/V4Label.vue'
 
 const { t } = useI18n()
 
@@ -57,7 +58,7 @@ const riskMessage = computed(() => {
         t('service_risk_check.result.low_risk_q1'),
         t('service_risk_check.result.low_risk_q2')
       ],
-      color: 'text-green-600'
+      color: 'text-foundation-blue'
     }
   } else if (count === 3 || count === 4) {
     return {
@@ -69,14 +70,32 @@ const riskMessage = computed(() => {
     return {
       title: t('service_risk_check.result.high_risk_title'),
       content: t('service_risk_check.result.high_risk_content'),
-      color: 'text-red-600'
+      color: 'text-foundation-orange',
+      urgent: true
     }
   }
 })
 
+// 一次一題：目前題號（0–8）
+const current = ref(0)
+const progress = computed(() =>
+  questions.value.map((_, i) => ({ no: String(i + 1).padStart(2, '0'), done: showResult.value || i < current.value }))
+)
 const clearForm = () => {
   answers.value = new Array(9).fill('no')
   showResult.value = false
+  current.value = 0
+}
+const answer = (value) => {
+  answers.value[current.value] = value
+  if (current.value === questions.value.length - 1) {
+    submitForm()
+  } else {
+    current.value++
+  }
+}
+const prev = () => {
+  if (current.value > 0) current.value--
 }
 
 const submitForm = async () => {
@@ -91,208 +110,104 @@ const submitForm = async () => {
 </script>
 
 <template>
-  <div class="bg-gray-50 min-h-screen pb-32">
-    <PageHeader 
-      :title="t('service_risk_check.page_header.title')" 
-      :subtitle="t('service_risk_check.page_header.subtitle')"
-    />
+  <div class="v4-page">
+    <V4Guides />
+    <section class="relative z-[1]" :aria-label="t('service_risk_check.v4.label')">
+      <V4CrossRow />
+      <div class="v4-grid min-h-[640px] lg:min-h-[860px]">
+        <div class="v4-paper col-[2/3] flex flex-col gap-4 pt-5 md:col-[2/7] md:pt-11 lg:col-[2/3] lg:px-6">
+          <V4Label index="02" :text="t('service_risk_check.v4.label')" />
+          <h1 class="m-0 font-serif text-[22px] font-black leading-[1.4] lg:text-[27px]">
+            {{ t('service_risk_check.v4.title_1') }}<br class="hidden lg:block" />{{ t('service_risk_check.v4.title_2') }}<br class="hidden lg:block" />{{ t('service_risk_check.v4.title_3') }}
+          </h1>
+          <p class="m-0 hidden text-[15px] leading-[1.85] md:block">{{ t('service_risk_check.v4.desc') }}</p>
+          <p class="v4-mono m-0 hidden text-xs leading-[1.8] lg:block">{{ t('service_risk_check.v4.note_1') }}<br />{{ t('service_risk_check.v4.note_2') }}</p>
+        </div>
 
-    <main class="container mx-auto px-4 md:px-6 -mt-10 md:-mt-20 relative z-30">
-      <div class="max-w-5xl mx-auto space-y-12">
-        
-        <!-- Intro Card -->
-        <section class="bg-white rounded-[40px] p-10 md:p-16 shadow-premium border border-gray-100 overflow-hidden relative">
-          <div class="relative z-10">
-            <h2 class="text-3xl font-black text-foundation-blue mb-8 italic flex items-center">
-              <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-              {{ t('service_risk_check.intro.title') }}
+        <div class="col-[2/3] pb-10 pt-6 md:col-[2/7] md:pb-16 lg:col-[3/8] lg:pl-6 lg:pr-[5%] lg:pt-11">
+          <!-- 作答中 -->
+          <div v-if="!showResult" class="v4-paper flex flex-col gap-6 md:gap-10">
+            <div class="flex flex-col gap-2.5">
+              <span class="v4-mono text-xs md:text-[13px]">Q {{ String(current + 1).padStart(2, '0') }} / 09</span>
+              <div aria-hidden="true" class="flex border-l border-foundation-blue">
+                <span v-for="b in progress" :key="b.no" class="flex flex-1 flex-col gap-1.5 border-r border-foundation-blue">
+                  <span class="h-3 md:h-3.5" :class="b.done ? 'bg-foundation-beige' : ''" />
+                  <span class="v4-mono hidden pl-1.5 text-[11px] md:block">{{ b.no }}</span>
+                </span>
+              </div>
+            </div>
+            <h2 aria-live="polite" class="m-0 min-h-[4.2em] font-serif text-[28px] font-black leading-[1.4] md:min-h-[2.6em] md:text-[40px] md:leading-[1.3] lg:text-[52px]">
+              {{ questions[current] }}
             </h2>
-            <div class="space-y-6 text-gray-500 text-lg md:text-xl font-medium leading-relaxed italic">
-              <p>{{ t('service_risk_check.intro.paragraph1') }}</p>
-              <p>{{ t('service_risk_check.intro.paragraph2') }}</p>
+            <div role="group" :aria-label="t('service_risk_check.v4.answer_group')" class="flex">
+              <button
+                v-for="(opt, i) in ['yes', 'no']"
+                :key="opt"
+                type="button"
+                class="flex h-[112px] flex-1 cursor-pointer items-center justify-between border border-foundation-blue bg-paper px-5 text-foundation-blue hover:bg-foundation-beige md:h-[148px] md:px-8"
+                :class="i === 1 ? '-ml-px' : ''"
+                :aria-label="t('service_risk_check.v4.' + opt)"
+                @click="answer(opt)"
+              >
+                <span class="v4-mono text-xs md:text-[13px]">{{ i === 0 ? 'A' : 'B' }}</span>
+                <span class="font-serif text-[48px] font-black leading-none md:text-[72px]">{{ t('service_risk_check.v4.' + opt) }}</span>
+                <span aria-hidden="true" class="hidden text-[28px] md:inline">→</span>
+              </button>
+            </div>
+            <div class="flex justify-between border-t border-foundation-gray pt-2 md:pt-3">
+              <button type="button" class="v4-btn-link" :disabled="current === 0" @click="prev">{{ t('service_risk_check.v4.prev') }}</button>
+              <button type="button" class="v4-btn-link" @click="clearForm">{{ t('service_risk_check.v4.reset') }}</button>
+            </div>
+            <p class="v4-mono m-0 text-[11px] leading-[1.8] lg:hidden">{{ t('service_risk_check.v4.note_1') }}　{{ t('service_risk_check.v4.note_2') }}</p>
+          </div>
+
+          <!-- 結果 -->
+          <div v-else ref="resultRef" data-testid="risk-result" class="v4-paper flex flex-col gap-5 md:gap-8" aria-live="polite">
+            <span class="v4-mono text-xs md:text-[13px]">RESULT — {{ t('service_risk_check.v4.result_label') }}</span>
+            <div class="flex flex-col gap-5 md:flex-row md:flex-wrap md:items-end md:gap-12">
+              <b class="font-serif text-[112px] font-black leading-[.9] md:text-[168px]">{{ riskPercentage }}<span class="text-[40px] md:text-[56px]">%</span></b>
+              <span class="flex flex-col gap-2.5 md:pb-2">
+                <span class="v4-mono text-xs md:text-[13px]">{{ t('service_risk_check.v4.risk_index') }} · {{ t('service_risk_check.v4.yes_count', { n: yesCount }) }}</span>
+                <span class="flex items-center gap-3 self-start">
+                  <span aria-hidden="true" class="h-3 w-3 shrink-0 bg-current md:h-4 md:w-4" :class="riskMessage.color" />
+                  <b class="bg-foundation-beige px-[.1em] font-serif text-[32px] font-black leading-[1.25] md:text-[48px] md:leading-[1.2]">{{ riskMessage.title }}</b>
+                </span>
+              </span>
+            </div>
+            <div aria-hidden="true" class="relative h-11 md:h-14">
+              <div class="absolute left-0 right-0 top-4 h-px bg-foundation-blue md:top-5" />
+              <div v-for="pos in ['0%', '33.33%', '55.55%', '100%']" :key="pos" class="absolute top-3.5 hidden h-[13px] w-px bg-foundation-blue md:block" :style="{ left: pos }" />
+              <div class="absolute left-0 top-3.5 h-[5px] bg-foundation-lightblue md:top-[18px]" :style="{ width: riskPercentage + '%' }" />
+              <div class="absolute top-1.5 -ml-1.5 h-[11px] w-[11px] bg-foundation-blue md:top-2 md:h-[13px] md:w-[13px]" :style="{ left: riskPercentage + '%' }" />
+              <span class="v4-mono absolute left-0 top-[26px] text-[11px] md:top-[34px] md:text-xs"><span class="hidden md:inline">0 · </span>{{ t('service_risk_check.v4.scale_low') }}</span>
+              <span class="v4-mono absolute left-[33.33%] top-[26px] ml-1.5 text-[11px] md:top-[34px] md:text-xs"><span class="hidden md:inline">3 · </span>{{ t('service_risk_check.v4.scale_mid') }}</span>
+              <span class="v4-mono absolute left-[55.55%] top-[26px] ml-1.5 text-[11px] md:top-[34px] md:text-xs"><span class="hidden md:inline">5 · </span>{{ t('service_risk_check.v4.scale_high') }}</span>
+              <span class="v4-mono absolute right-0 top-[34px] hidden text-xs md:block">9</span>
+            </div>
+            <p class="m-0 max-w-[46em] text-base leading-[1.9] md:text-[19px]">{{ riskMessage.content }}</p>
+            <div v-if="riskMessage.followUp" class="grid border border-foundation-blue md:grid-cols-2">
+              <div v-for="(q, i) in riskMessage.followUp" :key="i" class="flex flex-col gap-2 px-4 py-3.5 md:px-6 md:py-5" :class="i === 1 ? 'border-t border-foundation-blue md:border-l md:border-t-0' : ''">
+                <span class="v4-mono hidden text-xs md:block">Q-{{ i === 0 ? 'A' : 'B' }}</span>
+                <span class="font-serif text-lg font-bold leading-[1.6] md:text-[22px]">{{ q }}</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:gap-0">
+              <RouterLink to="/service-emergency" class="flex h-14 items-center justify-between gap-3 bg-foundation-blue px-5 text-[17px] font-bold text-white no-underline hover:bg-[#1a3895] md:h-16 md:px-7 md:text-[19px]">
+                {{ t('service_risk_check.v4.emergency_cta') }} <span aria-hidden="true">→</span>
+              </RouterLink>
+              <a v-if="riskMessage.urgent" href="tel:0287585858" class="flex h-14 items-center bg-foundation-orange px-5 text-[19px] font-bold text-white no-underline hover:bg-[#d45f00] md:h-16 md:px-7">
+                {{ t('service_risk_check.v4.call') }}
+              </a>
+              <button type="button" class="v4-btn-link self-start md:ml-7 md:self-auto" @click="clearForm">{{ t('service_risk_check.v4.retry') }}</button>
             </div>
           </div>
-          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-foundation-blue/5 rounded-full blur-3xl"></div>
-        </section>
-
-        <!-- Survey Table Section -->
-        <section class="bg-white rounded-[40px] shadow-premium border border-gray-100 overflow-hidden">
-          <div class="p-8 md:p-12 border-b border-gray-50">
-             <h3 class="text-2xl font-black text-foundation-blue italic">{{ t('service_risk_check.survey.instruction') }}</h3>
-          </div>
-          
-          <div class="overflow-x-auto">
-            <table class="w-full text-left">
-              <thead>
-                <tr class="bg-foundation-blue text-xs md:text-sm">
-                  <th class="px-4 md:px-8 py-4 md:py-6 font-black text-white uppercase tracking-widest">{{ t('service_risk_check.survey.header_item') }}</th>
-                  <th class="px-2 md:px-8 py-4 md:py-6 font-black text-white uppercase tracking-widest text-center w-20 md:w-32">{{ t('service_risk_check.survey.header_yes') }}</th>
-                  <th class="px-2 md:px-8 py-4 md:py-6 font-black text-white uppercase tracking-widest text-center w-20 md:w-32">{{ t('service_risk_check.survey.header_no') }}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-50">
-                <tr v-for="(q, idx) in questions" :key="idx" class="group hover:bg-foundation-blue/10 transition-colors">
-                  <td class="px-4 py-6 transition-colors">
-                    <div class="flex items-center gap-3 md:gap-6">
-                       <span class="text-foundation-blue font-black text-base md:text-xl italic group-hover:scale-110 transition-transform shrink-0">{{ String(idx + 1).padStart(2, '0') }}</span>
-                       <span class="text-gray-600 font-bold text-sm md:text-lg leading-relaxed group-hover:text-foundation-blue transition-colors">{{ q }}</span>
-                    </div>
-                  </td>
-                  <td class="px-2 py-6 text-center ">
-                    <label class="relative inline-flex items-center cursor-pointer group/radio">
-                      <input 
-                        type="radio" 
-                        :name="'q' + idx" 
-                        value="yes" 
-                        v-model="answers[idx]" 
-                        class="peer sr-only"
-                      >
-                      <div class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-gray-200 bg-white peer-checked:border-foundation-blue 
-                        shadow-sm peer-checked:shadow-foundation-blue/30 transition-all duration-300 relative
-                        after:content-[''] after:absolute after:inset-1.5 md:after:inset-2 after:bg-foundation-blue after:rounded-full after:scale-0 
-                        peer-checked:after:scale-100 after:transition-transform after:duration-300
-                        group-hover/radio:border-foundation-lightblue">
-                      </div>
-                    </label>
-                  </td>
-                  <td class="px-2 py-6 text-center ">
-                    <label class="relative inline-flex items-center cursor-pointer group/radio">
-                      <input 
-                        type="radio" 
-                        :name="'q' + idx" 
-                        value="no" 
-                        v-model="answers[idx]" 
-                        class="peer sr-only"
-                      >
-                      <div class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-gray-200 bg-white peer-checked:border-foundation-blue 
-                        shadow-sm peer-checked:shadow-foundation-blue/30 transition-all duration-300 relative
-                        after:content-[''] after:absolute after:inset-1.5 md:after:inset-2 after:bg-foundation-blue after:rounded-full after:scale-0 
-                        peer-checked:after:scale-100 after:transition-transform after:duration-300
-                        group-hover/radio:border-foundation-lightblue">
-                      </div>
-                    </label>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="p-6 md:p-10 flex flex-col md:flex-row justify-center md:justify-end gap-4 md:gap-6">
-             <button 
-               @click="clearForm"
-               class="w-full md:w-auto px-8 py-4 bg-gray-100 text-gray-500 rounded-3xl font-black text-base md:text-lg hover:bg-gray-200 transition-all active:scale-95"
-             >
-                {{ t('service_risk_check.survey.clear_button') }}
-             </button>
-             <button 
-               @click="submitForm"
-               class="w-full md:w-auto px-8 py-4 bg-foundation-blue text-white rounded-3xl font-black text-base md:text-lg shadow-xl shadow-foundation-blue/20 hover:scale-105 transition-all active:scale-95"
-             >
-                {{ t('service_risk_check.survey.submit_button') }}
-             </button>
-          </div>
-        </section>
-
-        <!-- Result Section -->
-        <transition name="fade-slide">
-          <section ref="resultRef" v-if="showResult" class="bg-white rounded-[40px] p-10 md:p-20 shadow-premium border border-gray-100 overflow-hidden relative">
-             <div class="max-w-3xl mx-auto space-y-16 relative z-10">
-                <div class="text-center space-y-4">
-                   <h2 class="text-3xl font-black text-foundation-blue italic">{{ t('service_risk_check.result.title') }}</h2>
-                   <p class="text-gray-400 font-medium">{{ t('service_risk_check.result.subtitle') }}</p>
-                </div>
-
-                <!-- Percentage Box -->
-                <div class="text-center space-y-2 md:space-y-4">
-                   <p class="text-xs md:text-sm font-black text-gray-400 uppercase tracking-widest">{{ t('service_risk_check.result.risk_index') }}</p>
-                   <div class="flex items-baseline justify-center space-x-2">
-                      <span class="text-7xl md:text-9xl font-black italic tracking-tighter" :class="riskMessage.color">{{ riskPercentage }}</span>
-                      <span class="text-2xl md:text-3xl font-black text-gray-300">%</span>
-                   </div>
-                </div>
-
-                <!-- Gradient Scale -->
-                <div class="space-y-4">
-                   <div class="flex justify-between text-[10px] font-black uppercase text-gray-300 tracking-widest">
-                      <span>{{ t('service_risk_check.result.low_risk_label') }}</span>
-                      <span>{{ t('service_risk_check.result.high_risk_label') }}</span>
-                   </div>
-                   <div class="h-6 w-full bg-gray-100 rounded-full relative overflow-hidden">
-                      <!-- Colors Background -->
-                      <div class="absolute inset-0 bg-gradient-to-r from-green-500 via-yellow-400 via-orange-500 to-red-600"></div>
-                      <!-- Overlay Cover -->
-                      <div 
-                        class="absolute inset-0 bg-gray-100 transition-all duration-1000 ease-out" 
-                        :style="{ transform: `translateX(${riskPercentage}%)` }"
-                      ></div>
-                   </div>
-                   <div class="grid grid-cols-4 text-center text-[10px] font-bold text-gray-400 pt-2">
-                      <span>0% - 25%</span>
-                      <span>25% - 50%</span>
-                      <span>50% - 75%</span>
-                      <span>75% - 100%</span>
-                   </div>
-                </div>
-
-                <!-- Advice Content -->
-                <div class="pt-10 border-t border-gray-50 text-center space-y-6 md:space-y-8">
-                   <h4 class="text-3xl md:text-5xl font-black italic tracking-tighter" :class="riskMessage.color">
-                      {{ riskMessage.title }}
-                   </h4>
-                   <p class="text-gray-500 text-base md:text-xl font-medium leading-relaxed md:leading-[2] italic max-w-2xl mx-auto">
-                      {{ riskMessage.content }}
-                   </p>
-                   
-                   <div v-if="riskMessage.followUp" class="space-y-4 bg-gray-50 p-10 rounded-[40px] text-left max-w-2xl mx-auto border border-gray-100">
-                      <div v-for="(q, i) in riskMessage.followUp" :key="i" class="flex gap-4">
-                         <span class="w-8 h-8 rounded-xl bg-foundation-blue/10 text-foundation-blue flex items-center justify-center font-black shrink-0">{{ i + 1 }}</span>
-                         <p class="text-gray-600 font-bold leading-relaxed">{{ q }}</p>
-                      </div>
-                   </div>
-
-                   <div class="pt-10">
-                      <RouterLink to="/service-emergency" class="inline-flex items-center space-x-4 px-12 py-5 bg-foundation-blue text-white rounded-[24px] font-black shadow-xl hover:scale-105 transition-all">
-                         <span>{{ t('service_risk_check.result.cta_button') }}</span>
-                         <Icon name="arrowForward" class="w-6 h-6" />
-                      </RouterLink>
-                   </div>
-                </div>
-             </div>
-
-             <!-- Background Decoration -->
-             <div class="absolute -top-40 -left-40 w-96 h-96 bg-foundation-blue/5 rounded-full blur-[100px]"></div>
-             <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full blur-[100px]" :class="riskMessage.color.replace('text', 'bg') + '/5'"></div>
-          </section>
-        </transition>
-
+        </div>
       </div>
-    </main>
+    </section>
+
+    <!-- 手機底部撥打列 -->
+    <nav data-testid="risk-call-bar" :aria-label="t('common.v4.call_now')" class="sticky bottom-0 z-[6] flex h-16 border-t border-foundation-gray bg-paper md:hidden">
+      <a href="tel:0287585858" class="flex flex-1 items-center justify-center bg-foundation-orange text-[19px] font-bold text-white no-underline">{{ t('service_risk_check.v4.mobile_call') }}</a>
+    </nav>
   </div>
 </template>
-
-<style scoped>
-.shadow-premium {
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.04);
-}
-
-/* Transitions */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translateY(40px);
-}
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translateY(-40px);
-}
-
-/* Chrome, Safari, Edge, Opera */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-</style>
