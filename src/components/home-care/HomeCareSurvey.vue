@@ -1,8 +1,14 @@
 <script setup>
 import { ref, reactive, nextTick, computed, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
-const { t, locale } = useI18n()
+const { t, tm, rt, locale } = useI18n()
+// v4 版面用：左側步驟軌（surveyStep 2／3 同屬第 2 步；第 4 步含加盟意願與聯絡方式兩段）
+const rail = computed(() => tm('service_home_care.v4.rail').map((r) => rt(r)))
+const railState = (i) => {
+  const now = { 1: [0], 2: [1], 3: [1], 4: [2, 3], 5: [] }[surveyStep.value]
+  if (now.includes(i)) return 'current'
+  return surveyStep.value === 5 || i < now[0] ? 'done' : 'todo'
+}
 const isZh_TW = computed(() => locale.value === 'zh-TW')
 
 // Survey Options
@@ -494,578 +500,287 @@ watch(()=> surveyData.userInfo.city, (data)=> {
 </script>
 
 <template>
-  <div data-testid="home-care-survey">
-              <div class="space-y-12 animate-fade-in">
-                <div class="max-w-3xl">
-                  <h2 class="text-3xl md:text-5xl font-black text-foundation-blue mb-4">{{ t('service_home_care.survey.title') }}</h2>
-                  <p class="text-gray-500 font-bold leading-relaxed">{{ t('service_home_care.survey.subtitle') }}</p>
-                </div>
+  <div ref="surveyRef" data-testid="home-care-survey" class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+    <!-- 左側：步驟軌 -->
+    <div class="v4-paper col-[2/3] flex flex-col gap-4 pt-10 lg:px-6 lg:pt-12">
+      <span class="v4-mono text-xs md:text-[13px]">D / {{ t('service_home_care.v4.idx_d') }}</span>
+      <ol class="m-0 grid list-none grid-cols-4 border-t border-foundation-blue p-0 lg:grid-cols-1">
+        <li v-for="(r, i) in rail" :key="i" class="flex items-start gap-2.5 border-b border-foundation-gray py-3 text-[13px] leading-[1.5] md:text-sm" :aria-current="railState(i) === 'current' ? 'step' : undefined">
+          <span aria-hidden="true" class="mt-1 h-2.5 w-2.5 flex-none border border-foundation-blue" :class="railState(i) === 'todo' ? 'bg-paper' : 'bg-foundation-blue'" />
+          <span>
+            <span class="v4-mono block text-[11px]">STEP 0{{ i + 1 }}</span>
+            <b :class="railState(i) === 'current' ? 'bg-foundation-beige' : ''">{{ r }}</b>
+          </span>
+        </li>
+      </ol>
+      <p class="m-0 hidden text-[13px] leading-[1.8] lg:block">{{ t('service_home_care.v4.rail_note') }}{{ t('service_home_care.survey.submit_note') }}</p>
+    </div>
 
-                <!-- Form Card -->
-                <div ref="surveyRef" class="bg-gray-50 rounded-lg py-8 px-6 md:p-16 border border-gray-100 relative">
-                  <!-- Progress Bar -->
-                  <div class="absolute top-0 left-0 w-full h-3 bg-gray-100/50 overflow-hidden rounded-t-lg">
-                    <div 
-                      class="h-full bg-gradient-to-r from-foundation-lightblue to-foundation-blue transition-all duration-700 ease-out relative shadow-[0_0_20px_rgba(30,64,175,0.3)]" 
-                      :style="{ width: surveyStep === 1 ? '33.33%' : (surveyStep < 4 ? '66.66%' : '100%') }"
-                    >
-                      <!-- Shining Effect -->
-                      <div class="absolute top-0 right-0 w-20 h-full bg-white/20 blur-md -skew-x-12 translate-x-10 animate-pulse"></div>
-                    </div>
-                    
-                    <!-- Step Markers -->
-                    <div class="absolute top-0 left-0 w-full h-full flex justify-between px-[33.33%] pointer-events-none">
-                      <div class="w-1 h-full bg-white/30"></div>
-                      <div class="w-1 h-full bg-white/30"></div>
-                    </div>
-                  </div>
-
-                  <!-- Step 1 -->
-                  <div v-if="surveyStep === 1" class="transition-all">
-                    <h3 class="text-xl font-black text-foundation-blue mb-10">1. {{ t('service_home_care.survey.step1_question') }}</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                       <button @click="selectInitialPath(true)" class="p-4 lg:p-8 rounded-3xl bg-white border-4 border-transparent hover:border-foundation-blue/20 hover:bg-foundation-blue text-left group transition-all">
-                          <p class="text-xl font-black text-foundation-blue group-hover:text-white mb-2">{{ t('service_home_care.survey.step1_yes') }}</p>
-                          <p class="text-gray-400 font-bold group-hover:text-white/60">{{ t('service_home_care.survey.step1_yes_desc') }}</p>
-                       </button>
-                       <button @click="selectInitialPath(false)" class="p-4 lg:p-8 rounded-3xl bg-white border-4 border-transparent hover:border-foundation-blue/20 hover:bg-foundation-blue text-left group transition-all">
-                          <p class="text-xl font-black text-foundation-blue group-hover:text-white mb-2">{{ t('service_home_care.survey.step1_no') }}</p>
-                          <p class="text-gray-400 font-bold group-hover:text-white/60">{{ t('service_home_care.survey.step1_no_desc') }}</p>
-                       </button>
-                    </div>
-                  </div>
-
-                  <!-- Step 2: Joined Path -->
-                  <div v-else-if="surveyStep === 2" class="space-y-12 animate-fade-in">
-                    <div class="space-y-5 max-w-2xl mx-auto">
-                      <p class="text-xl font-black text-foundation-blue flex items-center mb-10">
-                        <span class="shrink-0 w-10 h-10 rounded-full bg-foundation-blue text-white flex items-center justify-center text-sm mr-4 shadow-lg shadow-foundation-blue/20">2</span>
-                        {{ t('service_home_care.survey.step2_title') }}
-                      </p>
-                      
-                      <div class="space-y-6">
-                        <div class="space-y-3">
-                           <label class="block text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.groupName ? 'error-label' : ''">{{ t('service_home_care.survey.group_name') }}</label>
-                           <input v-model="surveyData.groupName" type="text" 
-                             class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:ring-4 focus:ring-foundation-blue/5 transition-all shadow-sm"
-                             :class="validationErrors.groupName ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'"
-                             :placeholder="t('service_home_care.survey.group_name_placeholder')">
-                           <span v-if="validationErrors.groupName" class="text-red-500 text-xs font-bold ml-1">{{ t('service_home_care.survey.required_field') }}</span>
-                        </div>
-                        
-                        <div class="space-y-3">
-                           <label class="block text-sm font-black text-gray-400 uppercase tracking-widest ml-1">{{ t('service_home_care.survey.still_operating') }}</label>
-                           <div class="flex space-x-4">
-                              <button v-for="opt in [{l: t('service_home_care.survey.yes'), v:true}, {l: t('service_home_care.survey.no'), v:false}]" :key="opt.l" @click="surveyData.isRunning = opt.v" :class="['flex-1 py-3 rounded-2xl font-black transition-all border-2', surveyData.isRunning === opt.v ? 'bg-foundation-blue text-white border-foundation-blue shadow-lg shadow-foundation-blue/20' : 'bg-white text-gray-500 border-gray-100 hover:border-foundation-blue/30']">{{ opt.l }}</button>
-                           </div>
-                        </div>
-
-                        <div class="space-y-4">
-                           <label class="block text-sm font-black text-gray-400 uppercase tracking-widest ml-1">{{ t('service_home_care.survey.founded_how') }}</label>
-                           <div class="space-y-3">
-                             <label v-for="opt in foundedByOptions" :key="opt" 
-                               class="flex flex-wrap items-center p-3 lg:p-5 rounded-2xl bg-white border cursor-pointer hover:border-foundation-blue/30 transition-all group"
-                               :class="validationErrors.createReason ? '!border-red-500' : 'border-gray-100'">
-                                <div class="shrink-0 w-5 h-5 rounded-full border-2 border-gray-200 flex items-center justify-center mr-4 group-hover:border-foundation-blue">
-                                   <div v-if="surveyData.createReason === opt" class="w-2.5 h-2.5 bg-foundation-blue rounded-full"></div>
-                                </div>
-                                <input type="radio" v-model="surveyData.createReason" :value="opt" class="hidden">
-                                <span class="shrink-0 text-sm font-bold text-gray-700">{{ opt }}</span>
-                                <input v-if="opt === t('service_home_care.survey.other') && surveyData.createReason === t('service_home_care.survey.other')" v-model="surveyData.createReasonOther" type="text" class="ml-4 border-b-2 border-foundation-blue outline-none text-sm w-full max-w-[200px] bg-transparent" :placeholder="t('service_home_care.survey.please_specify')">
-                             </label>
-                           </div>
-                           <span v-if="validationErrors.createReason" class="text-red-500 text-xs font-bold ml-1 block">{{ t('service_home_care.survey.required_field') }}</span>
-                        </div>
-
-                        <div class="space-y-4">
-                           <label class="block text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.location ? 'error-label' : ''">{{ t('service_home_care.survey.admin_location_label') }}</label>
-                           <div class="space-y-3">
-                             <label v-for="opt in adminLocationOptions" :key="opt" 
-                               class="flex flex-wrap items-center p-3 lg:p-5 rounded-2xl bg-white border cursor-pointer hover:border-foundation-blue/30 transition-all group"
-                               :class="validationErrors.location ? '!border-red-500' : 'border-gray-100'">
-                                <div class="shrink-0 w-5 h-5 rounded-full border-2 border-gray-200 flex items-center justify-center mr-4 group-hover:border-foundation-blue">
-                                   <div v-if="surveyData.location === opt" class="w-2.5 h-2.5 bg-foundation-blue rounded-full"></div>
-                                </div>
-                                <input type="radio" v-model="surveyData.location" :value="opt" class="hidden">
-                                <span class="shrink-0 text-sm font-bold text-gray-700">{{ opt }}</span>
-                                <input v-if="opt === t('service_home_care.survey.other') && surveyData.location === t('service_home_care.survey.other')" v-model="surveyData.locationOther" type="text" class="ml-4 border-b-2 border-foundation-blue outline-none text-sm w-full max-w-[200px] bg-transparent" :placeholder="t('service_home_care.survey.please_specify')">
-                             </label>
-                           </div>
-                           <span v-if="validationErrors.location" class="text-red-500 text-xs font-bold ml-1 block">{{ t('service_home_care.survey.required_field') }}</span>
-                        </div>
-
-                        <div class="space-y-4">
-                           <label class="block text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.joinMotivation ? 'error-label' : ''">{{ t('service_home_care.survey.motivation_label') }}</label>
-                           <div class="flex flex-wrap gap-2">
-                             <label v-for="opt in motivationOptions" :key="opt" 
-                               class="flex items-center px-5 py-3 rounded-full border-2 cursor-pointer transition-all font-black text-xs" 
-                               :class="[
-                                  surveyData.joinMotivation.includes(opt) ? 'bg-foundation-blue text-white border-foundation-blue' : 'bg-white text-gray-400 border-gray-100 hover:border-foundation-blue/30',
-                                  validationErrors.joinMotivation ? '!border-red-500' : ''
-                               ]">
-                                <input type="checkbox" v-model="surveyData.joinMotivation" :value="opt" :disabled="surveyData.joinMotivation.length >= 3 && !surveyData.joinMotivation.includes(opt)" class="hidden">
-                                <span>{{ opt }}</span>
-                             </label>
-                           </div>
-                           <span v-if="validationErrors.joinMotivation" class="text-red-500 text-xs font-bold ml-1 block">{{ t('service_home_care.survey.required_field') }}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="flex justify-between items-center pt-10 border-t border-gray-200 mt-6 lg:mt-12">
-                      <button @click="goToPrev" class="text-gray-400 font-black hover:text-gray-600 transition-colors flex items-center">
-                        <Icon name="arrowForward" class="w-4 h-4 mr-2 rotate-180" />
-                        {{ t('service_home_care.survey.prev_step') }}
-                      </button>
-                      <button @click="goToNext" class="px-6 lg:px-14 py-3 lg:py-5 bg-foundation-blue text-white rounded-2xl font-black shadow-xl hover:-translate-y-1 active:scale-95 transition-all">{{ t('service_home_care.survey.next_step') }}</button>
-                    </div>
-                  </div>
-
-                  <!-- Step 3: Not Joined Path -->
-                  <div v-else-if="surveyStep === 3" class="space-y-12 animate-fade-in">
-                    <div class="space-y-10 max-w-2xl mx-auto">
-                      <p class="text-xl font-black text-foundation-blue flex items-center mb-10">
-                        <span class="shrink-0 w-10 h-10 rounded-full bg-foundation-blue text-white flex items-center justify-center text-sm mr-4 shadow-lg shadow-foundation-blue/20">2</span>
-                        {{ t('service_home_care.survey.step3_title') }}
-                      </p>
-                      <div class="space-y-4">
-                         <label class="block text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.notJoinReason ? 'error-label' : ''">{{ t('service_home_care.survey.step3_subtitle') }}</label>
-                         <div class="space-y-3">
-                           <label v-for="opt in notJoiningReasonsOptions" :key="opt" 
-                             class="flex items-center flex-wrap p-3 lg:p-5 rounded-2xl border-2 cursor-pointer transition-all group" 
-                             :class="[
-                                surveyData.notJoinReason.includes(opt) ? 'bg-foundation-lightblue/30 border-foundation-blue' : 'bg-white border-gray-100 hover:border-foundation-blue/30',
-                                validationErrors.notJoinReason ? '!border-red-500' : ''
-                             ]">
-                              <div class="w-5 h-5 rounded-md border-2 mr-4 flex items-center justify-center transition-colors" :class="surveyData.notJoinReason.includes(opt) ? 'bg-foundation-blue border-foundation-blue' : 'border-gray-200 group-hover:border-foundation-blue'">
-                                 <Icon v-if="surveyData.notJoinReason.includes(opt)" name="check" class="w-3.5 h-3.5 text-white" />
-                              </div>
-                              <input type="checkbox" v-model="surveyData.notJoinReason" :value="opt" :disabled="surveyData.notJoinReason.length >= 3 && !surveyData.notJoinReason.includes(opt)" class="hidden">
-                              <span class="font-bold text-gray-700 text-sm">{{ opt }}</span>
-                              <input v-if="opt === t('service_home_care.survey.other') && surveyData.notJoinReason.includes(t('service_home_care.survey.other'))" v-model="surveyData.notJoinReasonOther" type="text" class="ml-4 border-b-2 border-foundation-blue outline-none text-sm w-full max-w-[200px] bg-transparent" :placeholder="t('service_home_care.survey.please_specify_reason')">
-                           </label>
-                         </div>
-                         <span v-if="validationErrors.notJoinReason" class="text-red-500 text-xs font-bold ml-1 block">{{ t('service_home_care.survey.required_field') }}</span>
-                      </div>
-                    </div>
-                    <div class="flex justify-between items-center pt-10 border-t border-gray-200 mt-6 lg:mt-12">
-                      <button @click="goToPrev" class="text-gray-400 font-black hover:text-gray-600 flex items-center">
-                        <Icon name="arrowForward" class="w-4 h-4 mr-2 rotate-180" />
-                        {{ t('service_home_care.survey.prev_step') }}
-                      </button>
-                      <button @click="goToNext" class="px-6 lg:px-14 py-3 lg:py-5 bg-foundation-blue text-white rounded-2xl font-black shadow-xl hover:-translate-y-1 active:scale-95 transition-all">{{ t('service_home_care.survey.next_step') }}</button>
-                    </div>
-                  </div>
-
-                  <!-- Step 4: Final Information -->
-                  <div v-else-if="surveyStep === 4" class="space-y-12 animate-fade-in max-w-3xl mx-auto">
-                    <div class="bg-gradient-to-br from-foundation-blue to-blue-900 p-6 lg:p-8 rounded-xl text-white relative overflow-hidden shadow-2xl">
-                      <div class="relative z-10">
-                        <p class="text-xl font-black mb-8 italic leading-snug">{{ t('service_home_care.survey.step4_question') }}</p>
-                        <div class="flex flex-wrap gap-4">
-                          <button @click="surveyData.motivationBySupport = true" :class="['px-3 lg:px-4 py-2 lg:py-3 rounded-xl font-black transition-all text-lg shadow-lg', surveyData.motivationBySupport ? 'bg-white text-foundation-blue scale-105' : 'bg-white/10 hover:bg-white/20']">{{ t('service_home_care.survey.step4_yes') }}</button>
-                          <button @click="surveyData.motivationBySupport = false" :class="['px-3 lg:px-4 py-2 lg:py-3 rounded-xl font-black transition-all text-lg shadow-lg', !surveyData.motivationBySupport ? 'bg-white text-foundation-blue scale-105' : 'bg-white/10 hover:bg-white/20']">{{ t('service_home_care.survey.step4_no') }}</button>
-                        </div>
-                      </div>
-                      <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
-                    </div>
-
-                    <div class="space-y-5">
-                       <h4 class="text-foundation-blue font-black uppercase tracking-widest flex items-center self-start p-2" :class="validationErrors.expectService ? 'error-label' : ''">
-                         {{ t('service_home_care.survey.desired_services_label') }} ?
-                       </h4>
-                       <div class="space-y-3">
-                          <label v-for="svc in desiredServicesOptions" :key="svc" class="flex items-center flex-wrap p-3 lg:p-5 rounded-3xl bg-white border-2 cursor-pointer hover:shadow-xl hover:border-foundation-blue/30 transition-all group"
-                          :class="validationErrors.expectService ? '!border-red-500' : 'border-gray-100'"
-                          >
-                             <div class="shrink-0 w-6 h-6 rounded-lg border-2 mr-4 flex items-center justify-center transition-colors shadow-sm" :class="surveyData.expectService.includes(svc) ? 'bg-foundation-blue border-foundation-blue' : 'border-gray-200 group-hover:border-foundation-blue'">
-                                <Icon v-if="surveyData.expectService.includes(svc)" name="check" class="w-4 h-4 text-white" />
-                             </div>
-                             <input type="checkbox" v-model="surveyData.expectService" :value="svc" class="hidden">
-                             <span class="text-sm font-black text-gray-700">{{ svc }}</span>
-                          </label>
-                       </div>
-                       <span v-if="validationErrors.expectService" class="text-red-500 text-xs font-bold ml-1 block">{{ t('service_home_care.survey.required_field') }}</span>
-                    </div>
-
-                    <div class="space-y-5 pt-8 border-t border-gray-100">
-                       <div class="space-y-2">
-                         <h4 class="text-foundation-blue font-black uppercase tracking-widest ml-1">{{ t('service_home_care.survey.contact_title') }}</h4>
-                         <p class="text-gray-400 text-sm">{{ t('service_home_care.survey.contact_subtitle') }}</p>
-                       </div>
-                       
-                       <div class="space-y-6">
-                          <!-- Single Column Start -->
-                          <div class="space-y-3">
-                            <label class="text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.clinicName ? 'error-label' : ''">{{ t('service_home_care.survey.clinic_name') }}</label>
-                            <input v-model="surveyData.userInfo.clinicName" type="text" 
-                              class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:shadow-xl focus:ring-4 focus:ring-foundation-blue/5 transition-all shadow-sm"
-                              :class="validationErrors.clinicName ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'" />
-                            <span v-if="validationErrors.clinicName" class="text-red-500 text-xs font-bold ml-1">{{ t('service_home_care.survey.required_field') }}</span>
-                          </div>
-
-                          <div class="space-y-3">
-                            <label class="text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.name || validationErrors.jobTitle ? 'error-label' : ''">{{ t('service_home_care.survey.contact_person') }}</label>
-                            <div class="flex flex-col sm:flex-row gap-4">
-                              <div class="flex-[2] space-y-1">
-                                <input v-model="surveyData.userInfo.name" :placeholder="t('service_home_care.survey.name_placeholder')" 
-                                  class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:shadow-xl transition-all shadow-sm"
-                                  :class="validationErrors.name ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'" />
-                                <span v-if="validationErrors.name" class="text-red-500 text-xs font-bold ml-1">{{ t('service_home_care.survey.required_field') }}</span>
-                              </div>
-                              <div class="flex-1 space-y-1">
-                                <select v-model="surveyData.userInfo.jobTitle" class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none text-gray-500 font-black text-sm shadow-sm"
-                                :class="validationErrors.jobTitle ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'">
-                                  <option value="" disabled>{{ t('service_home_care.survey.select_job_title') }}</option>
-                                  <option v-for="title in jobTitleOptions" :key="title" :value="title">{{ title }}</option>
-                                </select>
-                                <span v-if="validationErrors.jobTitle" class="text-red-500 text-xs font-bold ml-1">{{ t('service_home_care.survey.required_field') }}</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="space-y-3">
-                            <label class="text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.tel || validationErrors.email ? 'error-label' : ''">{{ t('service_home_care.survey.contact_method') }}</label>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                              <div class="space-y-1">
-                                <input v-model="surveyData.userInfo.tel" :placeholder="t('service_home_care.survey.phone_placeholder')" 
-                                  class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:shadow-xl transition-all shadow-sm"
-                                  :class="validationErrors.tel ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'" />
-                                <span v-if="validationErrors.tel" class="text-red-500 text-xs font-bold ml-1">{{ t('service_home_care.survey.required_field') }}</span>
-                              </div>
-                              <div class="space-y-1">
-                                <input v-model="surveyData.userInfo.mobile" :placeholder="t('service_home_care.survey.mobile_placeholder')" class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:shadow-xl transition-all shadow-sm"
-                                  :class="validationErrors.mobile ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'">
-                                <span v-if="validationErrors.mobile" class="text-red-500 text-xs font-bold ml-1">{{ t('service_home_care.survey.required_field') }}</span>
-                              </div>
-                            </div>
-                            <div class="space-y-1">
-                              <input v-model="surveyData.userInfo.email" :placeholder="t('service_home_care.survey.email_placeholder')" class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:shadow-xl transition-all shadow-sm"
-                                  :class="validationErrors.email ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'">
-                              <span v-if="validationErrors.email" class="text-red-500 text-xs font-bold ml-1">{{ t('service_home_care.survey.required_field') }}</span>
-                            </div>
-                          </div>
-
-                          <div class="space-y-4">
-                             <label class="text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.clinicType ? 'error-label' : ''">{{ t('service_home_care.survey.clinic_type_label') }}</label>
-                             <div class="flex flex-wrap gap-2">
-                               <label v-for="type in clinicTypeOptions" :key="type" 
-                                 class="flex items-center px-4 py-2 rounded-full border-2 cursor-pointer transition-all text-sm font-black" 
-                                 :class="[
-                                    surveyData.userInfo.clinicType.includes(type) ? 'bg-foundation-blue text-white border-foundation-blue' : 'bg-white text-gray-400 border-gray-100 hover:border-foundation-blue/30',
-                                    validationErrors.clinicType ? '!border-red-500' : ''
-                                 ]">
-                                 <input type="checkbox" v-model="surveyData.userInfo.clinicType" :value="type" class="hidden">
-                                 <span>{{ type }}</span>
-                               </label>
-                             </div>
-                             <span v-if="validationErrors.clinicType" class="text-red-500 text-xs font-bold ml-1 block">{{ t('service_home_care.survey.required_field') }}</span>
-                          </div>
-
-                          <div class="space-y-3">
-                             <label class="text-sm font-black text-gray-400 uppercase tracking-widest ml-1" :class="validationErrors.city || validationErrors.district || validationErrors.address ? 'error-label' : ''">{{ t('service_home_care.survey.clinic_address') }}</label>
-                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                               <div class="space-y-1">
-                                 <select v-model="surveyData.userInfo.city" class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:border-foundation-blue text-sm font-black shadow-sm"
-                                  :class="validationErrors.city ? '!border-red-500' : 'border-gray-100'">
-                                    <option value="" disabled>{{ t('service_home_care.survey.select_city') }}</option>
-                                   <option v-for="city in cityOptions" :key="city.value" :value="city.value">{{ city.label }}</option>
-                                 </select>
-                               </div>
-                               <div class="space-y-1">
-                                 <select v-model="surveyData.userInfo.dist" class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:border-foundation-blue text-sm font-black shadow-sm"
-                                  :class="validationErrors.dist ? '!border-red-500' : 'border-gray-100'">
-                                   <option value="" disabled>{{ t('service_home_care.survey.select_district') }}</option>
-                                   <option v-for="dist in distOptions" :key="dist.value" :value="dist.value">{{ dist.label }}</option>
-                                 </select>
-                               </div>
-                               <div class="sm:col-span-2 space-y-1">
-                                 <input v-model="surveyData.userInfo.address" :placeholder="t('service_home_care.survey.address_detail')" 
-                                  class="w-full bg-white rounded-2xl text-sm lg:text-base px-4 py-3 border outline-none focus:shadow-xl transition-all shadow-sm"
-                                  :class="validationErrors.address ? '!border-red-500' : 'border-gray-100 focus:border-foundation-blue'" />
-                                 <span v-if="validationErrors.city || validationErrors.dist || validationErrors.address" class="text-red-500 text-xs font-bold ml-1 block">{{ t('service_home_care.survey.required_field') }}</span>
-                               </div>
-                             </div>
-                          </div>
-
-                          <div class="space-y-3">
-                            <label class="text-[12px] font-black text-gray-400 uppercase tracking-widest ml-1">{{ t('service_home_care.survey.preferred_time') }}</label>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                               <label v-for="time in preferredTimeOptions" :key="time" class="flex gap-2 items-center justify-center py-3 px-4 rounded-2xl border-2 cursor-pointer transition-all" :class="surveyData.userInfo.contactTime.includes(time) ? 'bg-foundation-blue/5 border-foundation-blue text-foundation-blue' : 'bg-white border-gray-100 text-gray-400 hover:border-foundation-blue/20'">
-                                 <input type="checkbox" v-model="surveyData.userInfo.contactTime" :value="time" class="accent-foundation-blue">
-                                 <span class="text-xs font-bold">{{ time }}</span>
-                               </label>
-                            </div>
-                          </div>
-                          <!-- Single Column End -->
-                       </div>
-                       
-                       <div class="pt-16 flex flex-col items-center justify-center">
-                          <button @click="submitSurvey" class="px-6 py-4 rounded-[36px] bg-foundation-blue text-white font-black lg:text-2xl shadow-2xl hover:-translate-y-2 active:scale-95 transition-all flex items-center justify-center space-x-6 disabled:opacity-50 disabled:cursor-not-allowed" :disabled="isSubmitting">
-                            <span >{{ t('service_home_care.survey.submit_button') }}</span>
-                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                              <Icon name="arrowForward" class="w-6 h-6 animate-bounce-horizontal" />
-                            </div>
-                          </button>
-                          <!-- <a
-                            :href="MailLink"
-                            class="px-6 py-4 rounded-[36px] bg-foundation-blue text-white font-black lg:text-2xl shadow-2xl hover:-translate-y-2 active:scale-95 transition-all flex items-center justify-center space-x-6 disabled:opacity-50 disabled:cursor-not-allowed"
-                          >
-                            <span >{{ t('service_home_care.survey.submit_button') }}</span>
-                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                              <Icon name="arrowForward" class="w-6 h-6 animate-bounce-horizontal" />
-                            </div>
-                          </a> -->
-                          <p class="text-center text-gray-400 text-xs mt-8 font-medium italic">{{ t('service_home_care.survey.submit_note') }}</p>
-                       </div>
-                    </div>
-
-                    <div class="flex justify-center mt-12">
-                      <button @click="goToPrev" class="text-gray-400 font-bold hover:text-gray-600 flex items-center text-sm transition-colors border-b border-transparent hover:border-gray-200 pb-1">
-                        <Icon name="arrowForward" class="w-5 h-5 mr-3 rotate-180" />
-                        {{ t('service_home_care.survey.back_to_modify') }}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Step 5: Success Page -->
-              <transition name="fade-slide" mode="out-in">
-                <div v-if="surveyStep === 5" key="step-5" class="space-y-8">
-                  <div class="bg-white rounded-[40px] p-12 md:p-20 shadow-premium border border-gray-100 text-center">
-                    <div class="max-w-2xl mx-auto space-y-8">
-                      <!-- Success Icon -->
-                      <div class="flex justify-center">
-                        <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/30 animate-bounce">
-                          <svg class="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-                          </svg>
-                        </div>
-                      </div>
-
-                      <!-- Success Message -->
-                      <div class="space-y-4">
-                        <h2 class="text-3xl md:text-5xl font-black text-foundation-blue italic tracking-tight">
-                          {{ t('service_home_care.survey.success_title') }}
-                        </h2>
-                        <p class="text-lg md:text-xl text-gray-500 font-medium leading-relaxed italic">
-                          {{ t('service_home_care.survey.success_message') }}
-                        </p>
-                      </div>
-
-                      <!-- Decorative Line -->
-                      <div class="flex items-center justify-center space-x-4 py-8">
-                        <div class="w-20 h-1 bg-gradient-to-r from-transparent via-foundation-blue to-transparent rounded-full"></div>
-                        <div class="w-3 h-3 bg-foundation-blue rounded-full"></div>
-                        <div class="w-20 h-1 bg-gradient-to-r from-transparent via-foundation-blue to-transparent rounded-full"></div>
-                      </div>
-
-                      <!-- Additional Info -->
-                      <div class="bg-foundation-blue/5 rounded-3xl p-8 border border-foundation-blue/10">
-                        <p class="text-foundation-blue font-bold text-base leading-relaxed">
-                          {{ t('service_home_care.survey.success_team_message') }}
-                        </p>
-                      </div>
-
-                      <!-- Reset Button -->
-                      <div class="pt-8">
-                        <button 
-                          @click="resetSurvey" 
-                          class="px-10 py-4 rounded-3xl bg-white border-2 border-foundation-blue text-foundation-blue font-black text-lg hover:bg-foundation-blue hover:text-white transition-all shadow-lg hover:shadow-2xl hover:-translate-y-1 active:scale-95"
-                        >
-                          {{ t('service_home_care.survey.success_reset_button') }}
-                        </button>
-                      </div>
-
-                      <!-- Contact Info -->
-                      <div class="pt-8 border-t border-gray-100">
-                        <p class="text-sm text-gray-400 font-medium">
-                          {{ t('service_home_care.survey.success_contact_prompt') }}
-                        </p>
-                        <a href="tel:0809088999" class="text-foundation-blue font-black text-lg hover:text-foundation-lightblue transition-colors inline-block mt-2">
-                          0809-088-999
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </transition>
-    <!-- Toast Notification -->
-    <Transition
-      enter-active-class="transition duration-300 ease-out"
-      enter-from-class="translate-y-2 opacity-0"
-      enter-to-class="translate-y-0 opacity-100"
-      leave-active-class="transition duration-200 ease-in"
-      leave-from-class="translate-y-0 opacity-100"
-      leave-to-class="translate-y-2 opacity-0"
-    >
-      <div
-        v-if="toast.show"
-        class="fixed top-24 right-4 md:right-8 z-[200] max-w-md"
-      >
-        <div
-          :class="[
-            'rounded-2xl shadow-2xl border p-6 backdrop-blur-xl',
-            toast.type === 'success' 
-              ? 'bg-green-50/95 border-green-200 text-green-800' 
-              : 'bg-red-50/95 border-red-200 text-red-800'
-          ]"
-        >
-          <div class="flex items-start space-x-4">
-            <!-- Icon -->
-            <div
-              :class="[
-                'flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center',
-                toast.type === 'success' ? 'bg-green-500' : 'bg-red-500'
-              ]"
-            >
-              <svg
-                v-if="toast.type === 'success'"
-                class="w-6 h-6 text-white"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <svg
-                v-else
-                class="w-6 h-6 text-white"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </div>
-
-            <!-- Message -->
-            <div class="flex-1 pt-1">
-              <p class="font-bold text-base leading-relaxed">
-                {{ toast.message }}
-              </p>
-            </div>
-
-            <!-- Close Button -->
-            <button
-              @click="closeToast"
-              :class="[
-                'flex-shrink-0 p-1 rounded-lg transition-colors',
-                toast.type === 'success' 
-                  ? 'hover:bg-green-200/50 text-green-600' 
-                  : 'hover:bg-red-200/50 text-red-600'
-              ]"
-            >
-              <svg
-                class="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
+    <div class="v4-paper col-[2/3] pb-16 pt-8 lg:col-[3/4] lg:px-6 lg:pb-[72px] lg:pt-12">
+      <!-- Step 1 -->
+      <div v-if="surveyStep === 1" class="flex flex-col gap-8">
+        <span class="v4-mono text-[13px]">Q 01 / 04</span>
+        <h2 class="m-0 font-serif text-[30px] font-black leading-[1.3] md:text-[40px] lg:text-[52px]">{{ t('service_home_care.survey.step1_question') }}</h2>
+        <div class="flex flex-col md:flex-row">
+          <button v-for="(opt, i) in [true, false]" :key="i" type="button" class="hc-yn" :class="i === 1 ? '-mt-px md:-ml-px md:mt-0' : ''" @click="selectInitialPath(opt)">
+            <span class="v4-mono text-[13px]">{{ i === 0 ? 'A' : 'B' }}</span>
+            <span class="font-serif text-[48px] font-black leading-none md:text-[64px]">{{ opt ? t('service_home_care.survey.step1_yes') : t('service_home_care.survey.step1_no') }}</span>
+            <span class="text-[15px]">{{ opt ? t('service_home_care.survey.step1_yes_desc') : t('service_home_care.survey.step1_no_desc') }} →</span>
+          </button>
         </div>
       </div>
-    </Transition>
+
+      <!-- Step 2：已加入 -->
+      <div v-else-if="surveyStep === 2" class="flex flex-col gap-7">
+        <span class="v4-mono text-[13px]">Q 02 / 04</span>
+        <h2 class="m-0 font-serif text-[28px] font-black leading-[1.3] md:text-[40px]">{{ t('service_home_care.survey.step2_title') }}</h2>
+        <div class="grid gap-x-8 gap-y-6 md:grid-cols-2">
+          <div class="hc-fl">
+            <label for="hc-group" class="hc-lb" :class="validationErrors.groupName ? 'error-label' : ''">{{ t('service_home_care.survey.group_name') }}</label>
+            <input id="hc-group" v-model="surveyData.groupName" type="text" class="hc-in" :class="validationErrors.groupName ? 'is-err' : ''" :placeholder="t('service_home_care.survey.group_name_placeholder')" />
+            <p v-if="validationErrors.groupName" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </div>
+          <div class="hc-fl">
+            <span class="hc-lb">{{ t('service_home_care.survey.still_operating') }}</span>
+            <div class="hc-cks">
+              <button
+                v-for="opt in [{ l: t('service_home_care.survey.yes'), v: true }, { l: t('service_home_care.survey.no'), v: false }]"
+                :key="opt.l"
+                type="button"
+                class="hc-ck"
+                :class="surveyData.isRunning === opt.v ? 'is-on' : ''"
+                :aria-pressed="surveyData.isRunning === opt.v"
+                @click="surveyData.isRunning = opt.v"
+              ><span class="hc-box" aria-hidden="true" />{{ opt.l }}</button>
+            </div>
+          </div>
+          <fieldset class="hc-fl">
+            <legend class="hc-lb mb-2" :class="validationErrors.createReason ? 'error-label' : ''">{{ t('service_home_care.survey.founded_how') }}</legend>
+            <div class="hc-cks flex-col">
+              <label v-for="opt in foundedByOptions" :key="opt" class="hc-ck" :class="surveyData.createReason === opt ? 'is-on' : ''">
+                <input v-model="surveyData.createReason" type="radio" name="hc-create" :value="opt" />{{ opt }}
+              </label>
+            </div>
+            <input
+              v-if="surveyData.createReason === t('service_home_care.survey.other')"
+              v-model="surveyData.createReasonOther"
+              type="text"
+              class="hc-in mt-2"
+              :placeholder="t('service_home_care.survey.please_specify')"
+              :aria-label="t('service_home_care.survey.please_specify')"
+            />
+            <p v-if="validationErrors.createReason" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </fieldset>
+          <fieldset class="hc-fl">
+            <legend class="hc-lb mb-2" :class="validationErrors.location ? 'error-label' : ''">{{ t('service_home_care.survey.admin_location_label') }}</legend>
+            <div class="hc-cks flex-col">
+              <label v-for="opt in adminLocationOptions" :key="opt" class="hc-ck" :class="surveyData.location === opt ? 'is-on' : ''">
+                <input v-model="surveyData.location" type="radio" name="hc-location" :value="opt" />{{ opt }}
+              </label>
+            </div>
+            <input
+              v-if="surveyData.location === t('service_home_care.survey.other')"
+              v-model="surveyData.locationOther"
+              type="text"
+              class="hc-in mt-2"
+              :placeholder="t('service_home_care.survey.please_specify')"
+              :aria-label="t('service_home_care.survey.please_specify')"
+            />
+            <p v-if="validationErrors.location" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </fieldset>
+          <fieldset class="hc-fl md:col-span-2">
+            <legend class="hc-lb mb-2" :class="validationErrors.joinMotivation ? 'error-label' : ''">{{ t('service_home_care.survey.motivation_label') }}</legend>
+            <div class="hc-cks">
+              <label v-for="opt in motivationOptions" :key="opt" class="hc-ck" :class="surveyData.joinMotivation.includes(opt) ? 'is-on' : ''">
+                <input v-model="surveyData.joinMotivation" type="checkbox" :value="opt" :disabled="surveyData.joinMotivation.length >= 3 && !surveyData.joinMotivation.includes(opt)" />{{ opt }}
+              </label>
+            </div>
+            <p v-if="validationErrors.joinMotivation" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </fieldset>
+        </div>
+        <div class="hc-nav">
+          <button type="button" class="v4-btn-link" @click="goToPrev">← {{ t('service_home_care.survey.prev_step') }}</button>
+          <button type="button" class="hc-nx" @click="goToNext">{{ t('service_home_care.survey.next_step') }} <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
+      <!-- Step 3：未加入 -->
+      <div v-else-if="surveyStep === 3" class="flex flex-col gap-7">
+        <span class="v4-mono text-[13px]">Q 02 / 04</span>
+        <h2 class="m-0 font-serif text-[28px] font-black leading-[1.3] md:text-[40px]">{{ t('service_home_care.survey.step3_title') }}</h2>
+        <fieldset class="hc-fl">
+          <legend class="hc-lb mb-2" :class="validationErrors.notJoinReason ? 'error-label' : ''">{{ t('service_home_care.survey.step3_subtitle') }}</legend>
+          <div class="hc-cks">
+            <label v-for="opt in notJoiningReasonsOptions" :key="opt" class="hc-ck" :class="surveyData.notJoinReason.includes(opt) ? 'is-on' : ''">
+              <input v-model="surveyData.notJoinReason" type="checkbox" :value="opt" :disabled="surveyData.notJoinReason.length >= 3 && !surveyData.notJoinReason.includes(opt)" />{{ opt }}
+            </label>
+          </div>
+          <p v-if="validationErrors.notJoinReason" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+        </fieldset>
+        <input
+          v-if="surveyData.notJoinReason.includes(t('service_home_care.survey.other'))"
+          v-model="surveyData.notJoinReasonOther"
+          type="text"
+          class="hc-in max-w-[540px]"
+          :placeholder="t('service_home_care.survey.please_specify_reason')"
+          :aria-label="t('service_home_care.survey.please_specify_reason')"
+        />
+        <div class="hc-nav">
+          <button type="button" class="v4-btn-link" @click="goToPrev">← {{ t('service_home_care.survey.prev_step') }}</button>
+          <button type="button" class="hc-nx" @click="goToNext">{{ t('service_home_care.survey.next_step') }} <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
+      <!-- Step 4：加盟意願＋聯絡方式 -->
+      <div v-else-if="surveyStep === 4" class="flex flex-col gap-7">
+        <span class="v4-mono text-[13px]">Q 03 / 04</span>
+        <h2 class="m-0 max-w-[22em] font-serif text-[22px] font-black leading-[1.45] md:text-[34px]">{{ t('service_home_care.survey.step4_question') }}</h2>
+        <div class="hc-cks">
+          <button
+            v-for="opt in [{ l: t('service_home_care.survey.step4_yes'), v: true }, { l: t('service_home_care.survey.step4_no'), v: false }]"
+            :key="opt.l"
+            type="button"
+            class="hc-ck min-h-16 text-lg font-bold"
+            :class="surveyData.motivationBySupport === opt.v ? 'is-on' : ''"
+            :aria-pressed="surveyData.motivationBySupport === opt.v"
+            @click="surveyData.motivationBySupport = opt.v"
+          ><span class="hc-box" aria-hidden="true" />{{ opt.l }}</button>
+        </div>
+        <fieldset class="hc-fl">
+          <legend class="hc-lb mb-2" :class="validationErrors.expectService ? 'error-label' : ''">{{ t('service_home_care.survey.desired_services_label') }}</legend>
+          <div class="hc-cks">
+            <label v-for="svc in desiredServicesOptions" :key="svc" class="hc-ck" :class="surveyData.expectService.includes(svc) ? 'is-on' : ''">
+              <input v-model="surveyData.expectService" type="checkbox" :value="svc" />{{ svc }}
+            </label>
+          </div>
+          <p v-if="validationErrors.expectService" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+        </fieldset>
+
+        <div class="mt-6 flex flex-col gap-2.5 border-t border-foundation-blue pt-8">
+          <span class="v4-mono text-[13px]">Q 04 / 04</span>
+          <h3 class="m-0 font-serif text-[28px] font-black leading-[1.3] md:text-[40px]">{{ t('service_home_care.survey.contact_title') }}</h3>
+          <p class="m-0 text-base">{{ t('service_home_care.survey.contact_subtitle') }} <span class="v4-mono text-xs">{{ t('service_home_care.v4.required_mark') }}</span></p>
+        </div>
+        <div class="grid gap-x-6 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+          <div class="hc-fl">
+            <label for="hc-clinic" class="hc-lb" :class="validationErrors.clinicName ? 'error-label' : ''">{{ t('service_home_care.survey.clinic_name') }} ＊</label>
+            <input id="hc-clinic" v-model="surveyData.userInfo.clinicName" type="text" class="hc-in" :class="validationErrors.clinicName ? 'is-err' : ''" />
+            <p v-if="validationErrors.clinicName" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </div>
+          <div class="hc-fl">
+            <label for="hc-name" class="hc-lb" :class="validationErrors.name ? 'error-label' : ''">{{ t('service_home_care.survey.contact_person') }} ＊</label>
+            <input id="hc-name" v-model="surveyData.userInfo.name" type="text" class="hc-in" :class="validationErrors.name ? 'is-err' : ''" :placeholder="t('service_home_care.survey.name_placeholder')" />
+            <p v-if="validationErrors.name" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </div>
+          <div class="hc-fl">
+            <span class="hc-lb" aria-hidden="true">&nbsp;</span>
+            <select v-model="surveyData.userInfo.jobTitle" class="hc-in hc-select" :class="validationErrors.jobTitle ? 'is-err' : ''" :aria-label="t('service_home_care.survey.select_job_title')">
+              <option value="" disabled>{{ t('service_home_care.survey.select_job_title') }}</option>
+              <option v-for="title in jobTitleOptions" :key="title" :value="title">{{ title }}</option>
+            </select>
+            <p v-if="validationErrors.jobTitle" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </div>
+          <div class="hc-fl">
+            <label for="hc-tel" class="hc-lb" :class="validationErrors.tel || validationErrors.email ? 'error-label' : ''">{{ t('service_home_care.survey.contact_method') }} ＊</label>
+            <input id="hc-tel" v-model="surveyData.userInfo.tel" type="tel" class="hc-in" :class="validationErrors.tel ? 'is-err' : ''" :placeholder="t('service_home_care.survey.phone_placeholder')" />
+            <p v-if="validationErrors.tel" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </div>
+          <div class="hc-fl">
+            <span class="hc-lb" aria-hidden="true">&nbsp;</span>
+            <input v-model="surveyData.userInfo.mobile" type="tel" class="hc-in" :class="validationErrors.mobile ? 'is-err' : ''" :placeholder="t('service_home_care.survey.mobile_placeholder')" :aria-label="t('service_home_care.survey.mobile_placeholder')" />
+            <p v-if="validationErrors.mobile" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </div>
+          <div class="hc-fl">
+            <span class="hc-lb" aria-hidden="true">&nbsp;</span>
+            <input v-model="surveyData.userInfo.email" type="email" class="hc-in" :class="validationErrors.email ? 'is-err' : ''" :placeholder="t('service_home_care.survey.email_placeholder')" :aria-label="t('service_home_care.survey.email_placeholder')" />
+            <p v-if="validationErrors.email" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </div>
+          <fieldset class="hc-fl md:col-span-2 lg:col-span-3">
+            <legend class="hc-lb mb-2" :class="validationErrors.clinicType ? 'error-label' : ''">{{ t('service_home_care.survey.clinic_type_label') }} ＊</legend>
+            <div class="hc-cks">
+              <label v-for="type in clinicTypeOptions" :key="type" class="hc-ck" :class="surveyData.userInfo.clinicType.includes(type) ? 'is-on' : ''">
+                <input v-model="surveyData.userInfo.clinicType" type="checkbox" :value="type" />{{ type }}
+              </label>
+            </div>
+            <p v-if="validationErrors.clinicType" class="hc-err">{{ t('service_home_care.survey.required_field') }}</p>
+          </fieldset>
+          <div class="hc-fl">
+            <label for="hc-city" class="hc-lb" :class="validationErrors.city || validationErrors.district || validationErrors.address ? 'error-label' : ''">{{ t('service_home_care.survey.clinic_address') }} ＊</label>
+            <select id="hc-city" v-model="surveyData.userInfo.city" class="hc-in hc-select" :class="validationErrors.city ? 'is-err' : ''">
+              <option value="" disabled>{{ t('service_home_care.survey.select_city') }}</option>
+              <option v-for="city in cityOptions" :key="city.value" :value="city.value">{{ city.label }}</option>
+            </select>
+          </div>
+          <div class="hc-fl">
+            <span class="hc-lb hidden lg:block" aria-hidden="true">&nbsp;</span>
+            <select v-model="surveyData.userInfo.dist" class="hc-in hc-select" :class="validationErrors.dist ? 'is-err' : ''" :aria-label="t('service_home_care.survey.select_district')">
+              <option value="" disabled>{{ t('service_home_care.survey.select_district') }}</option>
+              <option v-for="dist in distOptions" :key="dist.value" :value="dist.value">{{ dist.label }}</option>
+            </select>
+          </div>
+          <div class="hc-fl">
+            <span class="hc-lb hidden lg:block" aria-hidden="true">&nbsp;</span>
+            <input v-model="surveyData.userInfo.address" type="text" class="hc-in" :class="validationErrors.address ? 'is-err' : ''" :placeholder="t('service_home_care.survey.address_detail')" :aria-label="t('service_home_care.survey.address_detail')" />
+          </div>
+          <p v-if="validationErrors.city || validationErrors.dist || validationErrors.address" class="hc-err md:col-span-2 lg:col-span-3">{{ t('service_home_care.survey.required_field') }}</p>
+          <fieldset class="hc-fl md:col-span-2 lg:col-span-3">
+            <legend class="hc-lb mb-2">{{ t('service_home_care.survey.preferred_time') }}</legend>
+            <div class="hc-cks">
+              <label v-for="time in preferredTimeOptions" :key="time" class="hc-ck" :class="surveyData.userInfo.contactTime.includes(time) ? 'is-on' : ''">
+                <input v-model="surveyData.userInfo.contactTime" type="checkbox" :value="time" />{{ time }}
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="hc-nav flex-col-reverse items-start gap-4 md:flex-row md:items-center">
+          <button type="button" class="v4-btn-link" @click="goToPrev">← {{ t('service_home_care.survey.back_to_modify') }}</button>
+          <span class="flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-5">
+            <span class="text-sm">{{ t('service_home_care.survey.submit_note') }}</span>
+            <button type="button" class="hc-nx" :disabled="isSubmitting" @click="submitSurvey">{{ t('service_home_care.survey.submit_button') }} <span aria-hidden="true">→</span></button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Step 5：送出成功（目前流程改為開啟郵件程式，保留此畫面） -->
+      <div v-else-if="surveyStep === 5" class="flex flex-col items-start gap-6">
+        <span class="v4-mono text-[13px]">{{ t('service_home_care.v4.submitted') }}</span>
+        <h2 class="m-0 font-serif text-[40px] font-black leading-[1.2] md:text-[64px]"><span class="bg-foundation-beige">{{ t('service_home_care.survey.success_title') }}</span></h2>
+        <p class="m-0 max-w-[34em] text-lg leading-[1.9]">{{ t('service_home_care.survey.success_message') }}{{ t('service_home_care.survey.success_team_message') }}</p>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="tel:0287585858" class="inline-flex h-14 items-center bg-foundation-orange px-6 text-[19px] font-bold text-white no-underline">{{ t('service_home_care.v4.call_us') }}</a>
+          <button type="button" class="v4-btn-link" @click="resetSurvey">{{ t('service_home_care.survey.success_reset_button') }}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div v-if="toast.show" role="status" class="fixed right-4 top-24 z-[200] flex max-w-md items-start gap-4 border border-foundation-blue bg-paper px-5 py-4 md:right-8">
+      <span aria-hidden="true" class="mt-1.5 h-3 w-3 flex-none" :class="toast.type === 'success' ? 'bg-foundation-blue' : 'bg-foundation-orange'" />
+      <p class="m-0 flex-1 text-sm font-bold">{{ toast.message }}</p>
+      <button type="button" class="v4-btn-link !min-h-0 text-sm" @click="closeToast">×</button>
+    </div>
   </div>
 </template>
 
 <style scoped>
-@keyframes bounce-horizontal {
-  0%, 100% { transform: translateX(-10%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
-  50% { transform: translateX(0); animation-timing-function: cubic-bezier(0,0,0.2,1); }
-}
-
-@keyframes pulse-slow {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.6; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-bounce-horizontal {
-  animation: bounce-horizontal 1s infinite;
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 4s infinite;
-}
-
-.animate-bounce-slow {
-  animation: float 3s ease-in-out infinite;
-}
-
-.font-inter {
-  font-family: 'Inter', sans-serif;
-}
-
-.glass-nav {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-/* Custom transitions */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translateY(30px);
-}
-
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translateY(-30px);
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Base resets & improvements */
-input::placeholder {
-  color: #CBD5E1;
-  font-weight: 500;
-}
-
-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1.5rem center;
-  background-size: 1.25rem;
-}
-
-.section-anchor {
-  scroll-margin-top: 120px;
-}
+.hc-fl { display: flex; flex-direction: column; gap: 8px; min-width: 0; border: 0; margin: 0; padding: 0; }
+.hc-lb { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-size: 12px; letter-spacing: .04em; padding: 0; }
+.hc-in { box-sizing: border-box; height: 52px; width: 100%; padding: 0 14px; border: 1px solid #1e40af; border-radius: 0; background: #FAF9F6; color: #1e40af; font-size: 16px; }
+.hc-in::placeholder { color: #4b5fa8; }
+.hc-in.is-err { border-color: #f06e00; border-width: 2px; }
+.hc-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231e40af' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px; padding-right: 36px; }
+.hc-err { margin: 0; padding-left: 10px; border-left: 3px solid #f06e00; font-size: 14px; font-weight: 700; }
+.hc-cks { display: flex; flex-wrap: wrap; padding: 1px 0 0 1px; }
+.hc-ck { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 1px solid #1e40af; margin: -1px 0 0 -1px; cursor: pointer; font-size: 15px; background: #FAF9F6; color: #1e40af; text-align: left; }
+.hc-ck input, .hc-box { appearance: none; -webkit-appearance: none; flex: none; width: 14px; height: 14px; border: 1px solid #1e40af; border-radius: 0; margin: 0; background: #FAF9F6; }
+.hc-ck input:checked, .hc-ck.is-on .hc-box { background: #1e40af; }
+.hc-ck input:disabled { opacity: .35; }
+.hc-ck.is-on { background: #ffdc8c; }
+.hc-ck:has(input:disabled) { cursor: not-allowed; color: #4b5fa8; }
+.hc-yn { box-sizing: border-box; cursor: pointer; flex: 1 1 0; min-height: 150px; padding: 24px 28px; border: 1px solid #1e40af; background: #FAF9F6; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px; color: #1e40af; text-align: left; }
+.hc-yn:hover { background: #ffdc8c; }
+.hc-nx { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 28px; border: 0; background: #1e40af; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+.hc-nx:hover { background: #1a3895; }
+.hc-nx:disabled { opacity: .5; cursor: not-allowed; }
+.hc-nav { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #b4b4b4; padding-top: 16px; }
 </style>
