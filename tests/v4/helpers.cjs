@@ -25,6 +25,7 @@ function startServer() {
       res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' })
       fs.createReadStream(file).pipe(res)
     })
+    server.unref()
     server.listen(0, '127.0.0.1', () => {
       const { port } = server.address()
       resolve({ url: `http://127.0.0.1:${port}`, close: () => new Promise((r) => server.close(r)) })
