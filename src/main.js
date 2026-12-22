@@ -1,4 +1,3 @@
-import "animate.css";
 import "./assets/main.css";
 
 import { ViteSSG } from "vite-ssg";

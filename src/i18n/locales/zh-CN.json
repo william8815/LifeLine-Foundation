@@ -16,13 +16,31 @@
     "contact": "联络我们",
     "donate": "爱心捐款",
     "donate_short": "捐款",
-    "menu": "选单"
+    "menu": "选单",
+    "v4": {
+      "about": "关于我们",
+      "about_origin": "成立缘起",
+      "about_org": "组织介绍",
+      "about_history": "历史沿革",
+      "contact": "联络我们",
+      "links": "友站连结"
+    }
   },
   "common": {
     "foundation_name": "生命连线基金会",
     "foundation_name_en": "Lifeline",
     "support_us": "支持我们・爱心捐款",
-    "phone": "(02) 87585858"
+    "phone": "(02) 87585858",
+    "v4": {
+      "see_also": "延伸阅读",
+      "emergency_desc": "独居、需要一键求救的长辈",
+      "fall_desc": "曾经跌倒，或很怕跌倒的长辈",
+      "tracking_desc": "有失智倾向、担心走失的长辈",
+      "home_care_desc": "给诊所与社区医疗群",
+      "page_index": "本页章节",
+      "menu_open": "打开菜单",
+      "menu_close": "关闭菜单"
+    }
   },
   "seo": {
     "title": "生命连线基金会 - 官方网站",
