@@ -2,7 +2,7 @@
 const { test, before, after } = require('node:test')
 const assert = require('node:assert/strict')
 const { startServer, openPage, flatKeys, loadLocale, distHtml } = require('./helpers.cjs')
-const { V4_ROUTES } = require('./routes.cjs')
+const { V4_ROUTES, ALL_ROUTES } = require('./routes.cjs')
 
 let server
 before(async () => { server = await startServer() })
@@ -56,3 +56,7 @@ for (const route of V4_ROUTES) {
     })
   }
 }
+
+test('所有頁面都已改版', () => {
+  assert.deepEqual([...V4_ROUTES].sort(), [...ALL_ROUTES].sort())
+})
