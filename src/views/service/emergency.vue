@@ -1,12 +1,20 @@
 <script setup>
-import { ref, computed } from 'vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4SectionIndex from '@/components/v4/V4SectionIndex.vue'
+import V4Steps from '@/components/v4/V4Steps.vue'
+import V4Faq from '@/components/v4/V4Faq.vue'
+import V4SeeAlso from '@/components/v4/V4SeeAlso.vue'
+import V4MobileBar from '@/components/v4/V4MobileBar.vue'
+// images
+import emergency2_1 from '@/assets/images/services/emergency2_1.png'
+import emergency2_2 from '@/assets/images/services/emergency2_2.png'
 
-const { t, locale } = useI18n()
-const isZh_TW = computed(() => locale.value === 'zh-TW')
+const { t, tm, rt } = useI18n()
 
 // SEO Metadata
 useHead({
@@ -29,366 +37,155 @@ useSeoMeta({
   twitterTitle: computed(() => t('service_emergency.seo.twitter_title')),
   twitterDescription: computed(() => t('service_emergency.seo.twitter_description'))
 })
-// images
-import emergency1_1 from "@/assets/images/services/emergency1_1.png"
-import emergency1_2 from "@/assets/images/services/emergency1_2.png"
-import emergency1_3 from "@/assets/images/services/emergency1_3.png"
-import emergency1_4 from "@/assets/images/services/emergency1_4.png"
-import emergency2_1 from "@/assets/images/services/emergency2_1.png"
-import emergency2_2 from "@/assets/images/services/emergency2_2.png"
-import emergency2_3 from "@/assets/images/services/emergency2_3.png"
-import emergency2_4 from "@/assets/images/services/emergency2_4.png"
-import emergency2_5 from "@/assets/images/services/emergency2_5.jpg"
-
-const imageLoaded = ref({
-  emergency1_1: false,
-  emergency1_2: false,
-  emergency1_3: false,
-  emergency1_4: false,
-  emergency2_1: false,
-  emergency2_2: false,
-  emergency2_3: false,
-  emergency2_4: false,
-  emergency2_5: false
-})
-
-const activeTab = ref('intro')
-const tabs = computed(() => [
-  { id: 'intro', name: t('service_emergency.tabs.intro'), icon: 'sparkles' },
-  { id: 'workflow', name: t('service_emergency.tabs.workflow'), icon: 'arrows-right-left' },
-  { id: 'devices', name: t('service_emergency.tabs.devices'), icon: 'device-mobile' },
-  { id: 'fees', name: t('service_emergency.tabs.fees'), icon: 'credit-card' }
-])
-
-const workflowSteps = computed(() => [
-  {
-    id: 1,
-    title: t('service_emergency.workflow.step1_title'),
-    content: t('service_emergency.workflow.step1_content'),
-    icon: 'touch',
-    image: emergency1_1
-  },
-  {
-    id: 2,
-    title: t('service_emergency.workflow.step2_title'),
-    content: t('service_emergency.workflow.step2_content'),
-    icon: 'operator',
-    image: emergency1_2
-  },
-  {
-    id: 3,
-    title: t('service_emergency.workflow.step3_title'),
-    content: t('service_emergency.workflow.step3_content'),
-    icon: 'profile',
-    image: emergency1_3
-  },
-  {
-    id: 4,
-    title: t('service_emergency.workflow.step4_title'),
-    content: t('service_emergency.workflow.step4_content'),
-    icon: 'link',
-    image: emergency1_4
-  }   
-])
-
-const devices = computed(() => ({
-  machines: [
-    {
-      type: t('service_emergency.devices.machine1_type'),
-      desc: t('service_emergency.devices.machine1_desc'),
-      image: emergency2_1,
-      features: [
-        t('service_emergency.devices.machine1_feature1'),
-        t('service_emergency.devices.machine1_feature2'),
-        t('service_emergency.devices.machine1_feature3'),
-        t('service_emergency.devices.machine1_feature4'),
-        t('service_emergency.devices.machine1_feature5'),
-        t('service_emergency.devices.machine1_feature6'),
-        t('service_emergency.devices.machine1_feature7'),
-        t('service_emergency.devices.machine1_feature8')
-      ]
-    },
-    {
-      type: t('service_emergency.devices.machine2_type'),
-      desc: t('service_emergency.devices.machine2_desc'),
-      image: emergency2_2,
-      features: [
-        t('service_emergency.devices.machine2_feature1'),
-        t('service_emergency.devices.machine2_feature2'),
-        t('service_emergency.devices.machine2_feature3'),
-        t('service_emergency.devices.machine2_feature4'),
-        t('service_emergency.devices.machine2_feature5')
-      ]
-    }
-  ],
-  transmitters: [
-    {
-      type: t('service_emergency.devices.transmitter1_type'),
-      desc: t('service_emergency.devices.transmitter1_desc'),
-      image: emergency2_3,
-      specs: [
-        t('service_emergency.devices.transmitter1_spec1'),
-        t('service_emergency.devices.transmitter1_spec2'),
-        t('service_emergency.devices.transmitter1_spec3')
-      ]
-    },
-    {
-      type: t('service_emergency.devices.transmitter2_type'),
-      desc: t('service_emergency.devices.transmitter2_desc'),
-      image: emergency2_4,
-      specs: [
-        t('service_emergency.devices.transmitter2_spec1'),
-        t('service_emergency.devices.transmitter2_spec2'),
-        t('service_emergency.devices.transmitter2_spec3')
-      ]
-    },
-    {
-      type: t('service_emergency.devices.transmitter3_type'),
-      desc: t('service_emergency.devices.transmitter3_desc'),
-      image: emergency2_5,
-      specs: [
-        t('service_emergency.devices.transmitter3_spec1'),
-        t('service_emergency.devices.transmitter3_spec2'),
-        t('service_emergency.devices.transmitter3_spec3')
-      ]
-    }
-  ]
-}))
+const K = 'service_emergency.v4.'
+const list = (key) => tm(K + key).map((o) => (typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rt(v)])) : rt(o)))
+const index = computed(() => ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, label: t(K + 'idx_' + id) })))
+const steps = computed(() => list('steps').map((s, i) => ({ code: `B-${i + 1}`, ...s })))
+const t1 = computed(() => ({ cols: list('t1_cols'), rows: list('t1_rows') }))
+const t2 = computed(() => ({ cols: list('t2_cols'), rows: list('t2_rows') }))
+const faq = computed(() => list('faq'))
 </script>
 
 <template>
-  <div class="bg-gray-50 min-h-screen pb-32">
-    <PageHeader 
-      :title="t('service_emergency.page_header.title')" 
-      :subtitle="t('service_emergency.page_header.subtitle')"
-    />
+  <div class="v4-page">
+    <V4Guides />
 
-    <main class="container mx-auto px-4 md:px-6 -mt-10 md:-mt-20 relative z-30">
-      <div class="flex flex-col lg:flex-row gap-8">
-        
-        <!-- Sidebar Navigation -->
-        <aside class="lg:w-72 shrink-0">
-          <div class="bg-white/90 backdrop-blur-xl rounded-[32px] p-4 shadow-2xl border border-white sticky top-24">
-            <nav class="space-y-1.5">
-              <button 
-                v-for="tab in tabs" 
-                :key="tab.id"
-                @click="activeTab = tab.id"
-                :class="[
-                  'w-full flex items-center space-x-4 px-6 py-4 rounded-2xl transition-all duration-300 group',
-                  activeTab === tab.id 
-                    ? 'bg-foundation-blue text-white shadow-[0_10px_30px_rgba(30,64,175,0.2)]' 
-                    : 'text-gray-500 hover:bg-gray-50 hover:text-foundation-blue'
-                ]"
-              >
-                <span :class="[
-                  'w-1.5 h-1.5 rounded-full transition-all duration-300',
-                  activeTab === tab.id ? 'bg-foundation-beige scale-150' : 'bg-gray-300 group-hover:bg-foundation-beige'
-                ]"></span>
-                <span class="font-black tracking-widest text-sm text-left">{{ tab.name }}</span>
-              </button>
-            </nav>
-          </div>
-        </aside>
-
-        <!-- Main Content Area -->
-        <article class="flex-grow">
-          <transition 
-            name="fade-slide" 
-            mode="out-in"
-          >
-            <!-- Tab: Intro -->
-            <div v-if="activeTab === 'intro'" :key="'intro'" class="space-y-8">
-              <div class="bg-white rounded-[40px] p-10 md:p-16 shadow-premium border border-gray-100 relative overflow-hidden">
-                <div class="relative z-10">
-                   <h2 class="text-3xl md:text-4xl font-black text-foundation-blue mb-8 flex items-center italic">
-                     <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                     {{ t('service_emergency.intro.title') }}
-                   </h2>
-                   <div class="space-y-6 text-gray-500 text-lg md:text-xl font-medium leading-[2] italic">
-                     <p>{{ t('service_emergency.intro.paragraph1') }}</p>
-                     <p>{{ t('service_emergency.intro.paragraph2') }}</p>
-                     <p>{{ t('service_emergency.intro.paragraph3') }}</p>
-                   </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab: Workflow -->
-            <div v-else-if="activeTab === 'workflow'" :key="'workflow'" class="space-y-12">
-              <div class="bg-white rounded-[40px] p-8 md:p-16 shadow-premium border border-gray-100 overflow-hidden">
-
-                <h2 class="text-3xl md:text-4xl font-black text-foundation-blue mb-8 flex items-center italic">
-                  <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                  {{ t('service_emergency.workflow.title') }}
-                </h2>
-                
-                <div class="space-y-16 md:space-y-24 relative">
-                   <!-- Vertical connector line for desktop -->
-                   <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 border-l-2 border-dashed border-foundation-blue/10 -z-0"></div>
-
-                   <div 
-                     v-for="(step, idx) in workflowSteps" 
-                     :key="step.id" 
-                     class="relative z-10 flex flex-col md:flex-row items-center gap-10 md:gap-20 group"
-                     :class="idx % 2 === 1 ? 'md:flex-row-reverse' : ''"
-                   >
-                      <!-- Image Side -->
-                      <div class="w-full md:w-1/2">
-                        <div class="relative rounded-[32px] overflow-hidden shadow-xl border border-gray-100 transition-all duration-700 group-hover:shadow-foundation-blue/10 group-hover:-translate-y-2">
-                           <img :src="step.image" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" :class="imageLoaded[step.image] ? 'opacity-100' : 'opacity-0'"  :alt="step.title" loading="lazy" @load="imageLoaded[step.image] = true">
-                           <!-- Step Number Badge Overlay -->
-                           <div class="absolute top-4" :class="idx % 2 === 1 ? 'right-4' : 'left-4'">
-                              <div class="w-12 h-12 rounded-2xl bg-foundation-blue text-white flex items-center justify-center font-black shadow-lg">
-                                {{ step.id }}
-                              </div>
-                           </div>
-                        </div>
-                      </div>
-
-                      <!-- Content Side -->
-                      <div class="w-full md:w-1/2 space-y-6 text-center" :class="idx % 2 === 1 ? 'md:text-right' : 'md:text-left'">
-                        <div 
-                          class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-foundation-blue/5 text-foundation-blue mb-2 border border-foundation-blue/10 group-hover:bg-foundation-blue group-hover:text-white transition-all duration-500"
-                          :class="idx % 2 === 1 ? 'md:ml-auto' : ''"
-                        >
-                          <Icon v-if="step.id === 1" name="pointer" class="w-7 h-7" />
-                          <Icon v-if="step.id === 2" name="person" class="w-7 h-7" />
-                          <Icon v-if="step.id === 3" name="file" class="w-7 h-7" />
-                          <Icon v-if="step.id === 4" name="cycle" class="w-7 h-7" />
-                        </div>
-                        <h3 class="text-3xl font-black text-foundation-blue tracking-tighter">{{ step.title }}</h3>
-                        <p class="text-gray-500 font-medium leading-relaxed text-lg max-w-lg" :class="idx % 2 === 1 ? 'md:ml-auto' : 'md:mr-auto'">{{ step.content }}</p>
-                      </div>
-                   </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab: Devices -->
-            <div v-else-if="activeTab === 'devices'" :key="'devices'" class="space-y-12">
-              <div class="bg-white rounded-[40px] p-8 md:p-16 shadow-premium border border-gray-100 overflow-hidden">
-                <!-- Peace Machines -->
-                <section>
-                  <div class="flex items-center space-x-6 mb-10">
-                    <h2 class="text-3xl md:text-4xl font-black text-foundation-blue flex items-center italic">
-                      <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                      {{ t('service_emergency.devices.machines_title') }}
-                    </h2>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div v-for="machine in devices.machines" :key="machine.type" class="bg-white rounded-[40px] overflow-hidden shadow-premium border border-gray-100 group">
-                        <div class="overflow-hidden relative aspect-[1/1]">
-                          <img :src="machine.image" class="w-full h-full object-contain transition-all duration-500" :class="imageLoaded[machine.type] ? 'opacity-100' : 'opacity-0'" :alt="machine.type" loading="lazy" @load="imageLoaded[machine.type] = true">
-                          <div class="absolute top-6 left-6">
-                            <span class="px-6 py-2 bg-foundation-blue text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl">{{ machine.type }}</span>
-                          </div>
-                        </div>
-                        <div class="p-6">
-                          <p class="text-gray-500 font-medium mb-8 italic-prose leading-relaxed">{{ machine.desc }}</p>
-                          <ul class="space-y-4">
-                              <li v-for="f in machine.features" :key="f" class="flex items-start text-sm font-medium text-gray-400 group/li">
-                                <Icon name="checkOutline" class="w-4 h-4 text-foundation-lightblue mr-3 mt-0.5 shrink-0 transition-transform" />
-                                {{ f }}
-                              </li>
-                          </ul>
-                        </div>
-                    </div>
-                  </div>
-                </section>
-
-                <!-- Transmitters -->
-                <section>
-                  <div class="flex items-center space-x-6 mt-10 mb-10">
-                    <h2 class="text-3xl md:text-4xl font-black text-foundation-blue flex items-center italic">
-                      <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                      {{ t('service_emergency.devices.transmitters_title') }}
-                    </h2>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div v-for="item in devices.transmitters" :key="item.type" class="bg-white rounded-[40px] p-6 shadow-premium border border-gray-100 group">
-                        <div class="aspect-square rounded-[32px] overflow-hidden mb-4 border border-gray-50">
-                          <img :src="item.image" class="w-full h-full object-contain transition-transform duration-1000">
-                        </div>
-                        <h3 class="text-2xl font-black text-foundation-blue mb-4 tracking-tighter">{{ item.type }}</h3>
-                        <p class="text-gray-400 font-medium text-sm mb-4 leading-relaxed italic">{{ item.desc }}</p>
-                        <ul class="space-y-2 border-t border-gray-50 pt-4">
-                          <li v-for="spec in item.specs" :key="spec" class="flex items-start text-xs font-bold text-gray-400">
-                              <span class="w-1.5 h-1.5 rounded-full bg-foundation-lightblue mr-3 mt-1.5 shrink-0"></span>
-                              {{ spec }}
-                          </li>
-                        </ul>
-                    </div>
-                  </div>
-                </section>
-              </div>
-            </div>
-
-            <!-- Tab: Fees -->
-            <div v-else-if="activeTab === 'fees'" :key="'fees'" class="space-y-8">
-              <div class="bg-white rounded-[40px] p-10 md:p-16 shadow-premium border border-gray-100 relative overflow-hidden">
-                <div class="relative z-10 flex flex-col xl:flex-row items-center gap-16">
-                   <div class="flex-grow space-y-8">
-                      <h2 class="text-3xl md:text-4xl font-black text-foundation-blue flex items-center italic">
-                        <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                        {{ t('service_emergency.fees.title') }}
-                      </h2>
-                      <div class="space-y-6 text-gray-500 text-lg font-medium leading-relaxed italic">
-                         <p>{{ t('service_emergency.fees.paragraph1') }}</p>
-                         <p>{{ t('service_emergency.fees.paragraph2') }}</p>
-                         <p class="text-foundation-blue font-black">{{ t('service_emergency.fees.paragraph3') }}</p>
-                         <p class="text-sm bg-gray-50 p-4 rounded-xl border-l-4 border-foundation-beige">{{ t('service_emergency.fees.note') }}</p>
-                      </div>
-                   </div>
-                   <div class="w-full md:w-80 shrink-0">
-                      <div class="bg-gradient-to-br from-foundation-blue to-blue-900 rounded-[32px] p-8 text-white shadow-2xl relative overflow-hidden group">
-                         <div class="relative z-10 space-y-8">
-                            <div>
-                               <p class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-2">{{ t('service_emergency.fees.hotline_label') }}</p>
-                               <a href="tel:0800056789" class="text-2xl font-black hover:text-foundation-beige transition-colors">0800-056-789</a>
-                            </div>
-                            <div class="pt-8 border-t border-white/10">
-                               <p class="text-sm font-bold opacity-80 mb-6 italic">{{ t('service_emergency.fees.more_info') }}</p>
-                               <RouterLink to="/contact" class="flex items-center justify-between w-full p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all group/btn">
-                                  <span class="font-black">{{ t('service_emergency.fees.contact_us') }}</span>
-                                  <Icon name="arrowForward" class="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
-                               </RouterLink>
-                            </div>
-                         </div>
-                         <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-1000"></div>
-                      </div>
-                   </div>
-                </div>
-              </div>
-            </div>
-          </transition>
-        </article>
-
+    <!-- 標題 -->
+    <section class="relative z-[1]" :aria-label="t(K + 'title_1') + t(K + 'title_2')">
+      <p aria-hidden="true" class="absolute left-[1.4%] top-20 m-0 hidden font-serif text-[20px] font-bold tracking-[.2em] [writing-mode:vertical-rl] lg:block">{{ t(K + 'vertical') }}</p>
+      <div class="v4-grid lg:min-h-[640px] lg:content-start">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-5 text-xs md:col-[2/6] md:pl-6 md:pt-8 md:text-[13px] lg:row-start-1">
+          <RouterLink to="/" class="underline underline-offset-4">{{ t('nav.v4.home') }}</RouterLink> / {{ t(K + 'crumb_services') }} / S-01 {{ t('nav.service_emergency') }}
+        </p>
+        <div class="col-[2/3] mt-6 flex flex-col gap-2 md:col-[2/6] md:pl-4 lg:col-[2/5] lg:row-start-2">
+          <span class="v4-mono v4-paper self-start text-xs md:pl-2 md:text-[13px]">S-01 / EMERGENCY · {{ t(K + 'tag') }}</span>
+          <h1 class="v4-paper m-0 self-start font-serif text-[52px] font-black leading-[1.1] md:text-[96px] lg:text-[clamp(96px,8.9vw,128px)]">
+            {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2') }}
+          </h1>
+        </div>
+        <figure class="col-[2/3] m-0 mt-8 md:col-[2/7] lg:col-[5/7] lg:row-[1/6] lg:mt-10 lg:pl-6">
+          <img :src="emergency2_1" :alt="t(K + 'img_alt')" class="block h-[260px] w-full bg-black object-cover md:h-[420px] lg:h-[460px]" />
+          <div class="v4-dim v4-mono"><span>{{ t(K + 'img_dim') }}</span></div>
+          <figcaption class="v4-mono v4-paper mt-2.5 text-xs">{{ t(K + 'fig') }}</figcaption>
+        </figure>
+        <p class="v4-paper col-[2/3] m-0 mt-8 text-base leading-[1.9] md:col-[3/5] md:pl-4 md:text-lg lg:row-start-3 lg:mt-10">
+          {{ t(K + 'lead_a') }}<span class="v4-hl">{{ t(K + 'lead_hl') }}</span>{{ t(K + 'lead_b') }}
+        </p>
+        <div class="col-[2/3] mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 pb-12 md:col-[3/6] md:pl-4 lg:row-start-4 lg:pb-14">
+          <a href="tel:0287585858" class="inline-flex h-14 items-center bg-foundation-orange px-6 text-[19px] font-bold text-white no-underline hover:bg-[#d45f00]">{{ t(K + 'consult') }}</a>
+          <RouterLink to="/service-risk-check" class="v4-link v4-paper">{{ t(K + 'check') }}</RouterLink>
+        </div>
       </div>
-    </main>
+    </section>
+
+    <V4SectionIndex :items="index" tel />
+
+    <!-- A 認識系統 -->
+    <section id="a" class="v4-anchor relative z-[1] v4-grid">
+      <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs md:col-[2/7] md:px-0 md:text-[13px] lg:col-[2/3] lg:px-6 lg:pt-12">A / {{ t(K + 'idx_a') }}</p>
+      <div class="v4-paper col-[2/3] flex flex-col gap-6 pb-14 pt-4 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-16 lg:pt-12">
+        <p class="m-0 max-w-[18em] font-serif text-[30px] font-black leading-[1.45] md:text-[40px] lg:text-[48px]">
+          {{ t(K + 'a_title_a') }}<span class="v4-hl">{{ t(K + 'a_title_hl') }}</span>{{ t(K + 'a_title_b') }}
+        </p>
+        <p class="m-0 max-w-[40em] text-base leading-[1.95] md:text-lg">{{ t(K + 'a_desc') }}</p>
+      </div>
+    </section>
+
+    <!-- B 運作方式 -->
+    <section id="b" class="v4-anchor v4-sec" :aria-labelledby="'b-t'">
+      <V4CrossRow />
+      <div class="v4-grid pb-12 pt-10 lg:min-h-[420px] lg:pb-0 lg:pt-0">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 self-start md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-11">
+          <span class="v4-mono text-xs md:text-[13px]">B / {{ t(K + 'idx_b') }}</span>
+          <h2 id="b-t" class="m-0 font-serif text-[28px] font-black leading-[1.35] md:text-[30px]">{{ t(K + 'b_title_1') }}<br class="hidden lg:block" />{{ t(K + 'b_title_2') }}</h2>
+        </div>
+        <V4Steps class="col-[2/3] mt-8 md:col-[2/7] lg:col-[3/8] lg:mt-0 lg:pr-12" :steps="steps" />
+      </div>
+    </section>
+
+    <!-- C 裝置規格 -->
+    <section id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_43.3333%_5%]">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:px-6 lg:py-12">
+          <span class="v4-mono text-xs md:text-[13px]">C / {{ t(K + 'idx_c') }}</span>
+          <h2 id="c-t" class="m-0 font-serif text-[28px] font-black leading-[1.35] md:text-[30px]">
+            {{ t(K + 'c_title_1') }}<br class="hidden lg:block" />{{ t(K + 'c_title_2') }}<br class="hidden lg:block" />{{ t(K + 'c_title_3') }}
+          </h2>
+        </div>
+        <div class="col-[2/3] flex flex-col gap-3 bg-paper pt-8 lg:col-[3/4] lg:px-6 lg:py-12">
+          <img :src="emergency2_2" :alt="t(K + 'phone_alt')" class="block h-[220px] w-full bg-white object-contain md:h-[300px]" />
+          <div class="v4-dim v4-mono"><span>{{ t(K + 'phone_dim') }}</span></div>
+          <p class="m-0 mt-2 text-[15px] leading-[1.85]">{{ t(K + 'phone_desc') }}</p>
+        </div>
+        <div class="col-[2/3] bg-paper pb-12 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pb-14 lg:pt-12">
+          <div class="overflow-x-auto">
+            <table class="v4-spec">
+              <caption class="v4-mono pb-3 text-left text-[13px]">表 C-1　{{ t(K + 't1_caption') }}</caption>
+              <thead><tr><th v-for="c in t1.cols" :key="c" scope="col">{{ c }}</th></tr></thead>
+              <tbody>
+                <tr v-for="r in t1.rows" :key="r.name">
+                  <th scope="row" class="whitespace-nowrap !font-serif !text-[20px] !font-bold !tracking-normal">{{ r.name }}</th>
+                  <td>{{ r.use }}</td>
+                  <td class="v4-mono text-[13px]">{{ r.spec }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-9 overflow-x-auto">
+            <table class="v4-spec">
+              <caption class="v4-mono pb-3 text-left text-[13px]">表 C-2　{{ t(K + 't2_caption') }}</caption>
+              <thead><tr><th v-for="c in t2.cols" :key="c" scope="col">{{ c }}</th></tr></thead>
+              <tbody>
+                <tr v-for="r in t2.rows" :key="r.name">
+                  <th scope="row" class="whitespace-nowrap !font-serif !text-[20px] !font-bold !tracking-normal">{{ r.name }}</th>
+                  <td>{{ r.use }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D 服務費用 -->
+    <section id="d" class="v4-anchor v4-sec" aria-labelledby="d-t">
+      <V4CrossRow />
+      <div class="v4-grid">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs md:col-[2/7] md:text-[13px] lg:col-[2/3] lg:px-6 lg:pt-12">D / {{ t(K + 'idx_d') }}</p>
+        <div class="col-[2/3] grid items-start gap-8 bg-paper pb-14 pt-4 md:col-[2/7] lg:col-[3/7] lg:grid-cols-2 lg:gap-12 lg:px-6 lg:pb-16 lg:pt-12">
+          <div class="flex flex-col gap-5">
+            <h2 id="d-t" class="m-0 font-serif text-[28px] font-black leading-[1.4] md:text-[36px] lg:text-[clamp(32px,3.05vw,44px)]">
+              {{ t(K + 'd_title_a') }}<br /><span class="v4-hl">{{ t(K + 'd_title_hl') }}</span>
+            </h2>
+            <p class="m-0 text-base leading-[1.9] md:text-[17px]">{{ t(K + 'd_desc') }}</p>
+          </div>
+          <div class="flex flex-col border border-foundation-blue">
+            <div class="flex items-baseline gap-4 border-b border-foundation-blue px-5 py-5 md:px-6">
+              <span class="v4-mono text-xs">NOTE</span><b class="text-base md:text-[17px]">{{ t(K + 'd_note') }}</b>
+            </div>
+            <a href="tel:0287585858" class="flex flex-col bg-foundation-orange px-5 py-5 text-white no-underline hover:bg-[#d45f00] md:px-6">
+              <b class="text-[19px]">{{ t(K + 'd_call') }}</b>
+              <b class="text-[32px] leading-[1.2] md:text-[40px]">(02) 87585858</b>
+            </a>
+            <a href="mailto:foundation@lifeline.net.tw" class="break-all px-5 py-[18px] text-base underline-offset-[5px] md:px-6">
+              <span class="v4-mono mr-3 text-xs">MAIL</span>foundation@lifeline.net.tw
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E 常見問題 -->
+    <section id="e" class="v4-anchor v4-sec" aria-labelledby="e-t">
+      <V4CrossRow />
+      <div class="v4-grid">
+        <h2 id="e-t" class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs font-normal md:col-[2/7] md:text-[13px] lg:col-[2/3] lg:px-6 lg:pt-12">E / {{ t(K + 'idx_e') }}</h2>
+        <V4Faq prefix="E" :items="faq" class="v4-paper col-[2/3] pb-12 pt-2 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-14 lg:pt-8" />
+      </div>
+    </section>
+
+    <V4SeeAlso current="emergency" />
+    <V4MobileBar />
   </div>
 </template>
-
-<style scoped>
-.shadow-premium {
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.04);
-}
-
-.italic-prose p {
-  font-style: italic;
-}
-
-/* Tab Transitions */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translateY(20px);
-}
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translateY(-20px);
-}
-</style>

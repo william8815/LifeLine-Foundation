@@ -6,9 +6,10 @@ import V4Guides from '@/components/v4/V4Guides.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4Label from '@/components/v4/V4Label.vue'
 import V4Button from '@/components/v4/V4Button.vue'
+import V4Steps from '@/components/v4/V4Steps.vue'
 // images
 import imgHero from '@/assets/images/hero-banner.jpeg'
-import imgEmergency from '@/assets/images/services/emergency2_2.png'
+import imgEmergency from '@/assets/images/services/emergency2_1.png'
 import imgFall from '@/assets/images/services/falldetection1_1.png'
 import imgTracking from '@/assets/images/services/tracking1_1.png'
 import imgHomeCare from '@/assets/images/hero-banner2.jpg'
@@ -32,7 +33,9 @@ useSeoMeta({
   twitterImage: imgHero,
 })
 
-const steps = computed(() => tm('home.v4.steps').map((s) => ({ title: rt(s.title), desc: rt(s.desc) })))
+const steps = computed(() =>
+  tm('home.v4.steps').map((s, i) => ({ code: `${String.fromCharCode(65 + i)} · STEP 0${i + 1}`, title: rt(s.title), desc: rt(s.desc) }))
+)
 const STAT_VALUES = ['1.2M+', '500+', '20', '1k+']
 // 手機 2×2、平板以上一列四格（Tailwind 需要完整 class 字串）
 const STAT_CELLS = [
@@ -95,31 +98,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
           </h2>
           <p class="m-0 text-[15px] leading-[1.8]">{{ t('home.v4.how_desc') }}</p>
         </div>
-        <ol class="relative col-[2/3] m-0 mt-8 grid list-none gap-4 p-0 pl-6 md:col-[2/7] md:pl-10 lg:col-[3/8] lg:mt-0 lg:pr-12 lg:grid-cols-4 lg:gap-14 lg:py-[60px] lg:pl-6">
-          <span aria-hidden="true" class="absolute bottom-6 left-[3px] top-6 w-0.5 bg-foundation-lightblue md:left-4 lg:hidden" />
-          <li
-            v-for="(step, i) in steps"
-            :key="i"
-            class="v4-node relative self-start"
-            :class="i % 2 === 1 ? 'lg:mt-[150px]' : ''"
-          >
-            <span aria-hidden="true" class="absolute left-[-25px] top-6 h-2 w-2 bg-foundation-lightblue md:left-[-28px] lg:hidden" />
-            <span class="v4-mono text-xs">{{ String.fromCharCode(65 + i) }} · STEP 0{{ i + 1 }}</span>
-            <b class="font-serif text-[22px]">{{ step.title }}</b>
-            <span class="text-sm leading-[1.7]">{{ step.desc }}</span>
-            <svg
-              v-if="i < steps.length - 1"
-              aria-hidden="true"
-              class="absolute left-full hidden lg:block"
-              :class="i % 2 === 0 ? 'top-[58px]' : 'top-[-92px]'"
-              width="56" height="158" viewBox="0 0 56 158" fill="none"
-            >
-              <polyline :points="i % 2 === 0 ? '0,4 28,4 28,154 56,154' : '0,154 28,154 28,4 56,4'" stroke="#60a5fa" stroke-width="2" />
-              <rect x="24" :y="i % 2 === 0 ? 0 : 150" width="8" height="8" fill="#60a5fa" />
-              <rect x="24" :y="i % 2 === 0 ? 150 : 0" width="8" height="8" fill="#60a5fa" />
-            </svg>
-          </li>
-        </ol>
+        <V4Steps class="col-[2/3] mt-8 md:col-[2/7] lg:col-[3/8] lg:mt-0 lg:pr-12" :steps="steps" />
       </div>
     </section>
 
