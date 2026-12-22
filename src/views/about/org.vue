@@ -1,11 +1,13 @@
 <script setup>
 import { computed } from 'vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
+import { RouterLink } from 'vue-router'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4AboutNav from '@/components/v4/V4AboutNav.vue'
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
 
 // SEO Metadata
 useHead({
@@ -28,154 +30,122 @@ useSeoMeta({
   twitterDescription: computed(() => t('about_org.seo.twitter_description'))
 })
 
-// Statistics Data
-const stats = computed(() => [
-  { labelKey: 'about_org.stats.stat1_label', valueKey: 'about_org.stats.stat1_value', icon: 'hospital' },
-  { labelKey: 'about_org.stats.stat2_label', valueKey: 'about_org.stats.stat2_value', icon: 'users' },
-  { labelKey: 'about_org.stats.stat3_label', valueKey: 'about_org.stats.stat3_value', icon: 'clock' },
-  { labelKey: 'about_org.stats.stat4_label', valueKey: 'about_org.stats.stat4_value', icon: 'calendar' }
-])
-
-const partners = computed(() => [
-  t('about_org.partners.partner1'),
-  t('about_org.partners.partner2'),
-  t('about_org.partners.partner3'),
-  t('about_org.partners.partner4'),
-  t('about_org.partners.partner5')
-])
+const K = 'about_org.v4.'
+const list = (key) => tm(K + key).map((o) => (typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rt(v)])) : rt(o)))
+const STAT_VALUES = ['about_org.stats.stat1_value', 'about_org.stats.stat2_value', 'about_org.stats.stat3_value', 'about_org.stats.stat4_value']
+const stats = computed(() => list('stats').map((label, i) => ({ value: t(STAT_VALUES[i]), label })))
+const partners = computed(() => list('partners'))
+// 網絡圖節點：桌機依設計稿位置絕對定位（720×540 換算百分比），手機／平板改為中心在上的直列
+const NODE_POS = [
+  'lg:left-[9.7%] lg:top-[8.9%]',
+  'lg:left-[77.8%] lg:top-[8.9%]',
+  'lg:left-[2.8%] lg:top-[45.9%]',
+  'lg:left-[84.7%] lg:top-[45.9%]',
+  'lg:left-[5.6%] lg:top-[83%]',
+  'lg:left-[77.8%] lg:top-[83%]',
+]
+const nodes = computed(() => list('nodes').map((label, i) => ({ label, pos: NODE_POS[i] })))
+const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border-t border-foundation-gray pt-6 md:border-l md:border-t-0 md:pl-4 md:pt-0 lg:pl-6', 'border-l border-t border-foundation-gray pl-4 pt-6 md:border-t-0 md:pt-0 lg:pl-6']
 </script>
 
 <template>
-  <div class="bg-white min-h-screen pb-32">
-    <PageHeader 
-      :title="t('about_org.page_header.title')" 
-      :subtitle="t('about_org.page_header.subtitle')"
-    />
+  <div class="v4-page">
+    <V4Guides />
+    <V4AboutNav current="org" />
 
-    <main class="relative">
-      <div class="container mx-auto px-4 md:px-8 -mt-10 md:-mt-20 relative z-30">
-        <div class="bg-white rounded-[40px] shadow-[0_20px_100px_rgba(0,0,0,0.06)] p-8 md:p-16 border border-gray-50 overflow-hidden relative">
-          <!-- Background Decoration -->
-          <div class="absolute top-0 right-0 w-96 h-96 bg-foundation-blue/5 rounded-full blur-3xl -mr-48 -mt-48"></div>
+    <!-- 標題 -->
+    <section class="relative z-[1]" aria-labelledby="ag-h1">
+      <div class="v4-grid pb-12 lg:min-h-[520px] lg:content-start lg:pb-16">
+        <span class="v4-mono v4-paper col-[2/3] self-start pt-8 text-xs md:col-[2/6] md:pl-6 md:text-[13px] lg:row-start-1 lg:pt-12">10 / {{ t(K + 'section') }} · ORGANIZATION</span>
+        <h1 id="ag-h1" class="v4-paper col-[2/3] m-0 mt-4 self-start justify-self-start font-serif text-[48px] font-black leading-[1.15] md:col-[2/6] md:pl-4 md:text-[88px] lg:row-start-2 lg:text-[clamp(88px,8.3vw,120px)]">
+          {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+        </h1>
+        <p class="v4-paper col-[2/3] m-0 mt-8 text-base leading-[1.9] md:col-[3/5] md:pl-4 md:text-[17px] lg:col-[5/6] lg:row-start-3 lg:mt-6">{{ t(K + 'lead') }}</p>
+        <div class="v4-paper col-[2/3] mt-10 flex flex-col gap-2 border-t border-foundation-blue pt-5 md:col-[3/5] md:pl-4 lg:col-[6/7] lg:row-[1/4] lg:mt-12 lg:self-start lg:border-t-0 lg:px-6 lg:pt-0">
+          <span class="v4-mono text-xs">FOUNDED {{ t(K + 'founded') }}</span>
+          <b class="font-serif text-[48px] font-black leading-none md:text-[64px]">1974</b>
+          <span class="text-sm leading-[1.8]">{{ t(K + 'founded_text') }}</span>
+        </div>
+      </div>
+    </section>
 
-          <div class="max-w-5xl mx-auto">
-            
-            <!-- Section 1: 24/7 Service -->
-            <div class="relative mb-16">
-              <div class="grid grid-cols-1 gap-16 items-center">
-                <div class="">
-                  <div class="inline-flex items-center space-x-2 bg-foundation-orange/5 text-foundation-orange px-4 py-2 rounded-full mb-8">
-                    <div class="w-1.5 h-1.5 bg-foundation-orange rounded-full animate-ping"></div>
-                    <span class="text-xs font-black uppercase tracking-widest">{{ t('about_org.service.badge') }}</span>
-                  </div>
-                  <h2 class="text-4xl md:text-6xl font-black text-foundation-blue leading-tight mb-8">
-                    {{ t('about_org.service.title_line1') }}<span class="text-foundation-lightblue">{{ t('about_org.service.title_line2') }}</span>
-                  </h2>
-                  <p class="text-gray-600 leading-relaxed text-xl mb-10 font-medium">
-                    {{ t('about_org.service.description') }}
-                  </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div class="flex items-center space-x-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-foundation-blue/10 hover:bg-white hover:shadow-xl transition-all">
-                       <Icon name="home" class="w-8 h-8 text-foundation-blue shrink-0" />
-                       <p class="text-gray-500 text-sm">{{ t('about_org.service.feature1') }}</p>
-                    </div>
-                    <div class="flex items-center space-x-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-foundation-blue/10 hover:bg-white hover:shadow-xl transition-all">
-                       <Icon name="key" class="w-8 h-8 text-foundation-blue shrink-0" />
-                       <p class="text-gray-500 text-sm">{{ t('about_org.service.feature2') }}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <!-- 救援網絡 -->
+    <section class="v4-sec" aria-labelledby="ag-net">
+      <V4CrossRow />
+      <div class="v4-grid pb-14 lg:pb-16">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 md:col-[2/7] lg:col-[2/3] lg:row-start-1 lg:px-6 lg:pt-11">
+          <span class="v4-mono text-[13px]">N / {{ t(K + 'net_label') }}</span>
+          <h2 id="ag-net" class="m-0 font-serif text-[30px] font-black leading-[1.35] lg:text-[22px] xl:text-[26px]">{{ t(K + 'net_title_1') }}<br />{{ t(K + 'net_title_2') }}</h2>
+        </div>
+        <div class="v4-paper col-[2/3] mt-6 flex flex-col gap-4 md:col-[2/7] lg:col-[3/4] lg:row-start-1 lg:mt-11 lg:px-6">
+          <p class="m-0 text-base leading-[1.95] md:text-[17px]">{{ t(K + 'net_a') }}<span class="v4-hl">{{ t(K + 'net_hl') }}</span>{{ t(K + 'net_b') }}</p>
+          <p class="m-0 border-t border-foundation-gray pt-3.5 text-[15px] leading-[1.85]"><span class="v4-mono text-xs">N-1　</span>{{ t(K + 'net_f1') }}</p>
+          <p class="m-0 border-t border-foundation-gray pt-3.5 text-[15px] leading-[1.85]"><span class="v4-mono text-xs">N-2　</span>{{ t(K + 'net_f2') }}</p>
+        </div>
+        <figure data-testid="rescue-network" class="relative col-[2/3] m-0 mt-10 md:col-[2/7] lg:col-[4/7] lg:row-start-1 lg:mx-6 lg:mt-10 lg:aspect-[4/3]">
+          <svg aria-hidden="true" class="absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 720 540" preserveAspectRatio="none" fill="none">
+            <g stroke="#60a5fa" stroke-width="2" vector-effect="non-scaling-stroke">
+              <polyline points="360,270 360,70 150,70" vector-effect="non-scaling-stroke" /><polyline points="360,70 570,70" vector-effect="non-scaling-stroke" />
+              <polyline points="360,270 100,270" vector-effect="non-scaling-stroke" /><polyline points="360,270 620,270" vector-effect="non-scaling-stroke" />
+              <polyline points="360,270 360,470 150,470" vector-effect="non-scaling-stroke" /><polyline points="360,470 570,470" vector-effect="non-scaling-stroke" />
+            </g>
+          </svg>
+          <div class="relative flex h-[100px] w-full flex-col items-center justify-center gap-1 bg-foundation-blue text-white md:w-[260px] lg:absolute lg:left-[37.5%] lg:top-[40.7%] lg:w-1/4">
+            <span class="v4-mono text-[11px]">24/7 CENTER</span>
+            <b class="font-serif text-[22px]">{{ t(K + 'center') }}</b>
+          </div>
+          <ul class="m-0 ml-6 list-none border-l-2 border-foundation-lightblue p-0 pt-2 md:ml-8 lg:static lg:ml-0 lg:border-0 lg:pt-0">
+            <li v-for="n in nodes" :key="n.label" class="relative flex items-center pt-4 lg:absolute lg:pt-0" :class="n.pos">
+              <span aria-hidden="true" class="h-0.5 w-6 bg-foundation-lightblue lg:hidden" />
+              <span class="whitespace-nowrap border border-foundation-blue bg-paper px-3.5 py-2.5 text-base font-bold">{{ n.label }}</span>
+            </li>
+          </ul>
+          <figcaption class="v4-mono v4-paper mt-6 inline-block text-[11px] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-1.5">DIAGRAM N-0　{{ t(K + 'diagram') }}</figcaption>
+        </figure>
+      </div>
+    </section>
 
-            <!-- Stats Bar Section -->
-            <div class="mb-32 relative">
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-12">
-                <div v-for="(stat, index) in stats" :key="stat.labelKey" class="relative">
-                  <div class="flex flex-col items-center">
-                    <span class="text-gray-100 text-6xl font-black italic absolute -top-8 -left-2 z-0 opacity-40">0{{ index + 1 }}</span>
-                    <p class="text-4xl md:text-5xl font-black text-foundation-blue mb-2 relative z-10 tracking-tighter">{{ t(stat.valueKey) }}</p>
-                    <p class="text-gray-400 font-bold uppercase tracking-widest text-[1rem] relative z-10">{{ t(stat.labelKey) }}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Section 2: History Card -->
-            <div class="relative mb-32 group">
-              <div class="bg-gray-50 rounded-[50px] overflow-hidden border border-gray-100 shadow-sm group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-500">
-                <div class="flex flex-col lg:flex-row">
-                  <div class="lg:w-1/3 bg-foundation-blue p-6 md:p-12 flex flex-col justify-center items-center text-center relative overflow-hidden">
-                    <!-- Background Ornament -->
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1),transparent)]"></div>
-                    <div class="relative z-10">
-                      <p class="text-white/60 text-sm font-black tracking-widest uppercase mb-4">{{ t('about_org.history.founded') }}</p>
-                      <p class="text-7xl font-black text-white tracking-tighter italic">{{ t('about_org.stats.stat4_value') }}</p>
-                      <div class="w-12 h-1 bg-foundation-beige mx-auto mt-6 rounded-full"></div>
-                    </div>
-                  </div>
-                  <div class="lg:w-2/3 p-6 md:p-10 space-y-8">
-                    <div>
-                      <h3 class="text-3xl font-black text-foundation-blue mb-6">{{ t('about_org.history.title') }}</h3>
-                      <p class="text-gray-600 leading-relaxed text-lg">{{ t("about_org.history.description") }}</p>
-                    </div>
-                    <div class="bg-foundation-blue/5 rounded-3xl p-8 border-l-4 border-foundation-beige">
-                      <p class="text-gray-700 font-bold leading-relaxed mb-0 italic">
-                        {{ t('about_org.history.quote') }}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Section 3: Trust & Partners -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-              <div>
-                <span class="text-foundation-orange font-black uppercase tracking-widest text-xs mb-4 block">{{ t('about_org.trust.badge') }}</span>
-                <h3 class="text-3xl font-black text-foundation-blue mb-8 leading-tight">{{ t('about_org.trust.title_line1') }}<br>{{ t('about_org.trust.title_line2') }}</h3>
-                <p class="text-gray-600 leading-relaxed text-lg mb-8">{{ t('about_org.trust.description') }}</p>
-                <div class="flex items-center space-x-6 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-                  <div class="flex flex-col">
-                    <span class="text-4xl font-black text-foundation-blue italic tracking-tighter">{{ t('about_org.trust.north_america') }}</span>
-                    <span class="text-[10px] font-bold tracking-widest text-foundation-blue uppercase">{{ t('about_org.trust.standard') }}</span>
-                  </div>
-                </div>
-              </div>
-              
-              <div class="relative">
-                <div class="absolute -inset-4 bg-foundation-blue/5 rounded-[40px] -rotate-2"></div>
-                <div class="relative bg-white border border-gray-100 rounded-[40px] p-10 shadow-lg">
-                  <h4 class="text-foundation-blue font-black uppercase tracking-widest text-xs mb-8 flex items-center">
-                    <span class="w-2 h-2 bg-foundation-orange rounded-full mr-3"></span>
-                    {{ t('about_org.partners.title') }}
-                  </h4>
-                  <div class="flex flex-wrap gap-3">
-                    <span v-for="tag in partners" :key="tag" class="px-5 py-3 bg-gray-50 border border-transparent rounded-2xl text-foundation-blue font-bold text-sm hover:border-foundation-blue/30 hover:bg-white hover:text-foundation-blue transition-all cursor-default shadow-sm hover:shadow-md">
-                      {{ tag }}
-                    </span>
-                  </div>
-                  <div class="mt-10 pt-8 border-t border-gray-50">
-                    <p class="text-gray-400 text-xs italic leading-relaxed">
-                      {{ t('about_org.partners.footer') }}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <!-- 廣受信賴 -->
+    <section class="v4-sec" aria-labelledby="ag-trust">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_minmax(0,1fr)_5%]">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:px-6">
+          <span class="v4-mono text-[13px]">T / {{ t(K + 'trust_label') }}</span>
+          <h2 id="ag-trust" class="m-0 font-serif text-[26px] font-black leading-[1.4]">{{ t(K + 'trust_title_1') }}<br class="hidden lg:block" />{{ t(K + 'trust_title_2') }}</h2>
+        </div>
+        <div class="col-[2/3] grid grid-cols-2 gap-y-0 bg-paper pb-12 pt-8 md:grid-cols-4 lg:col-[3/4] lg:pt-10">
+          <div v-for="(s, i) in stats" :key="i" class="flex flex-col gap-2 pb-6 md:pb-0 lg:px-6" :class="STAT_BORDER[i]">
+            <span class="v4-mono text-xs">T-0{{ i + 1 }}</span>
+            <b class="font-serif text-[40px] font-black leading-none md:text-[48px] lg:text-[72px]">{{ s.value }}</b>
+            <span class="text-sm md:text-[15px]">{{ s.label }}</span>
           </div>
         </div>
       </div>
-    </main>
+    </section>
+
+    <!-- 國內夥伴 -->
+    <section class="v4-sec" :aria-label="t(K + 'partners_label')">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">P / {{ t(K + 'partners_label') }}</p>
+        <div class="col-[2/3] overflow-x-auto bg-paper pb-8 pt-6 lg:col-[3/4] lg:px-6 lg:pb-14 lg:pt-8">
+          <table class="v4-spec text-base md:text-[17px]">
+            <caption class="v4-mono pb-3 text-left text-[13px]">{{ t(K + 'table_caption') }} · DOMESTIC PARTNERS</caption>
+            <thead><tr><th scope="col" class="w-16">NO.</th><th scope="col">{{ t(K + 'col_unit') }}</th><th scope="col">{{ t(K + 'col_type') }}</th></tr></thead>
+            <tbody>
+              <tr v-for="(p, i) in partners" :key="p.name">
+                <td class="v4-mono">0{{ i + 1 }}</td>
+                <td class="font-serif text-xl font-bold md:text-2xl">{{ p.name }}</td>
+                <td>{{ p.type }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-[2/3] flex flex-col gap-5 bg-paper pb-14 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pt-8">
+          <p class="m-0 border-t border-foundation-blue pt-6 font-serif text-[22px] font-bold leading-[1.7] md:text-[26px]">{{ t(K + 'partner_note_a') }}<span class="v4-hl">{{ t(K + 'partner_note_hl') }}</span>{{ t(K + 'partner_note_b') }}</p>
+          <RouterLink to="/about-history" class="v4-link self-start">{{ t(K + 'to_history') }} →</RouterLink>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
-
-<style scoped>
-.animate-spin-slow {
-  animation: spin 8s linear infinite;
-}
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-</style>
