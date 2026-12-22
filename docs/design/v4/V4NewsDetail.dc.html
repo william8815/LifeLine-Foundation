@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 消息內頁</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#b4b4b4;pointer-events:none;z-index:0}
+.bd{position:relative;border-top:1px solid #b4b4b4;z-index:1}
+.m{font-family:'JetBrains Mono','Noto Sans TC',monospace;letter-spacing:.04em}
+.sf{font-family:'Noto Serif TC',serif}
+.pp{background:#FAF9F6}
+.hl{background:#ffdc8c;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f06e00;outline-offset:3px}
+.slot{position:relative;border:1px solid #b4b4b4;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.slot svg{position:absolute;inset:0;width:100%;height:100%}
+.slot span{position:relative;background:#FAF9F6;padding:4px 10px;font-size:12px}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+.pg{position:relative;width:1440px;margin:0 auto;background:#FAF9F6;color:#1e40af;font-family:'Noto Sans TC',system-ui,sans-serif}
+.xh{position:absolute;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;z-index:4;pointer-events:none}
+.xh::before{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:#1e40af}
+.xh::after{content:"";position:absolute;left:7px;top:0;width:1px;height:15px;background:#1e40af}
+.dim{position:relative;height:27px;border-left:1px solid #1e40af;border-right:1px solid #1e40af;margin-top:12px}
+.dim::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:#1e40af}
+.dim span{position:relative;z-index:1;display:table;margin:4px auto 0;padding:0 10px;background:#FAF9F6;font-size:12px}
+.idx a{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;text-decoration:none;border-left:1px solid #b4b4b4;font-size:15px;font-weight:700}
+.idx a:hover span.t{background:#ffdc8c}
+.node{position:absolute;box-sizing:border-box;padding:14px 16px;border:1px solid #1e40af;background:#FAF9F6;display:flex;flex-direction:column;gap:6px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{border-top:1px solid #b4b4b4;padding:14px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.spec th{font-family:'JetBrains Mono','Noto Sans TC',monospace;font-size:12px;font-weight:600;letter-spacing:.04em}
+.spec tr>*:first-child{padding-left:0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px;text-decoration:none;font-size:17px;font-weight:700;box-sizing:border-box}
+.b-blue{background:#1e40af;color:#fff}
+.b-org{background:#f06e00;color:#fff;font-size:19px}
+.b-line{border:1px solid #1e40af;color:#1e40af;background:#FAF9F6}
+.lk{font-size:16px;font-weight:700;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
+.see a:hover .t{background:#ffdc8c}
+.sh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 14px;border:1px solid #1e40af;margin-top:-1px;font-size:14px;font-weight:700;width:100%}
+.sh:hover{background:#ffdc8c}
+.sk{border:1px solid #b4b4b4;height:18px}
+.pn a:hover .t{background:#ffdc8c}</style>
+</helmet>
+<div class="pg">
+<div class="gl" style="left: 72px"></div><div class="gl" style="left: 264px"></div><div class="gl" style="left: 600px"></div><div class="gl" style="left: 744px"></div><div class="gl" style="left: 1104px"></div><div class="gl" style="left: 1368px"></div>
+<dc-import name="V4Header" active="news" hint-size="1440px,88px"></dc-import>
+<div class="bd pp" style="border-top: 0; display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<a href="V4News.dc.html" style="grid-column: 2 / 3; padding: 0 24px; height: 56px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; text-underline-offset: 5px">← 返回最新消息</a>
+<p class="m" style="grid-column: 3 / 4; margin: 0; padding: 0 24px; display: flex; align-items: center; font-size: 13px"><a href="V4Home.dc.html">首頁</a>&nbsp;/&nbsp;<a href="V4News.dc.html">最新消息</a>&nbsp;/&nbsp;No.001</p>
+</div>
+
+<sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}">
+<article>
+<header class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 40px 24px; display: flex; flex-direction: column; gap: 20px">
+<dl style="margin: 0; display: grid; grid-template-columns: 1fr; gap: 14px; font-size: 14px">
+<div><dt class="m" style="font-size: 11px">NO.</dt><dd class="m" style="margin: 2px 0 0; font-size: 15px">001</dd></div>
+<div><dt class="m" style="font-size: 11px">DATE 發布日期</dt><dd class="m" style="margin: 2px 0 0; font-size: 15px">[YYYY.MM.DD]</dd></div>
+<div><dt class="m" style="font-size: 11px">MEDIA 類型</dt><dd style="margin: 2px 0 0">相片 · [N] 張</dd></div>
+<div><dt class="m" style="font-size: 11px">TAG</dt><dd style="margin: 2px 0 0">#[標籤]</dd></div>
+</dl>
+</div>
+<div class="pp" style="grid-column: 3 / 4; padding: 40px 24px 36px; display: flex; flex-direction: column; gap: 20px">
+<span class="m" style="font-size: 13px">07 / 最新消息 — FACEBOOK POST</span>
+<h1 class="sf" style="margin: 0; max-width: 16em; font-size: 64px; line-height: 1.3; font-weight: 900">[貼文第一行，<span style="background: #ffdc8c">作為標題</span>]</h1>
+</div>
+</header>
+<div class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 32px 24px; display: flex; flex-direction: column">
+<span class="m" style="font-size: 11px; margin-bottom: 10px">SHARE 分享</span>
+<button type="button" class="sh">分享這則消息 <span aria-hidden="true">↗</span></button>
+<button type="button" class="sh">複製連結 <span aria-hidden="true">⧉</span></button>
+<a href="#" class="sh" style="text-decoration: none">在 Facebook 查看 <span aria-hidden="true">↗</span></a>
+</div>
+<div class="pp" style="grid-column: 3 / 4; padding: 32px 24px 0">
+<div class="slot" style="height: 620px"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line><line x1="100" y1="0" x2="0" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line></svg><span class="m">FIG.01 — 貼文主圖（full_picture）</span></div>
+<p class="m" style="margin: 10px 0 0; font-size: 12px">FIG.01 — [圖說]</p>
+</div>
+</div>
+<div style="position: relative; z-index: 1; display: grid; grid-template-columns: 72px 192px 840px 264px 72px">
+<div class="pp" style="grid-column: 3 / 4; padding: 40px 24px 56px; display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 2">
+<p style="margin: 0">[貼文內文第一段。Facebook 貼文的換行會保留成段落，網址會轉成可點擊的連結。]</p>
+<p style="margin: 0">[貼文內文第二段……]</p>
+<p style="margin: 0">[貼文內文第三段……]</p>
+<p class="m" style="margin: 0; font-size: 14px">#[標籤] #[標籤]</p>
+</div>
+<aside class="pp" style="grid-column: 4 / 5; padding: 40px 24px; border-left: 1px solid #b4b4b4; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 11px">NOTE 編者註</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.85">本文同步自生命連線基金會 Facebook 粉絲專頁，內容以原貼文為準。</p>
+</aside>
+</div>
+<div class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 32px 24px"><span class="m" style="font-size: 13px">GALLERY</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 32px 24px 48px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px">
+<div class="slot" style="height: 240px"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line><line x1="100" y1="0" x2="0" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line></svg><span class="m">FIG.02</span></div>
+<div class="slot" style="height: 240px"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line><line x1="100" y1="0" x2="0" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line></svg><span class="m">FIG.03</span></div>
+<div class="slot" style="height: 240px"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line><line x1="100" y1="0" x2="0" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line></svg><span class="m">FIG.04</span></div>
+</div>
+</div>
+</article>
+<nav class="bd pn" aria-label="上一則／下一則" style="display: grid; grid-template-columns: 72px 192px 552px 552px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<a href="V4NewsDetail.dc.html" class="pp" style="grid-column: 3 / 4; padding: 32px 24px 40px; text-decoration: none; display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px">← PREV 上一則 · [YYYY.MM.DD]</span><span class="sf" style="font-size: 26px; font-weight: 700"><span class="t">[上一則標題]</span></span></a>
+<a href="V4NewsDetail.dc.html" class="pp" style="grid-column: 4 / 5; padding: 32px 24px 40px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; text-align: right; border-left: 1px solid #b4b4b4"><span class="m" style="font-size: 12px">[YYYY.MM.DD] · 下一則 NEXT →</span><span class="sf" style="font-size: 26px; font-weight: 700"><span class="t">[下一則標題]</span></span></a>
+</nav>
+</sc-if>
+
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+<section class="bd" aria-busy="true" style="display: grid; grid-template-columns: 72px 192px 1104px 72px; min-height: 900px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 40px 24px"><span class="m" style="font-size: 13px">LOADING…</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 40px 24px; display: flex; flex-direction: column; gap: 18px">
+<span class="m" style="font-size: 13px">正在從 Facebook 載入這則消息</span>
+<div class="sk" style="height: 56px; width: 70%"></div>
+<div class="sk" style="height: 56px; width: 45%"></div>
+<div class="sk" style="height: 480px; margin-top: 16px"></div>
+<div class="sk" style="width: 80%"></div><div class="sk" style="width: 74%"></div><div class="sk" style="width: 60%"></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
+<section class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px; min-height: 900px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 40px 24px"><span class="m" style="font-size: 13px">ERROR</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 56px 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<h1 class="sf" style="margin: 0; font-size: 56px; line-height: 1.3; font-weight: 900">這則消息<span style="background: #ffdc8c">暫時無法顯示</span>。</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.9">可能是網路不穩，或貼文已被移除。請稍後再試，或回到消息列表看看其他內容。</p>
+<div style="display: flex; gap: 24px; align-items: center"><a href="V4News.dc.html" class="btn b-blue">返回最新消息</a><a href="V4NewsDetail.dc.html" class="lk">重新載入</a></div>
+</div>
+</section>
+</sc-if>
+<dc-import name="V4Footer" sheet="08 / 14 — 消息內頁" hint-size="1440px,200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"feedState": {"editor": "enum", "options": ["已載入", "載入中", "載入失敗"], "default": "已載入"}, "$preview": {"width": 1440, "height": 2060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.feedState ?? '已載入';
+    return { ok: s === '已載入', loading: s === '載入中', failed: s === '載入失敗' };
+  }
+}
+</script>
+</body>
+</html>

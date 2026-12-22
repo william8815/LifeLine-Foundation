@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 服務頁 緊急救援系統</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.pg{position:relative;width:1440px;margin:0 auto;background:#FAF9F6;color:#1e40af;font-family:'Noto Sans TC',system-ui,sans-serif}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#b4b4b4;pointer-events:none;z-index:0}
+.bd{position:relative;border-top:1px solid #b4b4b4;z-index:1}
+.xh{position:absolute;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;z-index:4;pointer-events:none}
+.xh::before{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:#1e40af}
+.xh::after{content:"";position:absolute;left:7px;top:0;width:1px;height:15px;background:#1e40af}
+.m{font-family:'JetBrains Mono','Noto Sans TC',monospace;letter-spacing:.04em}
+.sf{font-family:'Noto Serif TC',serif}
+.pp{background:#FAF9F6}
+.hl{background:#ffdc8c;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid #f06e00;outline-offset:3px}
+.dim{position:relative;height:27px;border-left:1px solid #1e40af;border-right:1px solid #1e40af;margin-top:12px}
+.dim::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:#1e40af}
+.dim span{position:relative;z-index:1;display:table;margin:4px auto 0;padding:0 10px;background:#FAF9F6;font-size:12px}
+.idx a{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;text-decoration:none;border-left:1px solid #b4b4b4;font-size:15px;font-weight:700}
+.idx a:hover span.t{background:#ffdc8c}
+.node{position:absolute;width:230px;min-height:132px;box-sizing:border-box;padding:14px 16px;border:1px solid #1e40af;background:#FAF9F6;display:flex;flex-direction:column;gap:6px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{border-top:1px solid #b4b4b4;padding:14px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.spec th{font-family:'JetBrains Mono','Noto Sans TC',monospace;font-size:12px;font-weight:600;letter-spacing:.04em}
+.spec tr>*:first-child{padding-left:0;white-space:nowrap}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+</style>
+</helmet>
+<div class="pg">
+<div class="gl" style="left: 72px"></div><div class="gl" style="left: 264px"></div><div class="gl" style="left: 600px"></div><div class="gl" style="left: 744px"></div><div class="gl" style="left: 1104px"></div><div class="gl" style="left: 1368px"></div>
+<dc-import name="V4Header" active="services" hint-size="1440px,88px"></dc-import>
+
+<!-- 標題 -->
+<section class="bd" style="border-top: 0; height: 640px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<p class="m pp" style="position: absolute; left: 96px; top: 32px; margin: 0; font-size: 13px"><a href="V4Home.dc.html">首頁</a> / 照護服務 / S-01 緊急救援系統</p>
+<div aria-hidden="true" class="sf" style="position: absolute; left: 22px; top: 80px; writing-mode: vertical-rl; font-size: 20px; font-weight: 700; letter-spacing: .2em">救援一觸可及。</div>
+<span class="m pp" style="position: absolute; left: 96px; top: 96px; font-size: 13px">S-01 / EMERGENCY · 醫護警政連動</span>
+<h1 class="sf" style="position: absolute; left: 88px; top: 124px; margin: 0; font-size: 128px; line-height: 1.1; font-weight: 900">緊急<br>救援系統</h1>
+<p class="pp" style="position: absolute; left: 280px; top: 430px; width: 440px; margin: 0; font-size: 18px; line-height: 1.9">簡單易用的緊急醫療救援服務，專為<span class="hl">降低長者獨居的意外風險</span>而設計。一天二十四小時，全年無休。</p>
+<div style="position: absolute; left: 280px; top: 548px; display: flex; align-items: center; gap: 24px">
+<a href="tel:0287585858" style="display: inline-flex; align-items: center; height: 56px; padding: 0 24px; background: #f06e00; color: #fff; text-decoration: none; font-size: 19px; font-weight: 700">來電諮詢 (02) 87585858</a>
+<a href="V4Check.dc.html" class="pp" style="font-size: 16px; font-weight: 700; text-underline-offset: 6px">先做獨居能力檢測 →</a>
+</div>
+<div style="position: absolute; left: 768px; top: 40px; width: 576px">
+<img src="/_blob/a68285c46f3170662ab8ea42cbc76e73" alt="生命連線平安機" style="width: 576px; height: 460px; object-fit: cover; display: block; background: #000">
+<div class="dim m"><span>W 576 · 平安機 一般式</span></div>
+<p class="m pp" style="margin: 10px 0 0; font-size: 12px">FIG.03 — 平安機與隨身發射器，一按即通。</p>
+</div>
+</section>
+
+<!-- 章節索引 -->
+<nav class="bd idx pp" aria-label="本頁章節" style="position: sticky; top: 0; z-index: 5; display: flex; height: 56px; border-bottom: 1px solid #b4b4b4; padding-left: 263px">
+<a href="#a"><span class="m" style="font-size: 12px">A</span><span class="t">認識系統</span></a>
+<a href="#b"><span class="m" style="font-size: 12px">B</span><span class="t">運作方式</span></a>
+<a href="#c"><span class="m" style="font-size: 12px">C</span><span class="t">裝置規格</span></a>
+<a href="#d"><span class="m" style="font-size: 12px">D</span><span class="t">服務費用</span></a>
+<a href="#e"><span class="m" style="font-size: 12px">E</span><span class="t">常見問題</span></a>
+<a href="tel:0287585858" style="margin-left: auto; border-right: 1px solid #b4b4b4"><span class="m" style="font-size: 12px">TEL</span>(02) 87585858</a>
+</nav>
+
+<!-- A 認識系統 -->
+<section id="a" class="bd" style="border-top: 0; display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div style="grid-column: 2 / 3; padding: 48px 24px"><span class="m" style="font-size: 13px">A / 認識系統</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+<p class="sf" style="margin: 0; max-width: 18em; font-size: 48px; line-height: 1.45; font-weight: 900">對長者而言，<span class="hl">超過半數的跌倒意外</span>都在家中發生。</p>
+<p style="margin: 0; max-width: 40em; font-size: 18px; line-height: 1.95">家是長輩最熟悉、最自在的地方。生命連線的隨身發射器，讓長輩在跌倒或突發狀況時，及時與專業的中心人員連線，第一時間獲得協助。</p>
+</div>
+</section>
+
+<!-- B 運作方式 -->
+<section id="b" class="bd" style="height: 420px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="position: absolute; left: 96px; top: 44px; width: 150px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 13px">B / 運作方式</span>
+<h2 class="sf" style="margin: 0; font-size: 30px; line-height: 1.35; font-weight: 900">四個步驟，<br>不斷線</h2>
+</div>
+<div style="position: absolute; left: 288px; top: 60px; width: 1104px; height: 300px">
+<svg aria-hidden="true" width="1104" height="300" viewBox="0 0 1104 300" fill="none" style="position: absolute; left: 0; top: 0">
+<polyline points="230,62 260,62 260,212 290,212" stroke="#60a5fa" stroke-width="2"></polyline>
+<polyline points="520,212 550,212 550,62 580,62" stroke="#60a5fa" stroke-width="2"></polyline>
+<polyline points="810,62 840,62 840,212 870,212" stroke="#60a5fa" stroke-width="2"></polyline>
+<rect x="256" y="58" width="8" height="8" fill="#60a5fa"></rect><rect x="256" y="208" width="8" height="8" fill="#60a5fa"></rect>
+<rect x="546" y="208" width="8" height="8" fill="#60a5fa"></rect><rect x="546" y="58" width="8" height="8" fill="#60a5fa"></rect>
+<rect x="836" y="58" width="8" height="8" fill="#60a5fa"></rect><rect x="836" y="208" width="8" height="8" fill="#60a5fa"></rect>
+</svg>
+<div class="node" style="left: 0; top: 0"><span class="m" style="font-size: 12px">B-1</span><b class="sf" style="font-size: 22px">按鈕呼救</b><span style="font-size: 14px; line-height: 1.7">當有狀況發生，只要按下隨身發射器，即可啟動平安機。</span></div>
+<div class="node" style="left: 290px; top: 150px"><span class="m" style="font-size: 12px">B-2</span><b class="sf" style="font-size: 22px">專業人員接聽</b><span style="font-size: 14px; line-height: 1.7">平安機自動連線至生命連線中心，建立雙向語音溝通。</span></div>
+<div class="node" style="left: 580px; top: 0"><span class="m" style="font-size: 12px">B-3</span><b class="sf" style="font-size: 22px">個人化的協助</b><span style="font-size: 14px; line-height: 1.7">中心人員檢視您的個人檔案，並評估整個狀況。</span></div>
+<div class="node" style="left: 870px; top: 150px"><span class="m" style="font-size: 12px">B-4</span><b class="sf" style="font-size: 22px">環環相扣</b><span style="font-size: 14px; line-height: 1.7">依需求聯絡鄰居、家人或醫護，持續連線直到援助抵達。</span></div>
+</div>
+</section>
+
+<!-- C 裝置規格 -->
+<section id="c" class="bd" style="display: grid; grid-template-columns: 72px 192px 480px 624px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 13px">C / 裝置規格</span>
+<h2 class="sf" style="margin: 0; font-size: 30px; line-height: 1.35; font-weight: 900">平安機<br>＋隨身<br>發射器。</h2>
+</div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px; display: flex; flex-direction: column; gap: 12px">
+<img src="/_blob/b66d7f5168479f10105ef466f8a57aa1" alt="平安機 電話式" style="width: 100%; height: 300px; object-fit: contain; background: #fff; display: block">
+<div class="dim m"><span>平安機 · 電話式</span></div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.85">與室內電話結合，大型背光按鈕、撥號語音朗誦、高分貝擴音器與助聽話筒；內建 24 小時備援電力，停電一樣能求救。</p>
+</div>
+<div class="pp" style="grid-column: 4 / 5; padding: 48px 24px 56px; border-left: 1px solid #b4b4b4">
+<table class="spec">
+<caption class="m" style="text-align: left; font-size: 13px; padding-bottom: 12px">表 C-1　隨身發射器</caption>
+<thead><tr><th scope="col">型式</th><th scope="col">配戴方式</th><th scope="col">規格</th></tr></thead>
+<tbody>
+<tr><td class="sf" style="font-size: 20px; font-weight: 700">項鍊式</td><td>可當飾品穿戴，可調整長度</td><td class="m" style="font-size: 13px">14 g · 防水 · 電池 5 年</td></tr>
+<tr><td class="sf" style="font-size: 20px; font-weight: 700">手環式</td><td>當項鍊或手環配戴，適合浴室等高風險區域</td><td class="m" style="font-size: 13px">14 g · 防水 · 電池 5 年</td></tr>
+<tr><td class="sf" style="font-size: 20px; font-weight: 700">手錶式</td><td>與 Timex 合作，手錶與發射器二合一</td><td class="m" style="font-size: 13px">金屬或皮革錶帶 · 防水</td></tr>
+</tbody>
+</table>
+<table class="spec" style="margin-top: 36px">
+<caption class="m" style="text-align: left; font-size: 13px; padding-bottom: 12px">表 C-2　平安機</caption>
+<thead><tr><th scope="col">型式</th><th scope="col">功能</th></tr></thead>
+<tbody>
+<tr><td class="sf" style="font-size: 20px; font-weight: 700">一般式</td><td>24 小時緊急援助與雙向語音；6 組語音小叮嚀（服藥、會客、進食、運動）</td></tr>
+<tr><td class="sf" style="font-size: 20px; font-weight: 700">電話式</td><td>涵蓋一般式核心功能，強化醫療照護與生活品質設計</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- D 服務費用 -->
+<section id="d" class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px"><span class="m" style="font-size: 13px">D / 服務費用</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="sf" style="margin: 0; font-size: 44px; line-height: 1.4; font-weight: 900">費用依地區與方案而定，<br><span class="hl">一通電話就能知道。</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.9">請撥打服務專線，或寫信給健康管理護理師，他們會提供您所在地區的收費標準。</p>
+</div>
+<div style="border: 1px solid #1e40af; display: flex; flex-direction: column">
+<div style="padding: 20px 24px; border-bottom: 1px solid #1e40af; display: flex; gap: 16px; align-items: baseline"><span class="m" style="font-size: 12px">NOTE</span><b style="font-size: 17px">來電前，請先準備好申裝地區的郵遞區號。</b></div>
+<a href="tel:0287585858" style="display: flex; flex-direction: column; padding: 20px 24px; background: #f06e00; color: #fff; text-decoration: none"><b style="font-size: 19px">撥打服務專線 →</b><b style="font-size: 40px; line-height: 1.2">(02) 87585858</b></a>
+<a href="mailto:foundation@lifeline.net.tw" style="padding: 18px 24px; font-size: 16px; text-underline-offset: 5px"><span class="m" style="font-size: 12px; margin-right: 12px">MAIL</span>foundation@lifeline.net.tw</a>
+</div>
+</div>
+</section>
+
+<!-- E 常見問題 -->
+<section id="e" class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px"><span class="m" style="font-size: 13px">E / 常見問題</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 32px 24px 56px">
+<details open style="border-bottom: 1px solid #b4b4b4"><summary style="display: flex; align-items: center; gap: 24px; padding: 22px 0"><span class="m" style="font-size: 12px; width: 40px">E-1</span><span class="sf" style="flex: 1; font-size: 24px; font-weight: 700">停電的時候還能求救嗎？</span><span class="pm" aria-hidden="true" style="font-size: 28px">+</span></summary><p style="margin: 0 0 24px 64px; font-size: 17px; line-height: 1.9">可以。平安機內建 24 小時備援電力，預防停電狀況。</p></details>
+<details style="border-bottom: 1px solid #b4b4b4"><summary style="display: flex; align-items: center; gap: 24px; padding: 22px 0"><span class="m" style="font-size: 12px; width: 40px">E-2</span><span class="sf" style="flex: 1; font-size: 24px; font-weight: 700">需要定期測試嗎？</span><span class="pm" aria-hidden="true" style="font-size: 28px">+</span></summary><p style="margin: 0 0 24px 64px; font-size: 17px; line-height: 1.9">平安機有定期檢測提示，提醒每月至少與中心通話一次。</p></details>
+<details style="border-bottom: 1px solid #b4b4b4"><summary style="display: flex; align-items: center; gap: 24px; padding: 22px 0"><span class="m" style="font-size: 12px; width: 40px">E-3</span><span class="sf" style="flex: 1; font-size: 24px; font-weight: 700">長輩聽力或視力不好，也能使用嗎？</span><span class="pm" aria-hidden="true" style="font-size: 28px">+</span></summary><p style="margin: 0 0 24px 64px; font-size: 17px; line-height: 1.9">平安機有大型背光按鈕、撥號語音朗誦與語音報時，並配備可調整音量的高分貝擴音器與助聽話筒。</p></details>
+</div>
+</section>
+
+<!-- 其他服務 -->
+<section class="bd" aria-label="其他服務" style="display: grid; grid-template-columns: 72px 192px 480px 360px 336px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 40px 24px"><span class="m" style="font-size: 13px">SEE ALSO</span></div>
+<a href="V4Fall.dc.html" class="pp" style="padding: 40px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px">S-02</span><span class="sf" style="font-size: 30px; font-weight: 900">跌倒偵測系統 →</span><span style="font-size: 15px">曾經跌倒，或很怕跌倒的長輩</span></a>
+<a href="V4Tracking.dc.html" class="pp" style="padding: 40px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid #b4b4b4"><span class="m" style="font-size: 12px">S-03</span><span class="sf" style="font-size: 30px; font-weight: 900">智慧協尋手環 →</span><span style="font-size: 15px">有失智傾向、擔心走失的長輩</span></a>
+<a href="V4HomeCare.dc.html" style="padding: 40px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; background: #1e40af; color: #fff"><span class="m" style="font-size: 12px">S-04</span><span class="sf" style="font-size: 30px; font-weight: 900">家醫計畫 →</span><span style="font-size: 15px">給診所與社區醫療群</span></a>
+</section>
+<dc-import name="V4Footer" sheet="03 / 14 — 緊急救援系統" hint-size="1440px,200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3410}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

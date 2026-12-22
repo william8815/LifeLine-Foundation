@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 獨居能力檢測</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.pg{position:relative;width:1440px;margin:0 auto;background:#FAF9F6;color:#1e40af;font-family:'Noto Sans TC',system-ui,sans-serif}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#b4b4b4;pointer-events:none;z-index:0}
+.bd{position:relative;border-top:1px solid #b4b4b4;z-index:1}
+.xh{position:absolute;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;z-index:4;pointer-events:none}
+.xh::before{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:#1e40af}
+.xh::after{content:"";position:absolute;left:7px;top:0;width:1px;height:15px;background:#1e40af}
+.m{font-family:'JetBrains Mono','Noto Sans TC',monospace;letter-spacing:.04em}
+.sf{font-family:'Noto Serif TC',serif}
+.pp{background:#FAF9F6}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #f06e00;outline-offset:3px}
+.ans{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;height:148px;padding:0 32px;border:1px solid #1e40af;background:#FAF9F6;display:flex;align-items:center;justify-content:space-between;color:#1e40af}
+.ans:hover{background:#ffdc8c}
+.lnk{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+</style>
+</helmet>
+<div class="pg">
+<div class="gl" style="left: 72px"></div><div class="gl" style="left: 264px"></div><div class="gl" style="left: 600px"></div><div class="gl" style="left: 744px"></div><div class="gl" style="left: 1104px"></div><div class="gl" style="left: 1368px"></div>
+<dc-import name="V4Header" active="check" hint-size="1440px,88px"></dc-import>
+
+<section class="bd" style="border-top: 0; display: grid; grid-template-columns: 72px 192px 1104px 72px; min-height: 860px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 44px 24px; display: flex; flex-direction: column; gap: 16px">
+<span class="m" style="font-size: 13px">02 / 獨居能力檢測</span>
+<h1 class="sf" style="margin: 0; font-size: 27px; line-height: 1.4; font-weight: 900">規劃未來，<br>守護獨立<br>生活。</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.85">沒有計畫，可能付出昂貴的代價。9 個是非題，幫長輩和家人看清楚現在的狀況。</p>
+<p class="m" style="margin: 0; font-size: 12px; line-height: 1.8">＊ 長輩本人或家屬代答皆可<br>＊ 答案不會被儲存</p>
+</div>
+
+<div style="grid-column: 3 / 4; padding: 44px 0 64px 24px">
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+<div class="pp" style="display: flex; flex-direction: column; gap: 40px; padding-right: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="m" style="font-size: 13px">Q {{ num }} / 09</span>
+<div aria-hidden="true" style="display: flex; border-left: 1px solid #1e40af">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="9">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #1e40af; padding: 0 0 0 6px"><span style="height: 14px; margin-left: -6px; background: {{ b.bg }}"></span><span class="m" style="font-size: 11px">{{ b.no }}</span></span>
+</sc-for>
+</div>
+</div>
+<h2 class="sf" style="margin: 0; min-height: 2.6em; font-size: 52px; line-height: 1.3; font-weight: 900">{{ question }}</h2>
+<div role="group" aria-label="回答" style="display: flex; gap: 0">
+<button type="button" class="ans" onClick="{{ yes }}"><span class="m" style="font-size: 13px">A</span><span class="sf" style="font-size: 72px; font-weight: 900">是</span><span aria-hidden="true" style="font-size: 28px">→</span></button>
+<button type="button" class="ans" onClick="{{ no }}" style="margin-left: -1px"><span class="m" style="font-size: 13px">B</span><span class="sf" style="font-size: 72px; font-weight: 900">否</span><span aria-hidden="true" style="font-size: 28px">→</span></button>
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #b4b4b4; padding-top: 12px">
+<button type="button" class="lnk" onClick="{{ back }}">← 上一題</button>
+<button type="button" class="lnk" onClick="{{ reset }}">清除重來</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div class="pp" style="display: flex; flex-direction: column; gap: 32px; padding-right: 24px">
+<span class="m" style="font-size: 13px">RESULT — 您的檢測結果</span>
+<div style="display: flex; align-items: flex-end; gap: 48px; flex-wrap: wrap">
+<b class="sf" style="font-size: 168px; line-height: .9; font-weight: 900">{{ pct }}<span style="font-size: 56px">%</span></b>
+<span style="display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px"><span class="m" style="font-size: 13px">風險指數 · {{ yesCount }} / 9 題回答「是」</span><b class="sf" style="font-size: 48px; line-height: 1.2; font-weight: 900; background: #ffdc8c; padding: 0 .1em; align-self: flex-start">{{ tierTitle }}</b></span>
+</div>
+<div aria-hidden="true" style="position: relative; height: 56px">
+<div style="position: absolute; left: 0; right: 0; top: 20px; height: 1px; background: #1e40af"></div>
+<div style="position: absolute; left: 0; top: 14px; width: 1px; height: 13px; background: #1e40af"></div>
+<div style="position: absolute; left: 33.33%; top: 14px; width: 1px; height: 13px; background: #1e40af"></div>
+<div style="position: absolute; left: 55.55%; top: 14px; width: 1px; height: 13px; background: #1e40af"></div>
+<div style="position: absolute; right: 0; top: 14px; width: 1px; height: 13px; background: #1e40af"></div>
+<div style="position: absolute; left: 0; top: 18px; height: 5px; width: {{ pct }}%; background: #60a5fa"></div>
+<div style="position: absolute; left: {{ pct }}%; top: 8px; width: 13px; height: 13px; margin-left: -6px; background: #1e40af"></div>
+<span class="m" style="position: absolute; left: 0; top: 34px; font-size: 12px">0 · 低</span>
+<span class="m" style="position: absolute; left: 33.33%; top: 34px; font-size: 12px; margin-left: 6px">3 · 中</span>
+<span class="m" style="position: absolute; left: 55.55%; top: 34px; font-size: 12px; margin-left: 6px">5 · 高</span>
+<span class="m" style="position: absolute; right: 0; top: 34px; font-size: 12px">9</span>
+</div>
+<p style="margin: 0; max-width: 46em; font-size: 19px; line-height: 1.9">{{ tierText }}</p>
+<sc-if value="{{ isLow }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #1e40af">
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px">Q-A</span><span class="sf" style="font-size: 22px; line-height: 1.6; font-weight: 700">如果今晚一個人跌倒了，您怎麼自行站起來？</span></div>
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid #1e40af"><span class="m" style="font-size: 12px">Q-B</span><span class="sf" style="font-size: 22px; line-height: 1.6; font-weight: 700">如果沒辦法自己站起來，您要怎麼對外求救？</span></div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 0">
+<a href="V4Service.dc.html" style="display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 28px; background: #1e40af; color: #fff; text-decoration: none; font-size: 19px; font-weight: 700">了解緊急救援系統 <span aria-hidden="true">→</span></a>
+<a href="tel:0287585858" style="display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 28px; background: #f06e00; color: #fff; text-decoration: none; font-size: 19px; font-weight: 700">撥打 (02) 87585858</a>
+<button type="button" class="lnk" onClick="{{ reset }}" style="margin-left: 28px">重新檢測</button>
+</div>
+</div>
+</sc-if>
+</div>
+</section>
+<dc-import name="V4Footer" sheet="02 / 14 — 獨居能力檢測" hint-size="1440px,200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preview":{"editor":"enum","options":["從第 1 題開始","低風險結果","中風險結果","高風險結果"],"default":"從第 1 題開始"},"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { answers: null };
+  }
+  renderVals() {
+    const Q = [
+      '每天有數小時是獨自行動（白天或晚上）？',
+      '曾在家中跌倒，或有恐懼跌倒的感覺？',
+      '最近這一年中，曾經住院或前往急診室診療？',
+      '患有一種以上慢性疾病（心臟病、中風、高血壓、糖尿病等）？',
+      '使用拐杖、助行器、輪椅或其他輔具協助行走？',
+      '每天服用數種藥物？',
+      '洗澡、上廁所、穿衣、用餐等日常生活需要借助輔具？',
+      '醫療緊急救援服務會讓我或家人更安心？',
+      '繼續維持獨立的生活，對您來說很重要？'
+    ];
+    const presets = { '低風險結果': 2, '中風險結果': 4, '高風險結果': 7 };
+    const p = presets[this.props.preview];
+    const answers = this.state.answers ?? (p !== undefined ? Q.map((_, i) => (i < p ? 'yes' : 'no')) : []);
+    const step = answers.length;
+    const set = (a) => this.setState({ answers: a });
+    const yesCount = answers.filter((a) => a === 'yes').length;
+    const tier = yesCount <= 2 ? 0 : yesCount <= 4 ? 1 : 2;
+    const T = [
+      ['恭喜您！', '您目前面臨的健康風險較低。不過，請再問問自己以下兩個問題。'],
+      ['預防重於一切！', '這個結果表示您已逐漸面臨跌倒或醫療相關的健康風險，建議考慮預先使用生命連線醫療緊急救援服務。'],
+      ['現在還來得及！', '這個分數顯示您正面臨跌倒及醫療意外的嚴重風險，強烈建議儘速開始使用生命連線醫療緊急救援服務。']
+    ];
+    return {
+      asking: step < 9, done: step >= 9,
+      num: String(Math.min(step + 1, 9)).padStart(2, '0'),
+      question: Q[Math.min(step, 8)],
+      bars: Q.map((_, i) => ({ no: String(i + 1).padStart(2, '0'), bg: i < step ? '#1e40af' : i === step ? '#ffdc8c' : 'transparent' })),
+      yes: () => set([...answers, 'yes']),
+      no: () => set([...answers, 'no']),
+      back: () => set(answers.slice(0, -1)),
+      reset: () => set([]),
+      yesCount: yesCount,
+      pct: Math.round((yesCount / 9) * 100),
+      tierTitle: T[tier][0], tierText: T[tier][1], isLow: tier === 0
+    };
+  }
+}
+</script>
+</body>
+</html>
