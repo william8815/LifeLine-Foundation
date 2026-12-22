@@ -1,11 +1,18 @@
 <script setup>
-import { ref, computed } from 'vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
+import { computed } from 'vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4ServiceHero from '@/components/v4/V4ServiceHero.vue'
+import V4SectionIndex from '@/components/v4/V4SectionIndex.vue'
+import V4PriceCard from '@/components/v4/V4PriceCard.vue'
+import V4SeeAlso from '@/components/v4/V4SeeAlso.vue'
+import V4MobileBar from '@/components/v4/V4MobileBar.vue'
+// images
+import falldetection1_1 from '@/assets/images/services/falldetection1_1.png'
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
 
 // SEO Metadata
 useHead({
@@ -28,220 +35,119 @@ useSeoMeta({
   twitterTitle: computed(() => t('service_fall_detection.seo.twitter_title')),
   twitterDescription: computed(() => t('service_fall_detection.seo.twitter_description'))
 })
-// images
-import falldetection1_1 from "@/assets/images/services/falldetection1_1.png"
-import falldetection2_1 from "@/assets/images/services/falldetection2_1.png"
-import falldetection2_2 from "@/assets/images/services/falldetection2_2.png"
-import falldetection2_3 from "@/assets/images/services/falldetection2_3.png"
-import falldetection2_4 from "@/assets/images/services/falldetection2_4.png"
-const imageLoaded = ref({
-  falldetection1_1: false,
-  falldetection2_1: false,
-  falldetection2_2: false,
-  falldetection2_3: false,
-  falldetection2_4: false,
-})
-
-const activeTab = ref('device')
-const tabs = computed(() => [
-  { id: 'device', name: t('service_fall_detection.tabs.device'), icon: 'monitor' },
-  { id: 'features', name: t('service_fall_detection.tabs.features'), icon: 'star' },
-  { id: 'pricing', name: t('service_fall_detection.tabs.pricing'), icon: 'calculator' }
-])
-
-const features = computed(() => [
-  {
-    title: t('service_fall_detection.features.feature1_title'),
-    desc: t('service_fall_detection.features.feature1_desc'),
-    image: falldetection2_1
-  },
-  {
-    title: t('service_fall_detection.features.feature2_title'),
-    desc: t('service_fall_detection.features.feature2_desc'),
-    image: falldetection2_2
-  },
-  {
-    title: t('service_fall_detection.features.feature3_title'),
-    desc: t('service_fall_detection.features.feature3_desc'),
-    image: falldetection2_3
-  },
-  {
-    title: t('service_fall_detection.features.feature4_title'),
-    desc: t('service_fall_detection.features.feature4_desc'),
-    image: falldetection2_4
-  }
-])
-
-const subsidies = computed(() => [
-  { level: t('service_fall_detection.pricing.subsidy1_level'), rate: t('service_fall_detection.pricing.subsidy1_rate'), color: 'bg-foundation-blue' },
-  { level: t('service_fall_detection.pricing.subsidy2_level'), rate: t('service_fall_detection.pricing.subsidy2_rate'), color: 'bg-foundation-lightblue' },
-  { level: t('service_fall_detection.pricing.subsidy3_level'), rate: t('service_fall_detection.pricing.subsidy3_rate'), color: 'bg-gray-400' }
-])
+const K = 'service_fall_detection.v4.'
+const list = (key) => tm(K + key).map((o) => (typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rt(v)])) : rt(o)))
+const index = computed(() => ['a', 'b', 'c'].map((id) => ({ id, label: t(K + 'idx_' + id) })))
+const FEATURE_TAGS = ['FALL', 'GEOFENCE', 'GPS', '24H CENTER']
+const features = computed(() => list('features').map((f, i) => ({ code: `F-${i + 1} · ${FEATURE_TAGS[i]}`, ...f })))
+const SUBSIDY = ['100%', '75%', '50%']
+const subsidy = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map((r, i) => ({ ...r, width: SUBSIDY[i] })) }))
 </script>
 
 <template>
-  <div class="bg-gray-50 min-h-screen pb-32">
-    <PageHeader 
-      :title="t('service_fall_detection.page_header.title')" 
-      :subtitle="t('service_fall_detection.page_header.subtitle')"
-    />
+  <div class="v4-page">
+    <V4Guides />
 
-    <main class="container mx-auto px-4 md:px-6 -mt-10 md:-mt-20 relative z-30">
-      <div class="flex flex-col lg:flex-row gap-8">
-        
-        <!-- Sidebar Navigation -->
-        <aside class="lg:w-72 shrink-0">
-          <div class="bg-white/90 backdrop-blur-xl rounded-[32px] p-4 shadow-2xl border border-white sticky top-24">
-            <nav class="space-y-1.5">
-              <button 
-                v-for="tab in tabs" 
-                :key="tab.id"
-                @click="activeTab = tab.id"
-                :class="[
-                  'w-full flex items-center space-x-4 px-6 py-4 rounded-2xl transition-all duration-300 group',
-                  activeTab === tab.id 
-                    ? 'bg-foundation-blue text-white shadow-[0_10px_30px_rgba(30,64,175,0.2)]' 
-                    : 'text-gray-500 hover:bg-gray-50 hover:text-foundation-blue'
-                ]"
-              >
-                <span :class="[
-                  'w-1.5 h-1.5 rounded-full transition-all duration-300',
-                  activeTab === tab.id ? 'bg-foundation-beige scale-150' : 'bg-gray-300 group-hover:bg-foundation-beige'
-                ]"></span>
-                <span class="font-black tracking-widest text-sm text-left">{{ tab.name }}</span>
-              </button>
-            </nav>
-          </div>
-        </aside>
+    <V4ServiceHero
+      code="S-02"
+      tag="FALL DETECTION · CARENET 4G"
+      :crumb="t('nav.service_fall_detection')"
+      :title-lines="[t(K + 'title_1'), t(K + 'title_2')]"
+      :vertical="t(K + 'vertical')"
+      :tel="t(K + 'consult')"
+      :secondary="{ to: '/service-risk-check', label: t(K + 'check') }"
+      :img="{ src: falldetection1_1, alt: t(K + 'img_alt'), dim: t(K + 'img_dim'), fig: t(K + 'fig'), fit: 'contain' }"
+    >
+      <template #lead>{{ t(K + 'lead_a') }}<span class="v4-hl">{{ t(K + 'lead_hl') }}</span>{{ t(K + 'lead_b') }}</template>
+    </V4ServiceHero>
 
-        <!-- Main Content Area -->
-        <article class="flex-grow min-w-0">
-          <transition name="fade-slide" mode="out-in">
-            <!-- Tab: Device -->
-            <div v-if="activeTab === 'device'" :key="'device'" class="space-y-12">
-               <div class="bg-white rounded-[40px] p-6 md:p-10 shadow-premium border border-gray-100">
-                  <h2 class="text-2xl md:text-3xl font-black text-foundation-blue mb-12 italic flex items-center">
-                    <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                    {{ t('service_fall_detection.device.title') }}
-                  </h2>
-                  
-                  <div class="grid gap-8 mb-12">
-                     <div class="rounded-[40px] overflow-hidden shadow-2xl border border-gray-50 aspect-[2/1] group">
-                        <img :src="falldetection1_1" class="w-full h-full object-cover transition-all duration-500" :class="imageLoaded.falldetection1_1 ? 'opacity-100' : 'opacity-0'" loading="lazy" @load="imageLoaded.falldetection1_1 = true">
-                     </div>
-                  </div>
+    <V4SectionIndex :items="index" tel />
 
-                  <div class="bg-gray-50 p-10 rounded-[40px] border border-gray-100">
-                    <p class="text-gray-500 text-lg md:text-xl font-medium leading-[2] italic">
-                      {{ t('service_fall_detection.device.description') }}
-                    </p>
-                  </div>
-               </div>
-            </div>
-
-            <!-- Tab: Features -->
-            <div v-else-if="activeTab === 'features'" :key="'features'" class="space-y-8">
-              <div class="bg-white rounded-[40px] p-6 md:p-10 shadow-premium border border-gray-100">
-                <h2 class="text-2xl md:text-3xl font-black text-foundation-blue mb-12 italic flex items-center">
-                  <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                  {{ t('service_fall_detection.tabs.features') }}
-                </h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div 
-                      v-for="(feature, idx) in features" 
-                      :key="idx"
-                      class="bg-white rounded-[40px] overflow-hidden shadow-premium border border-gray-100 group"
-                    >
-                      <div class="aspect-[16/9] overflow-hidden">
-                        <img :src="feature.image" class="w-full h-full object-contain transition-all duration-500" :class="imageLoaded.falldetection1_1 ? 'opacity-100' : 'opacity-0'" loading="lazy" @load="imageLoaded.falldetection1_1 = true">
-                      </div>
-                      <div class="p-10">
-                        <h3 class="text-2xl font-black text-foundation-blue mb-4 tracking-tighter italic">{{ feature.title }}</h3>
-                        <p class="text-gray-500 font-medium leading-relaxed">{{ feature.desc }}</p>
-                      </div>
-                    </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab: Pricing -->
-            <div v-else-if="activeTab === 'pricing'" :key="'pricing'" class="space-y-8">
-               <div class="bg-white rounded-[40px] p-4 md:p-10 shadow-premium border border-gray-100">
-                  <!-- Subsidy Notice -->
-                  <div class="mb-8 md:mb-16 p-6 md:p-8 bg-foundation-blue/5 rounded-[32px] border border-foundation-blue/10 flex flex-col md:flex-row items-start gap-6">
-                    <div class="w-12 h-12 rounded-2xl bg-foundation-blue text-white flex items-center justify-center shrink-0 shadow-lg">
-                      <Icon name="info" class="w-6 h-6" />
-                    </div>
-                    <p class="text-foundation-blue font-bold text-lg leading-relaxed">
-                      <span>{{ t('service_fall_detection.pricing.notice') }}</span>
-                      <span class="underline decoration-foundation-lightblue underline-offset-4">{{ t('service_fall_detection.pricing.notice2') }}</span>。
-                    </p>
-                  </div>
-
-                  <!-- Price Card -->
-                  <div class="grid grid-cols-1 xl:grid-cols-12 gap-12 items-center">
-                    <div class="xl:col-span-7 space-y-10">
-                        <h2 class="text-2xl md:text-3xl font-black text-foundation-blue mb-12 italic flex items-center">
-                          <span class="w-12 h-1.5 bg-foundation-beige mr-6 rounded-full"></span>
-                          {{ t('service_fall_detection.pricing.title') }}
-                        </h2>
-                       <div class="space-y-4">
-                          <div v-for="sub in subsidies" :key="sub.level" class="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border border-gray-100 group hover:border-foundation-blue transition-all duration-300">
-                             <div class="flex items-center space-x-4">
-                                <div :class="['w-3 h-3 rounded-full', sub.color]"></div>
-                                <span class="text-xl font-black text-foundation-blue">{{ sub.level }}</span>
-                             </div>
-                             <span class="text-lg font-bold text-foundation-lightblue">{{ sub.rate }}</span>
-                          </div>
-                       </div>
-                    </div>
-                    
-                    <div class="xl:col-span-5">
-                       <div class="bg-foundation-blue rounded-[40px] p-6 md:p-10 text-white shadow-2xl relative overflow-hidden group">
-                          <div class="relative z-10 text-center space-y-8">
-                             <div>
-                                <p class="text-blue-200 font-black uppercase tracking-widest text-xs mb-4">{{ t('service_fall_detection.pricing.device_label') }}</p>
-                                <div class="flex items-baseline justify-center space-x-2">
-                                   <span class="text-xl opacity-60 font-black">NT.</span>
-                                   <span class="text-3xl md:text-6xl font-black italic tracking-tighter">10,000</span>
-                                </div>
-                             </div>
-                             <div class="space-y-4 border-t border-white/10 pt-8">
-                                <p class="text-sm font-bold italic opacity-80">{{ t('service_fall_detection.pricing.warranty') }}</p>
-                                <a href="#" class="block w-full py-5 bg-white text-foundation-blue rounded-3xl font-black text-xl hover:scale-105 transition-all shadow-xl">
-                                  {{ t('service_fall_detection.pricing.buy_now') }}
-                                </a>
-                             </div>
-                          </div>
-                          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
-                       </div>
-                    </div>
-                  </div>
-               </div>
-            </div>
-          </transition>
-        </article>
+    <!-- A 裝置介紹 -->
+    <section id="a" class="v4-anchor relative z-[1] v4-grid">
+      <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs md:col-[2/7] md:text-[13px] lg:col-[2/3] lg:px-6 lg:pt-12">A / {{ t(K + 'idx_a') }}</p>
+      <div class="v4-paper col-[2/3] flex flex-col gap-6 pb-14 pt-4 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-16 lg:pt-12">
+        <p class="m-0 font-serif text-[30px] font-black leading-[1.45] md:text-[40px] lg:text-[48px]">
+          {{ t(K + 'a_title_1') }}<br />{{ t(K + 'a_title_2') }}<span class="v4-hl">{{ t(K + 'a_title_hl') }}</span>{{ t(K + 'a_title_3') }}
+        </p>
+        <p class="m-0 max-w-[40em] text-base leading-[1.95] md:text-lg">{{ t(K + 'a_desc') }}</p>
       </div>
-    </main>
+    </section>
+
+    <!-- B 功能特色 -->
+    <section id="b" class="v4-anchor v4-sec" aria-labelledby="b-t">
+      <V4CrossRow />
+      <div class="v4-grid">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-12">
+          <span class="v4-mono text-xs md:text-[13px]">B / {{ t(K + 'idx_b') }}</span>
+          <h2 id="b-t" class="m-0 font-serif text-[26px] font-black leading-[1.4]">{{ t(K + 'b_title_1') }}<br class="hidden lg:block" />{{ t(K + 'b_title_2') }}</h2>
+        </div>
+        <div class="col-[2/3] pb-14 pt-8 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-16 lg:pt-12">
+          <div class="relative grid border border-foundation-blue md:grid-cols-2">
+            <div
+              v-for="(f, i) in features"
+              :key="f.code"
+              class="relative flex flex-col gap-2.5 bg-paper px-6 pb-8 pt-7 md:px-8 md:pb-9 md:pt-8"
+              :class="[
+                i > 0 ? 'border-t border-foundation-blue md:border-t-0' : '',
+                i % 2 === 0 ? 'md:border-r md:border-foundation-blue' : 'md:pl-[76px]',
+                i < 2 ? 'md:border-b md:border-foundation-blue' : '',
+              ]"
+            >
+              <span class="v4-mono text-xs">{{ f.code }}</span>
+              <b class="font-serif text-[24px] md:text-[30px]">{{ f.title }}</b>
+              <span class="max-w-[22em] text-base leading-[1.85]">{{ f.desc }}</span>
+            </div>
+            <div aria-hidden="true" class="v4-mono absolute left-1/2 top-1/2 z-[1] -ml-8 -mt-8 hidden h-16 w-16 items-center justify-center bg-foundation-blue text-base font-semibold text-white md:flex">4G</div>
+            <svg aria-hidden="true" class="absolute left-1/2 top-1/2 -ml-[60px] -mt-[60px] hidden h-[120px] w-[120px] overflow-visible md:block" viewBox="0 0 120 120" fill="none">
+              <rect x="1" y="1" width="118" height="118" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 6" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C 費用與補助 -->
+    <section id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:px-6 lg:py-12">
+          <span class="v4-mono text-xs md:text-[13px]">C / {{ t(K + 'idx_c') }}</span>
+          <h2 id="c-t" class="m-0 font-serif text-[26px] font-black leading-[1.4]">{{ t(K + 'c_title_1') }}<br class="hidden lg:block" />{{ t(K + 'c_title_2') }}</h2>
+        </div>
+        <div class="col-[2/3] flex flex-col gap-7 bg-paper pt-8 lg:col-[3/4] lg:px-6 lg:pb-16 lg:pt-12">
+          <table class="v4-spec text-base">
+            <caption class="v4-mono pb-3 text-left text-[13px]">表 C-1　{{ t(K + 't_caption') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ subsidy.cols[0] }}</th>
+                <th scope="col" class="w-[38%] md:w-[52%]">{{ subsidy.cols[1] }}</th>
+                <th scope="col">{{ subsidy.cols[2] }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="r in subsidy.rows" :key="r.name">
+                <th scope="row" class="!font-serif !text-lg !font-bold !tracking-normal md:!text-[22px]">{{ r.name }}</th>
+                <td><div data-testid="subsidy-bar" class="mt-2.5 h-[9px] bg-foundation-blue" :style="{ width: r.width }" /></td>
+                <td><b>{{ r.desc }}</b></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="m-0 border border-foundation-blue px-5 py-[18px] text-base leading-[1.9]">
+            <span class="v4-mono mr-3 text-xs">NOTE</span>{{ t(K + 'note_a') }}<b class="v4-hl">{{ t(K + 'note_hl') }}</b>{{ t(K + 'note_b') }}
+          </p>
+        </div>
+        <V4PriceCard
+          class="col-[2/3] pb-14 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pb-16 lg:pt-12"
+          product="Carenet 4G Positioning Device"
+          price="10,000"
+          :note="t(K + 'warranty')"
+          :tel="t(K + 'subsidy_call')"
+        />
+      </div>
+    </section>
+
+    <V4SeeAlso current="fall" />
+    <V4MobileBar />
   </div>
 </template>
-
-<style scoped>
-.shadow-premium {
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.04);
-}
-
-/* Tab Transitions */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translateY(20px);
-}
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translateY(-20px);
-}
-</style>

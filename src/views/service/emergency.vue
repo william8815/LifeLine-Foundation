@@ -1,10 +1,10 @@
 <script setup>
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import V4Guides from '@/components/v4/V4Guides.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4ServiceHero from '@/components/v4/V4ServiceHero.vue'
 import V4SectionIndex from '@/components/v4/V4SectionIndex.vue'
 import V4Steps from '@/components/v4/V4Steps.vue'
 import V4Faq from '@/components/v4/V4Faq.vue'
@@ -50,33 +50,18 @@ const faq = computed(() => list('faq'))
   <div class="v4-page">
     <V4Guides />
 
-    <!-- 標題 -->
-    <section class="relative z-[1]" :aria-label="t(K + 'title_1') + t(K + 'title_2')">
-      <p aria-hidden="true" class="absolute left-[1.4%] top-20 m-0 hidden font-serif text-[20px] font-bold tracking-[.2em] [writing-mode:vertical-rl] lg:block">{{ t(K + 'vertical') }}</p>
-      <div class="v4-grid lg:min-h-[640px] lg:content-start">
-        <p class="v4-mono v4-paper col-[2/3] m-0 pt-5 text-xs md:col-[2/6] md:pl-6 md:pt-8 md:text-[13px] lg:row-start-1">
-          <RouterLink to="/" class="underline underline-offset-4">{{ t('nav.v4.home') }}</RouterLink> / {{ t(K + 'crumb_services') }} / S-01 {{ t('nav.service_emergency') }}
-        </p>
-        <div class="col-[2/3] mt-6 flex flex-col gap-2 md:col-[2/6] md:pl-4 lg:col-[2/5] lg:row-start-2">
-          <span class="v4-mono v4-paper self-start text-xs md:pl-2 md:text-[13px]">S-01 / EMERGENCY · {{ t(K + 'tag') }}</span>
-          <h1 class="v4-paper m-0 self-start font-serif text-[52px] font-black leading-[1.1] md:text-[96px] lg:text-[clamp(96px,8.9vw,128px)]">
-            {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2') }}
-          </h1>
-        </div>
-        <figure class="col-[2/3] m-0 mt-8 md:col-[2/7] lg:col-[5/7] lg:row-[1/6] lg:mt-10 lg:pl-6">
-          <img :src="emergency2_1" :alt="t(K + 'img_alt')" class="block h-[260px] w-full bg-black object-cover md:h-[420px] lg:h-[460px]" />
-          <div class="v4-dim v4-mono"><span>{{ t(K + 'img_dim') }}</span></div>
-          <figcaption class="v4-mono v4-paper mt-2.5 text-xs">{{ t(K + 'fig') }}</figcaption>
-        </figure>
-        <p class="v4-paper col-[2/3] m-0 mt-8 text-base leading-[1.9] md:col-[3/5] md:pl-4 md:text-lg lg:row-start-3 lg:mt-10">
-          {{ t(K + 'lead_a') }}<span class="v4-hl">{{ t(K + 'lead_hl') }}</span>{{ t(K + 'lead_b') }}
-        </p>
-        <div class="col-[2/3] mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 pb-12 md:col-[3/6] md:pl-4 lg:row-start-4 lg:pb-14">
-          <a href="tel:0287585858" class="inline-flex h-14 items-center bg-foundation-orange px-6 text-[19px] font-bold text-white no-underline hover:bg-[#d45f00]">{{ t(K + 'consult') }}</a>
-          <RouterLink to="/service-risk-check" class="v4-link v4-paper">{{ t(K + 'check') }}</RouterLink>
-        </div>
-      </div>
-    </section>
+    <V4ServiceHero
+      code="S-01"
+      :tag="'EMERGENCY · ' + t(K + 'tag')"
+      :crumb="t('nav.service_emergency')"
+      :title-lines="[t(K + 'title_1'), t(K + 'title_2')]"
+      :vertical="t(K + 'vertical')"
+      :tel="t(K + 'consult')"
+      :secondary="{ to: '/service-risk-check', label: t(K + 'check') }"
+      :img="{ src: emergency2_1, alt: t(K + 'img_alt'), dim: t(K + 'img_dim'), fig: t(K + 'fig') }"
+    >
+      <template #lead>{{ t(K + 'lead_a') }}<span class="v4-hl">{{ t(K + 'lead_hl') }}</span>{{ t(K + 'lead_b') }}</template>
+    </V4ServiceHero>
 
     <V4SectionIndex :items="index" tel />
 

@@ -12,9 +12,12 @@ import imgHero from '@/assets/images/hero-banner.jpeg'
 import imgEmergency from '@/assets/images/services/emergency2_1.png'
 import imgFall from '@/assets/images/services/falldetection1_1.png'
 import imgTracking from '@/assets/images/services/tracking1_1.png'
+import imgTrackingCn from '@/assets/images/services/tracking1_1_cn.png'
 import imgHomeCare from '@/assets/images/hero-banner2.jpg'
 
-const { t, tm, rt } = useI18n()
+const { t, tm, rt, locale } = useI18n()
+// 協尋圖片內含文字，简体另有一張
+const trackingImg = computed(() => (locale.value === 'zh-TW' ? imgTracking : imgTrackingCn))
 
 // SEO Metadata
 useHead({
@@ -140,7 +143,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
         <article class="group col-[2/3] flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-9 lg:col-[4/5] lg:px-8 lg:row-[2/3] lg:border-l lg:border-r lg:border-t-0 lg:pb-11">
           <span class="v4-mono text-xs">S-03 / TRACKING · {{ t('home.v4.s3_tag') }}</span>
           <h3 class="m-0 font-serif text-[26px] font-black leading-[1.2] lg:text-[32px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s3_title') }}</span></h3>
-          <img :src="imgTracking" :alt="t('home.v4.s3_img_alt')" class="block h-[200px] w-full bg-white object-contain" />
+          <img :src="trackingImg" :alt="t('home.v4.s3_img_alt')" class="block h-[200px] w-full bg-white object-contain" />
           <p class="m-0 text-[15px] leading-[1.85]">{{ t('home.v4.s3_desc') }}</p>
           <RouterLink to="/service-tracking" class="v4-link self-start">{{ t('home.v4.s3_more') }}</RouterLink>
         </article>
