@@ -1,4 +1,5 @@
 import "./assets/main.css";
+import "./assets/v4.css";
 
 import { ViteSSG } from "vite-ssg";
 import { routes } from "./router/routes"; // 這邊 router 只要給好的路由即可 (下方有例子)

@@ -1,24 +1,25 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed } from 'vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
-import { formatFBNews } from '@/utils/formatFBNews'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4Label from '@/components/v4/V4Label.vue'
+import V4Button from '@/components/v4/V4Button.vue'
+// images
+import imgHero from '@/assets/images/hero-banner.jpeg'
+import imgEmergency from '@/assets/images/services/emergency2_2.png'
+import imgFall from '@/assets/images/services/falldetection1_1.png'
+import imgTracking from '@/assets/images/services/tracking1_1.png'
+import imgHomeCare from '@/assets/images/hero-banner2.jpg'
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
 
 // SEO Metadata
 useHead({
   title: computed(() => t('home.seo.title')),
-  meta: [
-    { 
-      name: 'keywords', 
-      content: computed(() => t('home.seo.keywords'))
-    }
-  ]
+  meta: [{ name: 'keywords', content: computed(() => t('home.seo.keywords')) }],
 })
-
 useSeoMeta({
   title: computed(() => t('home.seo.title')),
   description: computed(() => t('home.seo.description')),
@@ -28,449 +29,214 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: computed(() => t('home.seo.twitter_title')),
   twitterDescription: computed(() => t('home.seo.twitter_description')),
-  twitterImage: imgHero
+  twitterImage: imgHero,
 })
 
-// images
-import imgHero from '@/assets/images/hero-banner.jpeg'
-import imgHero_2 from '@/assets/images/hero-banner2.jpg'
-const heroImageLoaded = ref(false)
-const heroImage2Loaded = ref(false)
-
-const services = computed(() => [
-  {
-    titleKey: 'home.services.home_care.title',
-    subtitleKey: 'home.services.home_care.subtitle',
-    descKey: 'home.services.home_care.description',
-    href: '/service-home-care',
-    icon: 'favoriteOutline',
-    featuresKeys: ['home.services.home_care.feature1', 'home.services.home_care.feature2', 'home.services.home_care.feature3']
-  },
-  {
-    titleKey: 'home.services.emergency.title',
-    subtitleKey: 'home.services.emergency.subtitle',
-    descKey: 'home.services.emergency.description',
-    href: '/service-emergency',
-    icon: 'fire',
-    featuresKeys: ['home.services.emergency.feature1', 'home.services.emergency.feature2', 'home.services.emergency.feature3']
-  },
-  {
-    titleKey: 'home.services.fall_detection.title',
-    subtitleKey: 'home.services.fall_detection.subtitle',
-    descKey: 'home.services.fall_detection.description',
-    href: '/service-fall-detection',
-    icon: 'sensors',
-    featuresKeys: ['home.services.fall_detection.feature1', 'home.services.fall_detection.feature2', 'home.services.fall_detection.feature3']
-  },
-  {
-    titleKey: 'home.services.tracking.title',
-    subtitleKey: 'home.services.tracking.subtitle',
-    descKey: 'home.services.tracking.description',
-    href: '/service-tracking',
-    icon: 'pin',
-    featuresKeys: ['home.services.tracking.feature1', 'home.services.tracking.feature2', 'home.services.tracking.feature3']
-  },
-])
-
-const formatNumber = (num) => {
-  if (!num || isNaN(num)) return num
-  if (num >= 1000000) {
-    const m = num / 1000000
-    return m % 1 === 0 ? `${m}M` : `${m.toFixed(1)}M`
-  }
-  if (num >= 1000) {
-    const k = num / 1000
-    return k % 1 === 0 ? `${k}k` : `${k.toFixed(1)}k`
-  }
-  return num
-}
-
-const stats = computed(() => [
-  { labelKey: 'home.stats.service_count', value: 1200000, suffixKey: 'home.stats.suffix_people', showPlus: true },
-  { labelKey: 'home.stats.locations', value: 500, suffixKey: 'home.stats.suffix_locations', showPlus: true },
-  { labelKey: 'home.stats.years', value: 20, suffixKey: 'home.stats.suffix_years', showPlus: false },
-  { labelKey: 'home.stats.team', value: 1000, suffixKey: 'home.stats.suffix_members', showPlus: true }
-])
-
-const newsList = ref([])
-const isLoadingNews = ref(false)
-const isLoadedNews = ref(false)
-const newsError = ref(null)
-
-onMounted(async () => {
-  await initPosts()
-  handleLazyLoadedImage()
-})
-
-async function initPosts() {
-  isLoadingNews.value = true
-  newsError.value = null
-
-  try {
-    // Facebook Graph API 設定
-    const BASE_URL = "https://graph.facebook.com"
-    const PAGE_ID = "211410289347262"
-    const ACCESS_TOKEN = "EAAMIs5yrlVIBQbZCHqjV0t5KZBGVivehw9tMQi5gZBNZAMDeNH9OPfnGjPwzcDJaMRA0ZBUy92JdmmNYihNOfeqxUlRoI2kLAOiUHZBEAVM4cP7AJKAqR3eolAnMDcCtmg6EhYFo1eCqbAs90vxG89H4si5lKnbfQA8eLbgUjn7ZAr1epqHIOzyF2StqlcddJZC6c4ZCs"
-    const FIELDS = "id,message,full_picture,created_time,permalink_url,attachments{media_type,media,url},status_type"
-    
-    // 建構 API URL
-    const apiUrl = `${BASE_URL}/${PAGE_ID}/posts?access_token=${ACCESS_TOKEN}&fields=${FIELDS}`
-    
-    // 發送 GET 請求
-    const response = await fetch(apiUrl)
-    
-    if (!response.ok) {
-      throw new Error(`API request failed: ${response.status} ${response.statusText}`)
-    }
-    
-    const data = await response.json()
-    
-    // 格式化資料並只取前 6 筆
-    if (data?.data?.length) {
-      newsList.value = formatFBNews(data.data.slice(0, 6))
-    }
-  } catch (error) {
-    console.error('Failed to fetch Facebook posts:', error)
-    newsError.value = error.message
-  } finally {
-    isLoadingNews.value = false
-    isLoadedNews.value = true
-  }
-}
-function handleLazyLoadedImage() {
-  const config = {
-    threshold: 0.1
-  }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        let img = entry.target
-        img.src = img.dataset.src
-        observer.unobserve(img)
-      }
-    })
-  }, config)
-  // 觀察器
-  const images = document.querySelectorAll('.news-image')
-  images.forEach(element => {
-    observer.observe(element)
-  })
-  const heroImage2 = document.querySelector('.hero-image2')
-  observer.observe(heroImage2)
-}
-
-const isVisible = ref(false)
-onMounted(() => {
-  isVisible.value = true
-})
+const steps = computed(() => tm('home.v4.steps').map((s) => ({ title: rt(s.title), desc: rt(s.desc) })))
+const STAT_VALUES = ['1.2M+', '500+', '20', '1k+']
+// 手機 2×2、平板以上一列四格（Tailwind 需要完整 class 字串）
+const STAT_CELLS = [
+  'col-[2/3] lg:col-[3/4] lg:row-[1/2]',
+  'col-[3/4] border-l pl-4 lg:col-[4/5] lg:row-[1/2] lg:pl-3',
+  'col-[2/3] lg:col-[5/6] lg:row-[1/2] lg:border-l',
+  'col-[3/4] border-l pl-4 lg:col-[6/7] lg:row-[1/2] lg:pl-3',
+]
+const stats = computed(() => tm('home.v4.stats').map((s, i) => ({ value: STAT_VALUES[i], unit: rt(s.unit), label: rt(s.label) })))
+const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(m)))
 </script>
 
 <template>
-  <div class="overflow-x-hidden bg-white">
-    <!-- Hero Section -->
-    <section class="relative h-[calc(100vh-80px)] flex items-center overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <picture>
-          <img :src="imgHero" class="w-full h-full object-cover transition-opacity duration-500" alt="Hero Background" loading="lazy" :class="heroImageLoaded ? 'opacity-100' : 'opacity-0'"
-          @load="heroImageLoaded = true" fetchpriority="high" decoding="async"/>
-        </picture>
-        <div class="absolute inset-0 bg-black/60"></div>
+  <div class="v4-page">
+    <V4Guides />
+
+    <!-- 01 主視覺 -->
+    <section class="relative z-[1]" :aria-label="t('home.v4.hero_title')">
+      <V4CrossRow />
+      <p aria-hidden="true" class="absolute left-[1.4%] top-12 m-0 hidden font-serif text-[20px] font-bold tracking-[.2em] [writing-mode:vertical-rl] lg:block">
+        {{ t('home.v4.vertical') }}
+      </p>
+      <p aria-hidden="true" class="v4-mono absolute bottom-10 left-[1.9%] m-0 hidden text-[11px] [writing-mode:vertical-rl] lg:block">25°02′N 121°34′E</p>
+
+      <div class="v4-grid lg:min-h-[780px]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 self-start pt-6 text-xs md:col-[2/6] md:pl-6 md:pt-10 md:text-[13px]">
+          SHEET 01 — {{ t('home.v4.sheet') }} / HOME<span class="hidden sm:inline">　·　{{ t('home.v4.tagline') }}</span>
+        </p>
+        <h1 class="col-[2/3] m-0 mt-4 font-serif text-[58px] font-black leading-[1.1] tracking-[-.01em] md:col-[2/6] md:pl-4 md:text-[104px] lg:text-[clamp(120px,12.2vw,176px)]">
+          <span class="v4-paper">{{ t('home.v4.hero_title_1') }}</span><br />
+          <span class="v4-paper">{{ t('home.v4.hero_title_2a') }}</span><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t('home.v4.hero_title_2b') }}</span><span class="v4-paper">{{ t('home.v4.hero_title_2c') }}</span>
+        </h1>
+        <p class="v4-paper col-[2/3] m-0 mt-6 text-base leading-[1.9] md:col-[3/5] md:mt-8 md:pl-4 md:text-lg">
+          {{ t('home.v4.hero_desc') }}
+        </p>
+        <p aria-hidden="true" class="col-[5/6] m-0 mt-8 hidden items-center gap-2.5 self-start pl-4 lg:flex">
+          <span class="h-px w-10 shrink-0 bg-foundation-blue" /><span class="v4-mono v4-paper text-[13px]">{{ t('home.v4.hero_note') }}</span>
+        </p>
+        <div class="col-[2/3] mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:col-[3/6] md:pb-12 md:pl-4">
+          <V4Button to="/service-risk-check" variant="blue" arrow class="w-full md:w-auto">{{ t('home.v4.hero_cta') }}</V4Button>
+          <a href="#services" class="v4-link v4-paper">{{ t('home.v4.hero_more') }}</a>
+        </div>
+        <figure class="col-[2/-1] m-0 ml-[26%] mt-10 md:col-[6/8] md:row-[1/6] md:ml-0 md:mt-0">
+          <img :src="imgHero" :alt="t('home.v4.hero_img_alt')" class="block h-[360px] w-full object-cover [object-position:58%_center] md:h-[560px] lg:h-[640px]" />
+          <figcaption class="v4-mono v4-paper px-0 pb-6 pt-3 text-xs leading-[1.8] md:px-4">
+            {{ t('home.v4.hero_fig') }}<br />{{ t('home.v4.hero_fig_2') }}
+          </figcaption>
+        </figure>
       </div>
-      
-      <div class="container mx-auto px-4 md:px-6 relative z-10">
-        <div class="max-w-4xl space-y-10">
-          <div 
-            class="inline-flex items-center space-x-3 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20 transition-all duration-1000"
-            :class="[isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10']"
+    </section>
+
+    <!-- 02 運作方式 -->
+    <section class="v4-sec" aria-labelledby="how-t">
+      <V4CrossRow />
+      <div class="v4-grid pb-12 pt-10 lg:min-h-[420px] lg:pb-0 lg:pt-0">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 self-start md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-11">
+          <V4Label index="02" :text="t('home.v4.how_label')" />
+          <h2 id="how-t" class="m-0 font-serif text-[28px] font-black leading-[1.35] md:text-[30px]">
+            {{ t('home.v4.how_title_1') }}<br class="hidden lg:block" />{{ t('home.v4.how_title_2') }}
+          </h2>
+          <p class="m-0 text-[15px] leading-[1.8]">{{ t('home.v4.how_desc') }}</p>
+        </div>
+        <ol class="relative col-[2/3] m-0 mt-8 grid list-none gap-4 p-0 pl-6 md:col-[2/7] md:pl-10 lg:col-[3/8] lg:mt-0 lg:pr-12 lg:grid-cols-4 lg:gap-14 lg:py-[60px] lg:pl-6">
+          <span aria-hidden="true" class="absolute bottom-6 left-[3px] top-6 w-0.5 bg-foundation-lightblue md:left-4 lg:hidden" />
+          <li
+            v-for="(step, i) in steps"
+            :key="i"
+            class="v4-node relative self-start"
+            :class="i % 2 === 1 ? 'lg:mt-[150px]' : ''"
           >
-            <span class="w-2.5 h-2.5 bg-foundation-lightblue rounded-full animate-pulse"></span>
-            <span class="text-white text-sm font-black uppercase tracking-[0.3em]">{{ t('home.hero.badge') }}</span>
+            <span aria-hidden="true" class="absolute left-[-25px] top-6 h-2 w-2 bg-foundation-lightblue md:left-[-28px] lg:hidden" />
+            <span class="v4-mono text-xs">{{ String.fromCharCode(65 + i) }} · STEP 0{{ i + 1 }}</span>
+            <b class="font-serif text-[22px]">{{ step.title }}</b>
+            <span class="text-sm leading-[1.7]">{{ step.desc }}</span>
+            <svg
+              v-if="i < steps.length - 1"
+              aria-hidden="true"
+              class="absolute left-full hidden lg:block"
+              :class="i % 2 === 0 ? 'top-[58px]' : 'top-[-92px]'"
+              width="56" height="158" viewBox="0 0 56 158" fill="none"
+            >
+              <polyline :points="i % 2 === 0 ? '0,4 28,4 28,154 56,154' : '0,154 28,154 28,4 56,4'" stroke="#60a5fa" stroke-width="2" />
+              <rect x="24" :y="i % 2 === 0 ? 0 : 150" width="8" height="8" fill="#60a5fa" />
+              <rect x="24" :y="i % 2 === 0 ? 150 : 0" width="8" height="8" fill="#60a5fa" />
+            </svg>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 四項服務 -->
+    <section id="services" class="v4-sec v4-anchor" aria-labelledby="svc-t">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_25%_23.3333%]">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pb-6 pt-10 lg:row-[1/3] lg:px-6 lg:pt-11">
+          <V4Label index="03" :text="t('home.v4.svc_label')" />
+          <h2 id="svc-t" class="m-0 font-serif text-[30px] font-black leading-[1.35] md:text-[34px]">
+            {{ t('home.v4.svc_title_1') }}<br class="hidden lg:block" />{{ t('home.v4.svc_title_2') }}
+          </h2>
+          <p class="m-0 text-[15px] leading-[1.8]">{{ t('home.v4.svc_desc') }}</p>
+        </div>
+
+        <article class="group col-[2/3] flex flex-col gap-4 border-t border-foundation-gray bg-paper py-10 lg:col-[3/4] lg:row-[1/3] lg:px-8 lg:pt-11 lg:border-t-0 lg:pb-12">
+          <span class="v4-mono text-xs">S-01 / EMERGENCY · {{ t('home.v4.s1_tag') }}</span>
+          <h3 class="m-0 font-serif text-[36px] font-black leading-[1.2] lg:text-[48px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s1_title') }}</span></h3>
+          <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.s1_desc') }}</p>
+          <div>
+            <img :src="imgEmergency" :alt="t('home.v4.s1_img_alt')" class="block h-[240px] w-full bg-black object-cover md:h-[360px]" />
+            <div class="v4-dim v4-mono"><span>{{ t('home.v4.s1_dim') }}</span></div>
           </div>
+          <p class="v4-mono m-0 text-[13px] leading-[1.9]">{{ t('home.v4.s1_note_1') }}<br />{{ t('home.v4.s1_note_2') }}</p>
+          <RouterLink to="/service-emergency" class="v4-link self-start">{{ t('home.v4.s1_more') }}</RouterLink>
+        </article>
 
-          <h1 
-            class="text-5xl md:text-8xl font-black text-white leading-tight tracking-tighter transition-all duration-500 delay-300"
-            :class="[isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10']"
-          >
-             {{ t('home.hero.title_line1') }}<br>
-             <span class="text-foundation-lightblue italic ml-8">{{ t('home.hero.title_line2') }}</span>
-          </h1>
+        <article class="group col-[2/3] flex border-t border-foundation-gray bg-paper lg:col-[4/6] lg:row-[1/2] lg:border-b lg:border-l lg:border-t-0">
+          <img :src="imgFall" :alt="t('home.v4.s2_img_alt')" class="block w-[34%] shrink-0 border-r border-foundation-gray bg-white object-contain lg:min-h-[340px] lg:w-[300px]" />
+          <div class="flex flex-1 flex-col gap-3.5 px-5 py-8 md:px-8 lg:pb-9 lg:pt-11">
+            <span class="v4-mono text-xs">S-02 / FALL DETECTION · {{ t('home.v4.s2_tag') }}</span>
+            <h3 class="m-0 font-serif text-[26px] font-black leading-[1.2] lg:text-[40px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s2_title') }}</span></h3>
+            <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.s2_desc') }}</p>
+            <p class="m-0 text-[15px] leading-[1.9]"><span class="v4-hl font-bold">{{ t('home.v4.s2_subsidy') }}</span>　{{ t('home.v4.s2_subsidy_desc') }}</p>
+            <RouterLink to="/service-fall-detection" class="v4-link self-start">{{ t('home.v4.s2_more') }}</RouterLink>
+          </div>
+        </article>
 
-          <p 
-            class="text-xl md:text-2xl text-white/70 font-bold max-w-2xl leading-relaxed italic transition-all duration-1000 delay-500"
-            :class="[isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10']"
-          >
-            {{ t('home.hero.description') }}
+        <article class="group col-[2/3] flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-9 lg:col-[4/5] lg:px-8 lg:row-[2/3] lg:border-l lg:border-r lg:border-t-0 lg:pb-11">
+          <span class="v4-mono text-xs">S-03 / TRACKING · {{ t('home.v4.s3_tag') }}</span>
+          <h3 class="m-0 font-serif text-[26px] font-black leading-[1.2] lg:text-[32px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s3_title') }}</span></h3>
+          <img :src="imgTracking" :alt="t('home.v4.s3_img_alt')" class="block h-[200px] w-full bg-white object-contain" />
+          <p class="m-0 text-[15px] leading-[1.85]">{{ t('home.v4.s3_desc') }}</p>
+          <RouterLink to="/service-tracking" class="v4-link self-start">{{ t('home.v4.s3_more') }}</RouterLink>
+        </article>
+
+        <article class="col-[1/-1] flex flex-col bg-foundation-blue text-white md:col-[2/3] lg:col-[5/6] lg:row-[2/3]">
+          <img :src="imgHomeCare" :alt="t('home.v4.s4_img_alt')" class="block h-[200px] w-full object-cover" />
+          <div class="flex flex-col gap-3 px-7 pb-10 pt-7">
+            <div aria-hidden="true" class="flex items-center"><span class="h-2 w-2 bg-foundation-lightblue" /><span class="h-0.5 flex-1 bg-foundation-lightblue" /></div>
+            <span class="v4-mono text-xs">S-04 / FOR CLINICS · {{ t('home.v4.s4_tag') }}</span>
+            <h3 class="m-0 font-serif text-[32px] font-black leading-[1.2]">{{ t('home.v4.s4_title') }}</h3>
+            <p class="m-0 text-[15px] leading-[1.85]">{{ t('home.v4.s4_desc') }}</p>
+            <RouterLink to="/service-home-care" class="v4-link self-start hover:text-foundation-blue">{{ t('home.v4.s4_more') }}</RouterLink>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 數據 -->
+    <section class="v4-sec" aria-labelledby="num-t">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_repeat(4,minmax(0,20.4167%))]">
+        <div class="v4-paper col-[2/4] flex flex-col gap-3.5 py-10 lg:col-[2/3] lg:row-[1/3] lg:px-6">
+          <V4Label index="04" :text="t('home.v4.num_label')" />
+          <h2 id="num-t" class="m-0 font-serif text-[28px] font-black leading-[1.4] md:text-[30px]">
+            {{ t('home.v4.num_title_1') }}<br class="hidden lg:block" />{{ t('home.v4.num_title_2') }}<br class="hidden lg:block" />{{ t('home.v4.num_title_3') }}
+          </h2>
+        </div>
+        <div
+          v-for="(s, i) in stats"
+          :key="s.value"
+          class="flex flex-col gap-2 border-t border-foundation-gray bg-paper py-7 lg:border-t-0 lg:px-6 lg:py-9"
+          :class="STAT_CELLS[i]"
+        >
+          <span class="v4-mono text-xs">D-0{{ i + 1 }}</span>
+          <b class="font-serif text-[44px] font-bold leading-none md:text-[clamp(40px,5.2vw,80px)]">{{ s.value }}</b>
+          <span class="text-base"><b>{{ s.unit }}</b>｜{{ s.label }}</span>
+        </div>
+        <blockquote class="col-[2/4] m-0 flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-10 lg:col-[3/7] lg:pb-12 lg:pl-6 lg:pr-[72px]">
+          <p class="m-0 font-serif text-[20px] font-bold leading-[1.85] md:text-[26px]">「<span class="v4-hl">{{ t('home.v4.quote_hl') }}</span>{{ t('home.v4.quote_rest') }}」</p>
+          <span class="v4-mono text-[13px]">{{ t('home.v4.quote_src') }}</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 05 緊急 × 06 捐款 -->
+    <section id="donate" class="v4-sec" :aria-label="t('home.v4.donate_label')">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_46.6667%_48.3333%]">
+        <div class="col-[2/3] flex flex-col gap-5 bg-paper py-12 lg:pb-14 lg:pl-6 lg:pr-12">
+          <V4Label index="05" :text="t('home.v4.sos_label')" />
+          <h2 class="m-0 font-serif text-[32px] font-black leading-[1.35] lg:text-[44px]">
+            {{ t('home.v4.sos_title_1') }}<br />{{ t('home.v4.sos_title_2') }}
+          </h2>
+          <a href="tel:0287585858" class="flex flex-col gap-1 bg-foundation-orange px-7 py-6 text-white no-underline hover:bg-[#d45f00]">
+            <b class="text-[20px]">{{ t('home.v4.sos_call') }}</b>
+            <b class="text-[clamp(34px,3.9vw,56px)] leading-[1.15] tracking-[.02em]">(02) 87585858</b>
+          </a>
+          <p class="m-0 text-base leading-[1.85]">
+            {{ t('home.v4.sos_desc') }}<RouterLink to="/service-risk-check" class="font-bold underline underline-offset-[5px]">{{ t('home.v4.sos_check') }}</RouterLink>
           </p>
-
-          <div 
-            class="flex flex-wrap gap-4 pt-6 transition-all duration-1000 delay-700"
-            :class="[isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10']"
-          >
-            <RouterLink to="/service-home-care" class="px-6 py-4 lg:px-12 lg:py-6 bg-white text-foundation-blue rounded-3xl font-black text-lg shadow-2xl hover:scale-105 transition-all">
-              {{ t('home.hero.btn_services') }}
-            </RouterLink>
-            <RouterLink to="/donate" class="px-6 py-4 lg:px-12 lg:py-6 bg-foundation-lightblue hover:bg-foundation-blue text-white rounded-3xl font-black text-lg shadow-2xl hover:scale-105 transition-all active:scale-95">
-              {{ t('home.hero.btn_donate') }}
-            </RouterLink>
-          </div>
+        </div>
+        <div class="relative col-[2/3] flex flex-col gap-5 border-t border-foundation-gray bg-paper py-12 lg:col-[3/4] lg:border-l lg:border-t-0 lg:pb-14 lg:pl-10 lg:pr-[72px]">
+          <span aria-hidden="true" class="absolute left-[-1px] top-14 hidden h-[150px] w-0.5 bg-foundation-lightblue lg:block" />
+          <span aria-hidden="true" class="absolute left-[-4px] top-[202px] hidden h-2 w-2 bg-foundation-lightblue lg:block" />
+          <V4Label index="06" :text="t('home.v4.donate_label')" />
+          <h2 class="m-0 font-serif text-[30px] font-black leading-[1.45] lg:text-[40px]">
+            {{ t('home.v4.donate_title_1') }}<br />{{ t('home.v4.donate_title_2') }}<span class="v4-hl">{{ t('home.v4.donate_title_hl') }}</span>{{ t('home.v4.donate_title_3') }}
+          </h2>
+          <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.donate_desc') }}</p>
+          <ul class="v4-mono m-0 flex list-none flex-wrap gap-2 p-0">
+            <li v-for="m in donateMethods" :key="m" class="border border-foundation-gray px-3.5 py-2.5 text-sm">{{ m }}</li>
+          </ul>
+          <V4Button to="/donate" variant="orange" arrow class="self-start !min-h-[64px] !px-8 !text-[22px]">{{ t('home.v4.donate_cta') }}</V4Button>
         </div>
       </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="py-24 bg-foundation-blue relative overflow-hidden">
-      <div class="container mx-auto px-4 md:px-6 relative z-10">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
-          <div v-for="stat in stats" :key="stat.labelKey" class="text-center group">
-            <p class="text-[1rem] font-black uppercase tracking-[0.3em] text-foundation-beige mb-4">{{ t(stat.labelKey) }}</p>
-            <div class="flex items-baseline justify-center space-x-1 group-hover:scale-110 transition-transform duration-500">
-               <span class="text-4xl md:text-5xl font-black text-white italic tracking-tighter">{{ formatNumber(stat.value) }}{{ stat.showPlus ? '+' : '' }}</span>
-               <span class="text-xl md:text-2xl font-bold text-white/50">{{ t(stat.suffixKey) }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(240,110,0,0.05)_0%,transparent_70%)]"></div>
-    </section>
-
-    <!-- Mission Section -->
-    <section class="py-8 md:py-32 bg-white relative overflow-hidden">
-      <div class="container mx-auto px-4 md:px-6 relative z-10">
-        <div class="flex flex-col lg:flex-row items-center gap-20">
-          <div class="lg:w-1/2 space-y-12">
-            <div class="space-y-6">
-              <span class="inline-block px-4 py-1.5 bg-foundation-orange/10 text-foundation-orange rounded-full text-xs font-black tracking-widest uppercase">{{ t('home.mission.badge') }}</span>
-              <h2 class="text-4xl md:text-6xl font-black text-foundation-blue tracking-tighter italic">
-                {{ t('home.mission.title_line1') }}<br>
-                <span class="text-foundation-lightblue pl-[2rem]">{{ t('home.mission.title_line2') }}</span>
-              </h2>
-            </div>
-            <div class="space-y-8 text-gray-500 text-lg md:text-xl font-medium leading-[2] italic">
-              <p>
-                {{ t('home.mission.paragraph1') }}
-              </p>
-              <p>
-                {{ t('home.mission.paragraph2') }}
-              </p>
-            </div>
-            <div class="flex items-center justify-around flex-wrap pt-4 gap-4">
-               <div class="flex flex-col">
-                  <span class="text-3xl font-black text-foundation-blue italic">{{ t('home.mission.feature1') }}</span>
-                  <span class="text-xs font-bold text-gray-400 tracking-widest uppercase">{{ t('home.mission.feature1_en') }}</span>
-               </div>
-               <div class="w-px h-10 bg-gray-100"></div>
-               <div class="flex flex-col">
-                  <span class="text-3xl font-black text-foundation-blue italic">{{ t('home.mission.feature2') }}</span>
-                  <span class="text-xs font-bold text-gray-400 tracking-widest uppercase">{{ t('home.mission.feature2_en') }}</span>
-               </div>
-               <div class="w-px h-10 bg-gray-100"></div>
-               <div class="flex flex-col">
-                  <span class="text-3xl font-black text-foundation-blue italic">{{ t('home.mission.feature3') }}</span>
-                  <span class="text-xs font-bold text-gray-400 tracking-widest uppercase">{{ t('home.mission.feature3_en') }}</span>
-               </div>
-            </div>
-          </div>
-          <div class="lg:w-1/2 relative">
-            <div class="relative rounded-[60px] overflow-hidden shadow-2xl group aspect-video">
-              <!-- Skeleton UI -->
-              <div 
-                v-if="!heroImage2Loaded" 
-                class="absolute inset-0 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 animate-pulse"
-              >
-                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
-              </div>
-               <img :data-src="imgHero_2" class="hero-image2 w-full h-full object-cover transition-opacity duration-500" alt="Mission Image" :class="heroImage2Loaded ? 'opacity-100' : 'opacity-0'" @load="heroImage2Loaded = true" loading="lazy">
-            </div>
-            <!-- Decorative Elements -->
-            <div class="absolute -right-10 -top-10 w-40 h-40 bg-foundation-orange/10 rounded-full blur-3xl animate-pulse"></div>
-            <div class="absolute -left-10 -bottom-10 w-60 h-60 bg-foundation-blue/5 rounded-full blur-3xl"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service Hub Section -->
-    <section class="py-8 md:py-32 bg-gray-50 relative">
-      <div class="container mx-auto px-4 md:px-6 relative z-10">
-        <div class="text-center mb-24 max-w-3xl mx-auto space-y-6">
-          <span class="inline-block px-4 py-1.5 bg-foundation-orange/10 text-foundation-orange rounded-full text-xs font-black tracking-widest uppercase">{{ t('home.services.badge') }}</span>
-          <h2 class="text-4xl md:text-6xl font-black text-foundation-blue italic">{{ t('home.services.title') }}</h2>
-          <p class="text-gray-500 font-medium text-lg leading-relaxed italic">
-            {{ t('home.services.description') }}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div 
-            v-for="service in services" 
-            :key="service.titleKey"
-            class="group bg-white rounded-[50px] p-10 md:p-14 shadow-premium border border-transparent hover:border-foundation-blue/20 transition-all duration-700 flex flex-col hover:-translate-y-2"
-          >
-            <div class="mb-10 flex items-start justify-between">
-               <div class="w-16 h-16 rounded-3xl bg-foundation-blue/5 flex items-center justify-center text-foundation-blue group-hover:bg-foundation-blue group-hover:text-white transition-all duration-500 shadow-xl shadow-transparent group-hover:shadow-foundation-blue/20">
-                  <!-- Custom Icon Map (Icons from Lucide-like SVG) -->
-                  <Icon :name="service.icon" class="w-8 h-8" />
-               </div>
-            </div>
-
-            <div class="flex-grow space-y-4">
-               <p class="text-foundation-lightblue font-black text-sm uppercase tracking-widest">{{ t(service.subtitleKey) }}</p>
-               <h3 class="text-3xl font-black text-foundation-blue tracking-tighter">{{ t(service.titleKey) }}</h3>
-               <p class="text-gray-400 font-medium italic leading-relaxed">{{ t(service.descKey) }}</p>
-               
-               <ul class="pt-8 space-y-3">
-                  <li v-for="fKey in service.featuresKeys" :key="fKey" class="flex items-center text-sm font-bold text-gray-500">
-                     <span class="w-1.5 h-1.5 rounded-full bg-foundation-lightblue mr-3"></span>
-                     {{ t(fKey) }}
-                  </li>
-               </ul>
-            </div>
-
-            <div class="mt-12 group/link">
-               <RouterLink 
-                 :to="service.href"
-                 class="inline-flex items-center space-x-3 text-foundation-blue font-black group-hover/link:text-foundation-lightblue transition-colors"
-                >
-                 <span>{{ t('home.services.view_details') }}</span>
-                 <Icon name="arrowForward" class="w-5 h-5 group-hover/link:translate-x-2 transition-transform duration-300" />
-               </RouterLink>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- News Showcase Section -->
-    <section class="py-8 md:py-32 bg-white relative">
-       <div class="container mx-auto px-4 md:px-6">
-         <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
-            <div class="space-y-4">
-              <span class="inline-block px-4 py-1.5 bg-foundation-orange/10 text-foundation-orange rounded-full text-xs font-black tracking-widest uppercase">{{ t('home.news.badge') }}</span>
-              <h2 class="text-4xl md:text-6xl font-black text-foundation-blue italic italic">{{ t('home.news.title') }}</h2>
-            </div>
-            <RouterLink to="/news" class="font-black text-foundation-blue hover:text-foundation-lightblue transition-colors flex items-center group">
-              {{ t('home.news.view_all') }}
-              <Icon name="arrowForward" class="ml-4 w-6 h-6 group-hover:translate-x-2 transition-transform" />
-            </RouterLink>
-         </div>
-
-         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Skeleton UI Loading State -->
-            <template v-if="isLoadingNews && !isLoadedNews">
-              <div 
-                v-for="n in 6" 
-                :key="n" 
-                class="group flex flex-col items-start"
-              >
-                <!-- Image Skeleton -->
-                <div class="w-full aspect-video rounded-[40px] overflow-hidden mb-8 border border-gray-50 shadow-sm bg-gray-100 relative">
-                  <div class="absolute inset-0 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 animate-pulse"></div>
-                  <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
-                </div>
-                <!-- Text Custom Skeleton -->
-                <div class="h-3 bg-gray-200 rounded w-24 mb-3 animate-pulse"></div>
-                <div class="h-6 bg-gray-200 rounded w-full mb-2 animate-pulse"></div>
-                <div class="h-6 bg-gray-200 rounded w-2/3 animate-pulse"></div>
-              </div>
-            </template>
-
-            <!-- News Cards -->
-            <template v-else-if="newsList.length > 0">
-              <RouterLink 
-                v-for="news in newsList" 
-                :key="news.id"
-                :to="`/news-detail?id=${news.id}`"
-                class="group flex flex-col items-start"
-              >
-                <div class="w-full aspect-video rounded-[40px] overflow-hidden mb-8 border border-gray-50 shadow-sm group-hover:shadow-2xl transition-all duration-700 relative bg-gray-100">
-                  <!-- Skeleton UI (Image Loading) -->
-                  <div 
-                    v-if="!news.imageLoaded" 
-                    class="absolute inset-0 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 animate-pulse"
-                  >
-                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
-                  </div>
-                  
-                  <!-- Actual Image -->
-                  <img 
-                    :data-src="news.full_picture" 
-                    class="news-image w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" 
-                    :class="news.imageLoaded ? 'opacity-100' : 'opacity-0'" 
-                    @load="news.imageLoaded = true" 
-                    :alt="news.message" 
-                    loading="lazy"
-                  >
-                </div>
-                <span class="text-xs font-bold text-gray-400 mb-3 tracking-widest">{{ news.created_time }}</span>
-                <p class="text-lg font-black text-gray-800 leading-tight group-hover:text-foundation-lightblue transition-colors line-clamp-2 italic tracking-tighter">
-                  <span v-html="news.formattedMessage"></span>
-                </p>
-              </RouterLink>
-            </template>
-
-            <!-- Empty State -->
-            <div v-else class="col-span-1 md:col-span-2 lg:col-span-3 flex flex-col items-center justify-center py-12 text-center text-gray-400">
-               <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                <svg class="w-8 h-8 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                </svg>
-               </div>
-               <p class="font-bold">目前暫無最新消息</p>
-            </div>
-         </div>
-       </div>
-    </section>
-
-    <!-- Donation Final CTA Section -->
-    <section class="py-24 container mx-auto px-4 md:px-6 mb-24">
-       <div class="bg-foundation-blue rounded-[60px] p-12 md:p-24 text-white text-center relative overflow-hidden group">
-          <div class="relative z-10 max-w-3xl mx-auto space-y-12">
-             <h2 class="text-2xl md:text-5xl font-black leading-tight italic transition-all duration-700 group-hover:scale-105">
-               {{ t('home.cta.title_line1') }}<br>{{ t('home.cta.title_line2') }}
-             </h2>
-             <p class="text-lg text-white/70 font-bold italic leading-relaxed">
-               {{ t('home.cta.description') }}
-             </p>
-             <div class="flex flex-wrap justify-center gap-6 pt-6">
-                <RouterLink to="/donate" class="px-8 py-4 bg-white text-foundation-blue rounded-3xl font-black text-lg shadow-xl hover:scale-105 transition-all">
-                  {{ t('home.cta.btn_donate') }}
-                </RouterLink>
-                <RouterLink to="/contact" class="px-8 py-4 bg-foundation-lightblue text-white rounded-3xl font-black text-lg shadow-xl hover:scale-105 transition-all">
-                  {{ t('home.cta.btn_contact') }}
-                </RouterLink>
-             </div>
-          </div>
-          <!-- Decorative Blur Background -->
-          <div class="absolute -right-40 -bottom-40 w-96 h-96 bg-foundation-orange/20 rounded-full blur-[100px] group-hover:scale-150 transition-transform duration-1000"></div>
-          <div class="absolute -left-40 -top-40 w-80 h-80 bg-foundation-lightblue/20 rounded-full blur-[100px]"></div>
-       </div>
     </section>
   </div>
 </template>
-
-<style scoped>
-@keyframes slow-zoom {
-  from { transform: scale(1.1); }
-  to { transform: scale(1.2); }
-}
-.animate-slow-zoom {
-  animation: slow-zoom 30s linear infinite alternate;
-}
-
-.shadow-premium {
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.04);
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer 2s infinite;
-}
-</style>

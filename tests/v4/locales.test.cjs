@@ -12,8 +12,10 @@ test('v4 子物件的文案兩語都有值且非空', () => {
   const keys = flatKeys(loadLocale('zh-TW')).filter((k) => k.includes('.v4.'))
   for (const k of keys) {
     for (const code of ['zh-TW', 'zh-CN']) {
-      const v = t(code, k)
-      assert.ok(typeof v === 'string' && v.trim().length > 0, `${code} ${k} 為空`)
+      const leaves = (v) => (v && typeof v === 'object' ? Object.values(v).flatMap(leaves) : [v])
+      for (const v of leaves(t(code, k))) {
+        assert.ok(typeof v === 'string' && v.trim().length > 0, `${code} ${k} 為空`)
+      }
     }
   }
 })
