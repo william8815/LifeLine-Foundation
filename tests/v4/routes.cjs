@@ -4,5 +4,5 @@ const ALL_ROUTES = [
   '/service-tracking', '/service-home-care', '/news', '/news-detail',
   '/about-origin', '/about-org', '/about-history', '/donate', '/contact', '/links',
 ]
-const V4_ROUTES = ['/', '/service-risk-check', '/service-emergency', '/service-fall-detection', '/service-tracking', '/service-home-care', '/news', '/news-detail', '/about-origin', '/about-org', '/about-history', '/contact', '/links']
+const V4_ROUTES = ['/', '/service-risk-check', '/service-emergency', '/service-fall-detection', '/service-tracking', '/service-home-care', '/news', '/news-detail', '/about-origin', '/about-org', '/about-history', '/contact', '/links', '/donate']
 module.exports = { ALL_ROUTES, V4_ROUTES }
