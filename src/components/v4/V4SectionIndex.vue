@@ -12,7 +12,7 @@ const { t } = useI18n()
 <template>
   <nav
     :aria-label="t('common.v4.page_index')"
-    class="v4-paper sticky top-[60px] z-[5] flex h-14 overflow-x-auto border-y border-foundation-gray lg:top-[80px] md:pl-[18.3334%]"
+    class="v4-paper sticky top-[60px] z-[5] flex h-14 overflow-x-auto border-y border-foundation-gray lg:top-[88px] md:pl-[18.3334%]"
   >
     <a
       v-for="(item, i) in items"

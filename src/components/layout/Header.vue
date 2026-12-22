@@ -1,248 +1,231 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import LanguageSwitcher from './LanguageSwitcher.vue'
-import Icon from '@/components/base/Icon.vue'
 // image
 import logo from '@/assets/images/lifeline_logo.png'
 
 const { t } = useI18n()
 const route = useRoute()
 const isMenuOpen = ref(false)
-const isScrolled = ref(false)
+const openGroup = ref(null) // 'services' | 'about' | null
+
+const GROUPS = {
+  services: [
+    { key: 'nav.service_emergency', to: '/service-emergency' },
+    { key: 'nav.service_fall_detection', to: '/service-fall-detection' },
+    { key: 'nav.service_tracking', to: '/service-tracking' },
+    { key: 'nav.service_home_care', to: '/service-home-care' },
+    { key: 'nav.v4.risk_check', to: '/service-risk-check' },
+  ],
+  about: [
+    { key: 'nav.v4.about_origin', to: '/about-origin' },
+    { key: 'nav.v4.about_org', to: '/about-org' },
+    { key: 'nav.v4.about_history', to: '/about-history' },
+    { key: 'nav.v4.contact', to: '/contact' },
+    { key: 'nav.v4.links', to: '/links' },
+  ],
+}
+
+// 主選單：01–06；current 決定哪一項加米黃底
+const NAV = [
+  { no: '01', key: 'services', group: 'services', current: ['/service-emergency', '/service-fall-detection', '/service-tracking'] },
+  { no: '02', key: 'risk_check', to: '/service-risk-check', current: ['/service-risk-check'] },
+  { no: '03', key: 'partners', to: '/service-home-care', current: ['/service-home-care'] },
+  { no: '04', key: 'news', to: '/news', current: ['/news', '/news-detail'] },
+  { no: '05', key: 'about', group: 'about', current: GROUPS.about.map((l) => l.to) },
+  { no: '06', key: 'donate', to: '/donate', current: ['/donate'], mark: true },
+]
+
+const isCurrent = (item) => item.current.includes(route.path)
+
+// 滑鼠移入會先展開；此時的點擊不應把它關掉
+const hoverGroup = ref(null)
+const onGroupEnter = (key) => {
+  openGroup.value = key
+  hoverGroup.value = key
+}
+const onGroupLeave = (key) => {
+  if (openGroup.value === key) openGroup.value = null
+  hoverGroup.value = null
+}
+const toggleGroup = (key) => {
+  if (hoverGroup.value === key) {
+    hoverGroup.value = null
+    openGroup.value = key
+    return
+  }
+  openGroup.value = openGroup.value === key ? null : key
+}
+
+// 焦點離開整個選單項目時收起
+const onGroupFocusOut = (event, key) => {
+  if (!event.currentTarget.contains(event.relatedTarget) && openGroup.value === key) openGroup.value = null
+}
+
+const triggers = ref({})
+const onKeydown = (event) => {
+  if (event.key !== 'Escape') return
+  if (openGroup.value) {
+    const key = openGroup.value
+    openGroup.value = null
+    triggers.value[key]?.focus()
+  } else if (isMenuOpen.value) {
+    closeMenu()
+  }
+}
 
 const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value
-  if (isMenuOpen.value) {
-    document.body.style.overflow = 'hidden'
-  } else {
-    document.body.style.overflow = ''
-  }
+  document.body.style.overflow = isMenuOpen.value ? 'hidden' : ''
 }
 
 const closeMenu = () => {
   isMenuOpen.value = false
-  document.body.style.overflow = ''
+  if (typeof document !== 'undefined') document.body.style.overflow = ''
 }
 
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 20
-}
+watch(
+  () => route.fullPath,
+  () => {
+    closeMenu()
+    openGroup.value = null
+  }
+)
 
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
-
-const navigation = [
-  {
-    nameKey: 'nav.about',
-    items: [
-      { nameKey: 'nav.about_origin', href: '/about-origin' },
-      { nameKey: 'nav.about_org', href: '/about-org' },
-      { nameKey: 'nav.about_history', href: '/about-history' },
-    ]
-  },
-  {
-    nameKey: 'nav.services',
-    items: [
-      { nameKey: 'nav.service_home_care', href: '/service-home-care' },
-      { nameKey: 'nav.service_fall_detection', href: '/service-fall-detection' },
-      { nameKey: 'nav.service_tracking', href: '/service-tracking' },
-      { nameKey: 'nav.service_emergency', href: '/service-emergency' },
-      { nameKey: 'nav.service_risk_check', href: '/service-risk-check' },
-    ]
-  },
-  { nameKey: 'nav.news', href: '/news' },
-  { nameKey: 'nav.links', href: '/links' },
-  { nameKey: 'nav.contact', href: '/contact' },
-]
-
-const isActive = (path) => route.path === path
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <header 
-    :class="[
-      'fixed top-0 w-full z-[100] transition-all duration-300 h-20 flex items-center',
-      isScrolled ? 'bg-white/90 backdrop-blur-md shadow-lg' : 'bg-white'
-    ]"
-  >
-    <div class="container mx-auto px-4 md:px-6 flex justify-between items-center w-full">
-      <!-- Logo Section -->
-      <RouterLink to="/" class="flex items-center group" @click="closeMenu">
-        <div class="flex flex-col">
-          <img :src="logo" alt="Logo" class="w-32 h-8">
-          <!-- <span class="text-foundation-blue font-extrabold text-xl leading-none tracking-tight uppercase">{{ t('common.foundation_name_en') }}</span>
-          <span class="text-foundation-lightblue text-[10px] font-bold tracking-widest uppercase mt-1">{{ t('common.foundation_name') }}</span> -->
-        </div>
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-foundation-gray bg-paper text-foundation-blue">
+    <!-- 桌機 -->
+    <div class="v4-page hidden h-[88px] lg:flex">
+      <div class="hidden w-[5%] shrink-0 xl:block" />
+      <RouterLink to="/" class="flex w-[13.3334%] shrink-0 items-center border-l border-foundation-gray px-5">
+        <img :src="logo" alt="生命連線基金會" class="w-full max-w-[150px] mix-blend-multiply" />
       </RouterLink>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center space-x-1">
-        <div v-for="item in navigation" :key="item.nameKey">
-          <!-- Normal Link -->
-          <RouterLink
-            v-if="!item.items"
-            :to="item.href"
-            :class="[
-              'px-4 py-2 rounded-full text-sm font-bold transition-all duration-200',
-              isActive(item.href) ? 'text-foundation-blue bg-foundation-blue/5' : 'text-gray-600 hover:text-foundation-blue hover:bg-gray-50'
-            ]"
+      <nav :aria-label="t('nav.v4.main_menu')" class="flex min-w-0 flex-1">
+        <div
+          v-for="item in NAV"
+          :key="item.no"
+          class="relative flex min-w-0 flex-1 border-l border-foundation-gray"
+          @mouseenter="item.group && onGroupEnter(item.group)"
+          @mouseleave="item.group && onGroupLeave(item.group)"
+          @focusout="item.group && onGroupFocusOut($event, item.group)"
+        >
+          <component
+            :is="item.group ? 'button' : RouterLink"
+            v-bind="item.group ? { type: 'button', 'aria-expanded': openGroup === item.group, 'aria-controls': 'v4-menu-' + item.group } : { to: item.to }"
+            :ref="(el) => item.group && (triggers[item.group] = el)"
+            class="group flex w-full flex-col justify-center gap-1 px-3 text-left no-underline xl:px-3.5"
+            :aria-current="isCurrent(item) ? 'page' : undefined"
+            @click="item.group && toggleGroup(item.group)"
           >
-            {{ t(item.nameKey) }}
-          </RouterLink>
+            <span class="v4-mono flex items-center gap-1.5 text-[11px]">
+              <span v-if="item.mark" aria-hidden="true" class="h-[7px] w-[7px] bg-foundation-orange" />{{ item.no }}
+            </span>
+            <b
+              class="self-start px-0.5 text-[14px] leading-snug group-hover:bg-foundation-beige xl:whitespace-nowrap xl:text-[15px]"
+              :class="isCurrent(item) ? 'bg-foundation-beige' : ''"
+            >{{ t('nav.v4.' + item.key) }}</b>
+          </component>
 
-          <!-- Dropdown Link -->
-          <div v-else class="relative group px-1">
-            <button 
-              :class="[
-                'flex items-center px-4 py-2 rounded-full text-sm font-bold transition-all duration-200',
-                item.items.some(sub => isActive(sub.href)) ? 'text-foundation-blue bg-foundation-blue/5' : 'text-gray-600 group-hover:text-foundation-blue group-hover:bg-gray-50'
-              ]"
+          <div
+            v-if="item.group"
+            v-show="openGroup === item.group"
+            :id="'v4-menu-' + item.group"
+            class="absolute left-[-1px] top-full z-10 min-w-[240px] border border-foundation-blue bg-paper"
+          >
+            <RouterLink
+              v-for="(link, i) in GROUPS[item.group]"
+              :key="link.to"
+              :to="link.to"
+              class="flex items-center gap-3 border-t border-foundation-gray px-5 py-3 text-[15px] font-bold no-underline first:border-t-0 hover:bg-foundation-beige"
+              :aria-current="route.path === link.to ? 'page' : undefined"
             >
-              {{ t(item.nameKey) }}
-              <Icon name="arrowDown" class="h-4 w-4 ml-1 opacity-50 group-hover:rotate-180 transition-transform duration-300" />
-            </button>
-            
-            <!-- Dropdown Menu -->
-            <div class="absolute left-0 top-full pt-2 w-52 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50">
-              <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden p-2">
-                <RouterLink
-                  v-for="subItem in item.items"
-                  :key="subItem.nameKey"
-                  :to="subItem.href"
-                  :class="[
-                    'block px-4 py-2.5 text-sm font-medium rounded-xl transition-colors',
-                    isActive(subItem.href) ? 'bg-foundation-blue text-white' : 'text-gray-600 hover:bg-foundation-blue/5 hover:text-foundation-blue'
-                  ]"
-                >
-                  {{ t(subItem.nameKey) }}
-                </RouterLink>
-              </div>
-            </div>
+              <span class="v4-mono text-[11px]">{{ item.no }}.{{ i + 1 }}</span>{{ t(link.key) }}
+            </RouterLink>
           </div>
-        </div>
-
-        <!-- CTA Button -->
-        <div class="ml-4 px-4 border-l border-gray-200">
-          <RouterLink to="/donate" class="inline-flex items-center px-6 py-2.5 rounded-xl bg-foundation-lightblue text-white hover:bg-foundation-blue hover:text-white text-sm font-black shadow-lg shadow-foundation-blue/30 hover:scale-105 active:scale-95 transition-all">
-            {{ t('nav.donate') }}
-            <Icon name="favoriteOutline" class="h-4 w-4 ml-2" />
-          </RouterLink>
-        </div>
-
-        <!-- Language Switcher -->
-        <div class="ml-2 pl-2 border-l border-gray-200">
-          <LanguageSwitcher />
         </div>
       </nav>
 
-      <!-- Mobile Controls -->
-      <div class="flex items-center lg:hidden">
+      <div class="flex shrink-0 items-center border-l border-foundation-gray px-3 xl:px-4">
         <LanguageSwitcher />
-        <button 
-          @click="toggleMenu"
-          class="p-2 text-gray-500 focus:outline-none"
-        >
-          <div class="w-6 h-5 flex flex-col justify-between relative">
-            <span :class="['w-6 h-0.5 bg-current transition-all duration-300', isMenuOpen ? 'rotate-45 translate-y-2' : '']"></span>
-            <span :class="['w-6 h-0.5 bg-current transition-opacity duration-300', isMenuOpen ? 'opacity-0' : '']"></span>
-            <span :class="['w-6 h-0.5 bg-current transition-all duration-300', isMenuOpen ? '-rotate-45 -translate-y-2' : '']"></span>
-          </div>
-        </button>
       </div>
+      <a
+        href="tel:0287585858"
+        class="flex w-[23.3334%] shrink-0 flex-col justify-center bg-foundation-orange px-5 text-white no-underline hover:bg-[#d45f00] xl:px-6"
+      >
+        <b class="text-[19px] leading-tight">{{ t('nav.v4.hotline') }}</b>
+        <b class="text-[24px] leading-tight tracking-[.02em] xl:text-[28px]">(02) 87585858</b>
+      </a>
     </div>
 
-    <!-- Mobile Navigation Layer -->
-    <Teleport to="body">
-      <!-- Backdrop -->
-      <Transition
-        enter-active-class="transition duration-300 ease-out"
-        enter-from-class="opacity-0"
-        enter-to-class="opacity-100"
-        leave-active-class="transition duration-200 ease-in"
-        leave-from-class="opacity-100"
-        leave-to-class="opacity-0"
+    <!-- 手機、平板 -->
+    <div class="flex h-[60px] items-stretch lg:hidden">
+      <RouterLink to="/" class="flex flex-1 items-center pl-7">
+        <img :src="logo" alt="生命連線基金會" class="h-8 w-auto mix-blend-multiply" />
+      </RouterLink>
+      <button
+        type="button"
+        class="flex w-[60px] flex-col items-center justify-center gap-1 border-l border-foundation-gray"
+        :aria-label="t(isMenuOpen ? 'common.v4.menu_close' : 'common.v4.menu_open')"
+        :aria-expanded="isMenuOpen"
+        aria-controls="v4-mobile-menu"
+        @click="toggleMenu"
       >
-        <div v-if="isMenuOpen" @click="closeMenu" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[110]"></div>
-      </Transition>
+        <template v-if="!isMenuOpen">
+          <span aria-hidden="true" class="h-0.5 w-[22px] bg-foundation-blue" />
+          <span aria-hidden="true" class="h-0.5 w-[22px] bg-foundation-blue" />
+          <span class="v4-mono mt-0.5 text-[9px]">MENU</span>
+        </template>
+        <span v-else aria-hidden="true" class="text-2xl leading-none">×</span>
+      </button>
+    </div>
 
-      <!-- Sidebar Tray -->
-      <Transition
-        enter-active-class="transition duration-500 cubic-bezier(0.16, 1, 0.3, 1)"
-        enter-from-class="translate-x-full"
-        enter-to-class="translate-x-0"
-        leave-active-class="transition duration-400 ease-in"
-        leave-from-class="translate-x-0"
-        leave-to-class="translate-x-full"
-      >
-        <div v-if="isMenuOpen" class="fixed top-0 right-0 h-full w-[280px] sm:w-[320px] bg-white z-[120] shadow-[-20px_0_50px_rgba(0,0,0,0.1)]">
-          <!-- header -->
-          <div class="p-6 h-[80px] absolute top-0 left-0 w-full bg-white">
-            <div class="flex justify-between items-center">
-              <span class="text-foundation-blue font-black text-xl tracking-tight uppercase">{{ t('nav.menu') }}</span>
-              <button @click="closeMenu" class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
-                <Icon name="close" class="h-6 w-6" />
-              </button>
-            </div>
+    <div
+      v-show="isMenuOpen"
+      id="v4-mobile-menu"
+      class="fixed inset-x-0 bottom-0 top-[60px] z-40 overflow-y-auto border-t border-foundation-gray bg-paper lg:hidden"
+    >
+      <div class="flex items-center justify-between border-b border-foundation-gray py-4 pl-7 pr-4">
+        <span class="v4-mono text-xs">{{ t('nav.v4.language') }}</span>
+        <LanguageSwitcher />
+      </div>
+      <nav :aria-label="t('nav.v4.main_menu')">
+        <template v-for="item in NAV" :key="item.no">
+          <div v-if="item.group" class="border-b border-foundation-gray py-4 pl-7 pr-4">
+            <p class="v4-mono m-0 text-[11px]">{{ item.no }} / {{ t('nav.v4.' + item.key) }}</p>
+            <RouterLink
+              v-for="link in GROUPS[item.group]"
+              :key="link.to"
+              :to="link.to"
+              class="flex min-h-[44px] items-center text-[17px] font-bold no-underline"
+              :class="route.path === link.to ? 'v4-hl self-start' : ''"
+            >{{ t(link.key) }}</RouterLink>
           </div>
-          <!-- body -->
-          <div class="p-6 flex flex-col h-[calc(100vh-80px)] overflow-y-auto mt-[80px]">
-            <nav class="flex flex-col space-y-4">
-              <div v-for="item in navigation" :key="item.nameKey">
-                <div v-if="item.items" class="flex flex-col">
-                  <span class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mb-3 ml-4">{{ t(item.nameKey) }}</span>
-                  <div class="space-y-1">
-                    <RouterLink 
-                      v-for="sub in item.items" 
-                      :key="sub.nameKey" 
-                      :to="sub.href"
-                      @click="closeMenu"
-                      :class="[
-                        'block py-3 px-4 rounded-xl text-base font-bold transition-all',
-                        isActive(sub.href) ? 'bg-foundation-blue text-white shadow-lg shadow-foundation-blue/20' : 'text-gray-700 active:bg-gray-100'
-                      ]"
-                    >
-                      {{ t(sub.nameKey) }}
-                    </RouterLink>
-                  </div>
-                </div>
-                <RouterLink 
-                  v-else 
-                  :to="item.href"
-                  @click="closeMenu"
-                  :class="[
-                    'block py-3 px-4 rounded-xl text-base font-bold transition-all',
-                    isActive(item.href) ? 'bg-foundation-blue text-white shadow-lg shadow-foundation-blue/20' : 'text-gray-700 active:bg-gray-100'
-                  ]"
-                >
-                  {{ t(item.nameKey) }}
-                </RouterLink>
-              </div>
-            </nav>
-
-            <div class="mt-auto pt-8">
-              <RouterLink to="/donate" @click="closeMenu" class="w-full flex justify-center py-4 bg-foundation-orange text-white rounded-2xl font-black shadow-xl shadow-foundation-orange/30">
-                {{ t('common.support_us') }}
-              </RouterLink>
-              <div class="mt-6 text-center">
-                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest leading-loose">
-                  {{ t('common.foundation_name_en') }} Foundation<br>
-                  {{ t('common.phone') }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
+          <RouterLink
+            v-else
+            :to="item.to"
+            class="flex min-h-[56px] items-center gap-3 border-b border-foundation-gray pl-7 pr-4 text-[17px] font-bold no-underline"
+          >
+            <span class="v4-mono text-[11px]">{{ item.no }}</span>
+            <span :class="isCurrent(item) ? 'v4-hl' : ''">{{ t('nav.v4.' + item.key) }}</span>
+          </RouterLink>
+        </template>
+      </nav>
+      <div class="grid grid-cols-[1fr_auto]">
+        <a href="tel:0287585858" class="flex flex-col justify-center bg-foundation-orange px-7 py-4 text-white no-underline">
+          <b class="text-[19px] leading-tight">{{ t('nav.v4.hotline') }}</b>
+          <b class="text-[22px] leading-tight">(02) 87585858</b>
+        </a>
+        <RouterLink to="/donate" class="flex items-center border-l border-foundation-gray px-5 text-[17px] font-bold no-underline">
+          {{ t('nav.v4.donate') }} →
+        </RouterLink>
+      </div>
+    </div>
   </header>
 </template>
-
-<style scoped>
-</style>

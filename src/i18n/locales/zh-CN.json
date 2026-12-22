@@ -23,7 +23,18 @@
       "about_org": "组织介绍",
       "about_history": "历史沿革",
       "contact": "联络我们",
-      "links": "友站连结"
+      "links": "友站连结",
+      "home": "首页",
+      "services": "照护服务",
+      "risk_check": "独居能力检测",
+      "partners": "医疗院所合作",
+      "news": "最新消息",
+      "news_detail": "消息内页",
+      "donate": "爱心捐款",
+      "hotline": "24H 紧急专线",
+      "main_menu": "主菜单",
+      "footer_links": "页脚链接",
+      "language": "语言"
     }
   },
   "common": {
@@ -39,7 +50,13 @@
       "home_care_desc": "给诊所与社区医疗群",
       "page_index": "本页章节",
       "menu_open": "打开菜单",
-      "menu_close": "关闭菜单"
+      "menu_close": "关闭菜单",
+      "address": "地址",
+      "tel": "专线",
+      "mail": "信箱",
+      "sheet": "图号",
+      "copyright": "© 财团法人生命连线基金会 · 守护生命，厚泽民生。",
+      "call_now": "拨打 24H 专线"
     }
   },
   "seo": {

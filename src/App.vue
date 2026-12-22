@@ -27,7 +27,7 @@ useSeoMeta({
 <template>
   <div class="min-h-screen flex flex-col bg-paper font-sans text-foundation-blue">
     <Header />
-    <main class="flex-grow mt-[60px] lg:mt-[80px]">
+    <main class="flex-grow mt-[60px] lg:mt-[88px]">
       <RouterView />
     </main>
     <Footer />

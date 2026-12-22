@@ -23,7 +23,18 @@
       "about_org": "組織介紹",
       "about_history": "歷史沿革",
       "contact": "聯絡我們",
-      "links": "友站連結"
+      "links": "友站連結",
+      "home": "首頁",
+      "services": "照護服務",
+      "risk_check": "獨居能力檢測",
+      "partners": "醫療院所合作",
+      "news": "最新消息",
+      "news_detail": "消息內頁",
+      "donate": "愛心捐款",
+      "hotline": "24H 緊急專線",
+      "main_menu": "主選單",
+      "footer_links": "頁尾連結",
+      "language": "語言"
     }
   },
   "common": {
@@ -39,7 +50,13 @@
       "home_care_desc": "給診所與社區醫療群",
       "page_index": "本頁章節",
       "menu_open": "開啟選單",
-      "menu_close": "關閉選單"
+      "menu_close": "關閉選單",
+      "address": "地址",
+      "tel": "專線",
+      "mail": "信箱",
+      "sheet": "圖號",
+      "copyright": "© 財團法人生命連線基金會 · 守護生命，厚澤民生。",
+      "call_now": "撥打 24H 專線"
     }
   },
   "seo": {
