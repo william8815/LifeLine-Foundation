@@ -47,7 +47,7 @@ for (const route of V4_ROUTES) {
           assert.ok(!consoleErrors.some((e) => /Hydration/i.test(e)), 'hydration 錯誤：' + consoleErrors.join(' | '))
           if (route !== '/news-detail') {
             const h1 = (await page.locator('h1').innerText()).replace(/\s/g, '')
-            assert.ok(distHtml(route).includes(h1.slice(0, 4)), `預渲染 HTML 不含標題「${h1.slice(0, 4)}」`)
+            assert.ok(distHtml(route).replace(/<[^>]+>/g, '').replace(/\s/g, '').includes(h1.slice(0, 4)), `預渲染 HTML 不含標題「${h1.slice(0, 4)}」`)
           }
         }
       } finally {

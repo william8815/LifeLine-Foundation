@@ -46,10 +46,11 @@ async function openPage(base, route, { width = 1440, locale = 'zh-TW', height = 
   const consoleErrors = []
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()) })
   page.on('pageerror', (e) => consoleErrors.push(String(e)))
-  if (setup) await setup(page)
+  // 先封鎖外部主機，再跑 setup：Playwright 後註冊的 route 先處理，setup 的假資料才能蓋過封鎖
   for (const host of BLOCKED) {
     await page.route(`**://${host}/**`, (r) => r.abort())
   }
+  if (setup) await setup(page)
   await page.goto(base + route, { waitUntil: 'networkidle' })
   return { page, browser, consoleErrors }
 }
