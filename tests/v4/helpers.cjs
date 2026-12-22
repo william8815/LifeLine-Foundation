@@ -33,7 +33,7 @@ function startServer() {
   })
 }
 
-const BLOCKED = ['graph.facebook.com', 'fonts.googleapis.com', 'fonts.gstatic.com']
+const BLOCKED = ['graph.facebook.com', 'www.google.com', 'fonts.googleapis.com', 'fonts.gstatic.com']
 
 async function openPage(base, route, { width = 1440, locale = 'zh-TW', height = 900, setup } = {}) {
   const browser = await chromium.launch()

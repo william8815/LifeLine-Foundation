@@ -1,11 +1,12 @@
 <script setup>
 import { computed } from 'vue'
-import PageHeader from '../components/layout/PageHeader.vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4AboutNav from '@/components/v4/V4AboutNav.vue'
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
 
 // SEO Metadata
 useHead({
@@ -28,6 +29,7 @@ useSeoMeta({
   twitterDescription: computed(() => t('links.seo.twitter_description'))
 })
 
+const K = 'links.v4.'
 const partners = computed(() => [
   {
     name: t('links.partners.p1_name'),
@@ -60,68 +62,60 @@ const partners = computed(() => [
     desc: t('links.partners.p6_desc')
   }
 ])
+const host = (url) => url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]
 </script>
 
 <template>
-  <div class="bg-[#f8fafc] min-h-screen pb-32">
-    <PageHeader 
-      :title="t('links.page_header.title')" 
-      :subtitle="t('links.page_header.subtitle')"
-    />
+  <div class="v4-page">
+    <V4Guides />
+    <V4AboutNav current="links" />
 
-    <main class="container mx-auto px-4 md:px-6 -mt-10 md:-mt-20 relative z-10">
-      <!-- Info Card -->
-      <section class="max-w-4xl mx-auto mb-16">
-        <div class="bg-white rounded-[40px] p-8 md:p-12 shadow-premium border border-white text-center">
-          <h2 class="text-2xl md:text-3xl font-black text-foundation-blue mb-6 italic">{{ t('links.info.title') }}</h2>
-          <p class="text-gray-500 font-medium leading-relaxed italic max-w-2xl mx-auto">
-            {{ t('links.info.description') }}
-          </p>
+    <!-- 標題 -->
+    <section class="relative z-[1]" aria-labelledby="lk-h1">
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3 pt-8 lg:px-6 lg:py-12">
+          <span class="v4-mono text-xs md:text-[13px]">14 / {{ t(K + 'section') }}</span>
+          <span class="text-sm leading-[1.8] md:text-[15px]">{{ t(K + 'sub') }}</span>
         </div>
-      </section>
-
-      <!-- Partners Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <a 
-          v-for="partner in partners" 
-          :key="partner.name"
-          :href="partner.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group block bg-white/70 backdrop-blur-xl p-10 rounded-[40px] shadow-sm border border-white hover:bg-foundation-blue hover:shadow-2xl hover:shadow-foundation-blue/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden relative"
-        >
-          <!-- Decoration -->
-          <div class="absolute -right-10 -top-10 w-32 h-32 bg-foundation-blue/5 rounded-full blur-2xl group-hover:bg-white/10 transition-colors"></div>
-          
-          <div class="relative z-10 space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="w-12 h-12 bg-foundation-blue/5 rounded-2xl flex items-center justify-center text-foundation-blue group-hover:bg-white/20 group-hover:text-white transition-all">
-                <Icon name="cycle" class="w-6 h-6" />
-              </div>
-              <Icon name="external" class="w-5 h-5 text-foundation-lightblue group-hover:text-foundation-beige transition-colors" />
-            </div>
-            
-            <h3 class="text-2xl font-black text-foundation-blue group-hover:text-white transition-colors">
-              {{ partner.name }}
-            </h3>
-            
-            <p class="text-gray-400 font-medium text-sm leading-relaxed group-hover:text-white/80 transition-colors line-clamp-3 italic">
-              {{ partner.desc }}
-            </p>
-
-            <div class="pt-6 flex items-center text-xs font-black uppercase tracking-widest text-foundation-lightblue group-hover:text-foundation-beige transition-colors">
-              <span class="w-8 h-px bg-foundation-lightblue/20 group-hover:bg-foundation-beige mr-3"></span>
-              {{ t('links.visit_partner') }}
-            </div>
-          </div>
-        </a>
+        <h1 id="lk-h1" class="v4-paper col-[2/3] m-0 self-start justify-self-start pt-6 font-serif text-[48px] font-black leading-[1.15] md:text-[80px] lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10 lg:text-[clamp(72px,7.2vw,104px)]">
+          {{ t(K + 'title_1') }}<br /><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+        </h1>
+        <p class="v4-paper col-[2/3] m-0 pb-12 pt-6 text-base leading-[1.95] lg:col-[4/5] lg:self-end lg:border-l lg:border-foundation-gray lg:px-6 lg:py-12">{{ t(K + 'lead') }}</p>
       </div>
-    </main>
+    </section>
+
+    <!-- 夥伴目錄 -->
+    <section class="v4-sec" :aria-label="partners.length + ' ' + t(K + 'index')">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">INDEX {{ partners.length }} {{ t(K + 'index') }}</p>
+        <div data-testid="partner-links" class="col-[2/3] bg-paper pb-16 pt-4 lg:col-[3/4] lg:px-6 lg:pt-6">
+          <div aria-hidden="true" class="v4-mono hidden grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_200px] gap-x-6 border-b border-foundation-blue py-3 text-xs lg:grid">
+            <span>NO.</span><span>PARTNER {{ t(K + 'col_partner') }}</span><span>FOCUS {{ t(K + 'col_focus') }}</span><span>LINK {{ t(K + 'col_link') }}</span>
+          </div>
+          <a
+            v-for="(p, i) in partners"
+            :key="p.url"
+            :href="p.url"
+            target="_blank"
+            rel="noopener"
+            class="lk-row grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-foundation-gray py-6 no-underline lg:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_200px] lg:gap-x-6"
+          >
+            <span class="v4-mono text-[13px]">L-0{{ i + 1 }}</span>
+            <span class="font-serif text-[22px] font-black md:text-[28px]"><span class="t">{{ p.name }}</span></span>
+            <span class="col-start-2 text-[15px] leading-[1.8] lg:col-start-auto">{{ p.desc }}</span>
+            <span class="v4-mono col-start-2 text-[13px] lg:col-start-auto">{{ host(p.url) }} <span aria-hidden="true">↗</span><span class="sr-only">{{ t(K + 'new_tab_sr') }}</span></span>
+          </a>
+          <p class="v4-mono m-0 mt-6 text-xs">{{ t(K + 'new_tab') }}</p>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
-.shadow-premium {
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.04);
+.lk-row:hover .t,
+.lk-row:focus-visible .t {
+  background: #ffdc8c;
 }
 </style>
