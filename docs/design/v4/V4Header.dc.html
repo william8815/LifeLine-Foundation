@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 Header 元件</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.v4h a:focus-visible{outline:3px solid #f06e00;outline-offset:-3px}
+.v4h .nv{text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 18px;height:88px;flex:1 1 0;border-left:1px solid #b4b4b4}
+.v4h .nv:hover b{background:#ffdc8c}
+</style>
+</helmet>
+<header class="v4h" style="position: relative; z-index: 2; width: 1440px; margin: 0 auto; display: flex; height: 88px; background: #FAF9F6; color: #1e40af; font-family: 'Noto Sans TC', system-ui, sans-serif; border-bottom: 1px solid #b4b4b4">
+<div style="width: 72px"></div>
+<a href="V4Home.dc.html" style="width: 192px; box-sizing: border-box; padding: 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-decoration: none; color: inherit; border-left: 1px solid #b4b4b4"><span style="font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; line-height: 1.25">生命連線<br>基金會</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .04em">LIFELINE FOUNDATION</span></a>
+<nav aria-label="主選單" style="width: 840px; display: flex">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+<a class="nv" href="{{ n.href }}" aria-current="{{ n.current }}" style="color: inherit"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 7px; height: 7px; background: {{ n.sq }}"></span>{{ n.no }}</span><b style="font-size: 15px; align-self: flex-start; background: {{ n.bg }}; padding: 0 2px">{{ n.label }}</b></a>
+</sc-for>
+</nav>
+<a href="tel:0287585858" style="width: 336px; box-sizing: border-box; padding: 0 24px; background: #f06e00; color: #fff; text-decoration: none; display: flex; flex-direction: column; justify-content: center"><b style="font-size: 19px; line-height: 1.3">24H 緊急專線</b><b style="font-size: 28px; line-height: 1.2; letter-spacing: .02em">(02) 87585858</b></a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","check","partners","news","about","donate"],"default":"home"},"$preview":{"width":1440,"height":88}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const items = [
+      { key: 'services', label: '照護服務', href: 'V4Service.dc.html' },
+      { key: 'check', label: '獨居能力檢測', href: 'V4Check.dc.html' },
+      { key: 'partners', label: '醫療院所合作', href: 'V4HomeCare.dc.html' },
+      { key: 'news', label: '最新消息', href: 'V4News.dc.html' },
+      { key: 'about', label: '關於我們', href: 'V4AboutOrigin.dc.html' },
+      { key: 'donate', label: '愛心捐款', href: 'V4Donate.dc.html' }
+    ];
+    return {
+      nav: items.map((n, i) => ({
+        ...n,
+        no: String(i + 1).padStart(2, '0'),
+        current: n.key === active ? 'page' : 'false',
+        bg: n.key === active ? '#ffdc8c' : 'transparent',
+        sq: n.key === 'donate' ? '#f06e00' : 'transparent'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

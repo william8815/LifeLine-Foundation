@@ -1,11 +1,13 @@
 <script setup>
 import { computed } from 'vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
+import { RouterLink } from 'vue-router'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4AboutNav from '@/components/v4/V4AboutNav.vue'
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
 
 // SEO Metadata
 useHead({
@@ -27,85 +29,83 @@ useSeoMeta({
   twitterTitle: computed(() => t('about_origin.seo.twitter_title')),
   twitterDescription: computed(() => t('about_origin.seo.twitter_description'))
 })
+
+const K = 'about_origin.v4.'
+const list = (key) => tm(K + key).map((o) => (typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rt(v)])) : rt(o)))
+const paras = computed(() => list('paras'))
+const pillars = computed(() => [
+  { code: 'P-1 · EMERGENCY', title: t('about_origin.pillars.emergency.title'), desc: t('about_origin.pillars.emergency.description'), to: '/service-emergency', link: t(K + 'p1_link') },
+  { code: 'P-2 · COMMUNITY', title: t('about_origin.pillars.community.title'), desc: t('about_origin.pillars.community.description'), to: '/links', link: t(K + 'p2_link') },
+])
 </script>
 
 <template>
-  <div class="bg-white min-h-screen pb-32">
-    <PageHeader 
-      :title="t('about_origin.page_header.title')" 
-      :subtitle="t('about_origin.page_header.subtitle')"
-    />
+  <div class="v4-page">
+    <V4Guides />
+    <V4AboutNav current="origin" />
 
-    <main class="relative">
-      <!-- Overlapping Card Section -->
-      <div class="container mx-auto px-4 md:px-8 -mt-10 md:-mt-20 relative z-30">
-        <div class="bg-white rounded-[40px] shadow-[0_20px_100px_rgba(0,0,0,0.08)] p-8 md:p-16 border border-gray-50">
-          <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-16">
-              <span class="inline-block px-4 py-1.5 bg-foundation-orange/10 text-foundation-orange rounded-full text-sm font-black uppercase tracking-widest mb-6">{{ t('about_origin.vision.badge') }}</span>
-              <h2 class="text-3xl md:text-5xl font-black text-foundation-blue leading-tight">
-                {{ t('about_origin.vision.title') }}
-              </h2>
-            </div>
-            
-            <div class="prose prose-lg max-w-none">
-              <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-20">
-                <div class="space-y-6">
-                  <p class="text-gray-600 leading-relaxed text-lg first-letter:text-5xl first-letter:font-black first-letter:text-foundation-blue first-letter:mr-3 first-letter:float-left">
-                    {{ t('about_origin.content.paragraph1') }}
-                  </p>
-                  <p class="text-gray-600 leading-relaxed">
-                    {{ t('about_origin.content.paragraph2') }}
-                  </p>
-                </div>
-                <div class="bg-foundation-blue rounded-3xl p-10 text-white relative overflow-hidden shadow-2xl">
-                  <div class="relative z-10 flex flex-col h-full justify-center">
-                    <Icon name="quate" class="w-12 h-12 text-foundation-beige mb-2" />
-                    <p class="text-xl font-bold leading-relaxed italic mb-0">
-                      {{ t('about_origin.content.quote') }}
-                    </p>
-                  </div>
-                  <!-- Design Accent -->
-                  <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full"></div>
-                </div>
-              </div>
-
-              <div class="space-y-8 text-gray-600 text-lg leading-relaxed mb-20">
-                <p>
-                  {{ t('about_origin.content.paragraph3') }}
-                </p>
-                <p>
-                  {{ t('about_origin.content.paragraph4') }}
-                </p>
-                <p>
-                  {{ t('about_origin.content.paragraph5') }}
-                </p>
-              </div>
-
-              <div class="h-px w-full bg-gradient-to-r from-transparent via-gray-200 to-transparent mb-20"></div>
-
-              <!-- Key Pillars Grid -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20">
-                <div class="group p-8 rounded-[32px] bg-gray-50 border border-transparent hover:border-foundation-blue/20 hover:bg-white hover:shadow-2xl hover:shadow-foundation-blue/10 transition-all duration-500">
-                  <div class="w-14 h-14 bg-foundation-blue rounded-2xl flex items-center justify-center mb-8 shrink-0 shadow-lg group-hover:-rotate-6 transition-transform">
-                    <Icon name="thunder" class="w-7 h-7 text-white" />
-                  </div>
-                  <h4 class="text-xl font-black text-foundation-blue mb-4">{{ t('about_origin.pillars.emergency.title') }}</h4>
-                  <p class="text-gray-500 text-sm leading-relaxed">{{ t('about_origin.pillars.emergency.description') }}</p>
-                </div>
-
-                <div class="group p-8 rounded-[32px] bg-gray-50 border border-transparent hover:border-foundation-blue/20 hover:bg-white hover:shadow-2xl hover:shadow-foundation-blue/10 transition-all duration-500">
-                  <div class="w-14 h-14 bg-foundation-blue rounded-2xl flex items-center justify-center mb-8 shrink-0 shadow-lg group-hover:-rotate-6 transition-transform">
-                    <Icon name="group" class="w-7 h-7 text-white" />
-                  </div>
-                  <h4 class="text-xl font-black text-foundation-blue mb-4">{{ t('about_origin.pillars.community.title') }}</h4>
-                  <p class="text-gray-500 text-sm leading-relaxed">{{ t('about_origin.pillars.community.description') }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
+    <!-- 標題 -->
+    <section class="relative z-[1]" aria-labelledby="ao-h1">
+      <p aria-hidden="true" class="absolute left-[1.4%] top-12 m-0 hidden font-serif text-[20px] font-bold tracking-[.2em] [writing-mode:vertical-rl] lg:block">{{ t(K + 'vertical') }}</p>
+      <div class="v4-grid pb-12 lg:min-h-[560px] lg:content-start lg:pb-16">
+        <span class="v4-mono v4-paper col-[2/3] self-start pt-8 text-xs md:col-[2/6] md:pl-6 md:text-[13px] lg:row-start-1 lg:pt-12">09 / {{ t(K + 'section') }} · OUR VISION</span>
+        <h1 id="ao-h1" class="v4-paper col-[2/3] m-0 mt-4 self-start justify-self-start font-serif text-[52px] font-black leading-[1.12] md:col-[2/6] md:pl-4 md:text-[96px] lg:row-start-2 lg:text-[clamp(96px,8.9vw,128px)]">
+          {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+        </h1>
+        <p class="v4-paper col-[2/3] m-0 mt-8 text-base leading-[1.9] md:col-[3/5] md:pl-4 md:text-lg lg:row-start-3 lg:mt-10">{{ t(K + 'lead') }}</p>
+        <div class="v4-paper col-[2/3] mt-10 flex flex-col gap-2 border-t border-foundation-blue pt-5 md:col-[3/5] md:pl-4 lg:col-[6/7] lg:row-[1/3] lg:mt-12 lg:self-start lg:border-t-0 lg:px-6 lg:pt-0">
+          <span class="v4-mono text-xs">EST. {{ t(K + 'est') }}</span>
+          <b class="font-serif text-[48px] font-black leading-none md:text-[64px]">2000</b>
+          <span class="text-[15px]">{{ t(K + 'est_date') }}</span>
         </div>
       </div>
-    </main>
+    </section>
+
+    <!-- 緣起全文＋引言 -->
+    <section class="v4-sec" :aria-label="t(K + 'text_label')">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">TEXT {{ t(K + 'text_label') }}</p>
+        <div class="col-[2/3] bg-paper pb-10 pt-4 lg:col-[3/4] lg:px-6 lg:pb-14 lg:pt-6">
+          <p v-for="(para, i) in paras" :key="i" class="m-0 grid grid-cols-[40px_minmax(0,1fr)] py-5 text-base leading-[2] md:grid-cols-[56px_minmax(0,1fr)] md:text-[17px]" :class="i ? 'border-t border-foundation-gray' : ''">
+            <b class="v4-mono pt-1 text-[13px] font-semibold">¶{{ i + 1 }}</b><span>{{ para }}</span>
+          </p>
+        </div>
+        <div class="col-[2/3] bg-paper pb-14 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pt-10">
+          <blockquote class="m-0 border-t border-foundation-blue pt-6 font-serif text-[22px] font-bold leading-[1.7] md:text-[28px] lg:sticky lg:top-[160px]">
+            「<span class="v4-hl">{{ t(K + 'quote_hl') }}</span>{{ t(K + 'quote_rest') }}」
+            <footer class="v4-mono mt-3.5 text-xs font-normal">{{ t(K + 'quote_by') }}</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 兩大支柱 -->
+    <section class="v4-sec" aria-labelledby="ao-pillars">
+      <V4CrossRow />
+      <div class="v4-grid pb-14 lg:pb-16">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 md:col-[2/7] lg:col-[2/3] lg:row-start-1 lg:px-6 lg:pt-11">
+          <span class="v4-mono text-[13px]">PILLARS {{ t(K + 'pillars_label') }}</span>
+          <h2 id="ao-pillars" class="m-0 font-serif text-[30px] font-black leading-[1.35]">{{ t(K + 'pillars_title_1') }}<br />{{ t(K + 'pillars_title_2') }}</h2>
+        </div>
+        <span aria-hidden="true" class="hidden items-center lg:col-[4/5] lg:row-start-1 lg:mt-[60px] lg:flex"><span class="h-0.5 flex-1 bg-foundation-lightblue" /><span class="h-2 w-2 bg-foundation-lightblue" /><span class="h-0.5 flex-1 bg-foundation-lightblue" /></span>
+        <div
+          v-for="(p, i) in pillars"
+          :key="p.code"
+          class="col-[2/3] mt-6 flex min-h-[240px] flex-col gap-3 border border-foundation-blue p-6 md:p-7 lg:row-start-1 lg:mt-[60px] lg:min-h-[280px]"
+          :class="i === 0 ? 'bg-paper md:col-[2/5] lg:col-[3/4]' : 'bg-foundation-blue text-white md:col-[2/7] lg:col-[5/6]'"
+        >
+          <span class="v4-mono text-xs">{{ p.code }}</span>
+          <b class="font-serif text-[28px] font-black md:text-[34px]">{{ p.title }}</b>
+          <span class="text-base leading-[1.9]">{{ p.desc }}</span>
+          <RouterLink :to="p.to" class="mt-auto self-start font-bold underline underline-offset-[6px]" :class="i ? 'text-white' : ''">{{ p.link }} →</RouterLink>
+        </div>
+        <div class="v4-paper col-[2/3] mt-10 flex flex-col gap-2.5 md:col-[2/7] lg:col-[6/7] lg:row-start-1 lg:mt-[60px] lg:px-6">
+          <span class="v4-mono text-xs">NEXT {{ t(K + 'next') }}</span>
+          <RouterLink to="/about-org" class="font-serif text-2xl font-bold underline underline-offset-[6px]">{{ t('nav.v4.about_org') }} →</RouterLink>
+          <RouterLink to="/about-history" class="font-serif text-2xl font-bold underline underline-offset-[6px]">{{ t('nav.v4.about_history') }} →</RouterLink>
+        </div>
+      </div>
+    </section>
   </div>
 </template>

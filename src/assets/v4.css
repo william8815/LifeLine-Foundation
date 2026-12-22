@@ -1,0 +1,52 @@
+/* v4 Asymmetric Editorial Zine × 建築線稿：共用樣式 */
+html { background: #FAF9F6; }
+body { scroll-behavior: smooth; background: #FAF9F6; color: #1e40af; }
+html[lang="zh-CN"] body { font-family: "Noto Sans SC", "Noto Sans TC", system-ui, sans-serif; }
+html[lang="zh-CN"] .font-serif { font-family: "Noto Serif SC", "Noto Serif TC", serif; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #f06e00; outline-offset: 3px;
+}
+
+/* 頁面容器：最大 1440 置中，承載直線 */
+.v4-page { position: relative; max-width: 1440px; margin: 0 auto; }
+
+/* 7 欄格線：手機 28px | 內容 | 16px；≥768 對齊 72/264/600/744/1104/1368 */
+.v4-grid { display: grid; grid-template-columns: 28px minmax(0, 1fr) 16px; }
+@media (min-width: 768px) {
+  .v4-grid { grid-template-columns: 5% 13.3334% 23.3333% 10% 25% 18.3333% 5%; }
+}
+
+.v4-sec { position: relative; border-top: 1px solid #b4b4b4; z-index: 1; }
+.v4-anchor { scroll-margin-top: 140px; }
+
+.v4-mono { font-family: "JetBrains Mono", "Noto Sans TC", "Noto Sans SC", monospace; letter-spacing: .04em; }
+.v4-hl { background: #ffdc8c; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .06em; }
+.v4-paper { background: #FAF9F6; }
+
+.v4-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.v4-link:hover { background: #ffdc8c; }
+.v4-btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.v4-btn-link:hover { background: #ffdc8c; }
+.v4-btn-link:disabled { opacity: .4; cursor: default; background: none; }
+
+.v4-spec { width: 100%; border-collapse: collapse; font-size: 15px; }
+.v4-spec th, .v4-spec td { border-top: 1px solid #b4b4b4; padding: 14px 16px; text-align: left; vertical-align: top; line-height: 1.7; }
+.v4-spec th { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.v4-spec tr > *:first-child { padding-left: 0; }
+
+.v4-dim { position: relative; height: 27px; border-left: 1px solid #1e40af; border-right: 1px solid #1e40af; margin-top: 12px; }
+.v4-dim::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 1px; background: #1e40af; }
+.v4-dim span { position: relative; z-index: 1; display: table; margin: 4px auto 0; padding: 0 10px; background: #FAF9F6; font-size: 12px; }
+
+.v4-node { position: relative; box-sizing: border-box; padding: 14px 16px; border: 1px solid #1e40af; background: #FAF9F6; display: flex; flex-direction: column; gap: 6px; }
+
+details.v4-faq summary { list-style: none; cursor: pointer; }
+details.v4-faq summary::-webkit-details-marker { display: none; }
+details.v4-faq[open] .v4-pm { transform: rotate(45deg); }
+
+/* 十字 */
+.v4-xh { position: absolute; top: 0; width: 15px; height: 15px; margin: -7px 0 0 -7px; z-index: 4; pointer-events: none; }
+.v4-xh::before { content: ""; position: absolute; left: 0; top: 7px; width: 15px; height: 1px; background: #1e40af; }
+.v4-xh::after { content: ""; position: absolute; left: 7px; top: 0; width: 1px; height: 15px; background: #1e40af; }

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 歷史沿革</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#b4b4b4;pointer-events:none;z-index:0}
+.bd{position:relative;border-top:1px solid #b4b4b4;z-index:1}
+.m{font-family:'JetBrains Mono','Noto Sans TC',monospace;letter-spacing:.04em}
+.sf{font-family:'Noto Serif TC',serif}
+.pp{background:#FAF9F6}
+.hl{background:#ffdc8c;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f06e00;outline-offset:3px}
+.slot{position:relative;border:1px solid #b4b4b4;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.slot svg{position:absolute;inset:0;width:100%;height:100%}
+.slot span{position:relative;background:#FAF9F6;padding:4px 10px;font-size:12px}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+.pg{position:relative;width:1440px;margin:0 auto;background:#FAF9F6;color:#1e40af;font-family:'Noto Sans TC',system-ui,sans-serif}
+.xh{position:absolute;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;z-index:4;pointer-events:none}
+.xh::before{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:#1e40af}
+.xh::after{content:"";position:absolute;left:7px;top:0;width:1px;height:15px;background:#1e40af}
+.dim{position:relative;height:27px;border-left:1px solid #1e40af;border-right:1px solid #1e40af;margin-top:12px}
+.dim::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:#1e40af}
+.dim span{position:relative;z-index:1;display:table;margin:4px auto 0;padding:0 10px;background:#FAF9F6;font-size:12px}
+.idx a{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;text-decoration:none;border-left:1px solid #b4b4b4;font-size:15px;font-weight:700}
+.idx a:hover span.t{background:#ffdc8c}
+.node{position:absolute;box-sizing:border-box;padding:14px 16px;border:1px solid #1e40af;background:#FAF9F6;display:flex;flex-direction:column;gap:6px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{border-top:1px solid #b4b4b4;padding:14px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.spec th{font-family:'JetBrains Mono','Noto Sans TC',monospace;font-size:12px;font-weight:600;letter-spacing:.04em}
+.spec tr>*:first-child{padding-left:0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px;text-decoration:none;font-size:17px;font-weight:700;box-sizing:border-box}
+.b-blue{background:#1e40af;color:#fff}
+.b-org{background:#f06e00;color:#fff;font-size:19px}
+.b-line{border:1px solid #1e40af;color:#1e40af;background:#FAF9F6}
+.lk{font-size:16px;font-weight:700;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
+.see a:hover .t{background:#ffdc8c}
+.tl{position:relative;display:grid;grid-template-columns:240px 1fr 150px;gap:0 28px;align-items:baseline;border-top:1px solid #b4b4b4;padding:26px 0}
+.tl::before{content:"";position:absolute;left:-30px;top:40px;width:9px;height:9px;background:#1e40af}
+.tl .y{font-family:'Noto Serif TC',serif;font-size:56px;font-weight:900;line-height:1}
+.tl .t{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;line-height:1.55}</style>
+</helmet>
+<div class="pg">
+<div class="gl" style="left: 72px"></div><div class="gl" style="left: 264px"></div><div class="gl" style="left: 600px"></div><div class="gl" style="left: 744px"></div><div class="gl" style="left: 1104px"></div><div class="gl" style="left: 1368px"></div>
+<dc-import name="V4Header" active="about" hint-size="1440px,88px"></dc-import>
+<nav class="bd pp" aria-label="關於我們" style="border-top: 0; display: flex; height: 56px; border-bottom: 1px solid #b4b4b4"><span class="m" style="width: 264px; box-sizing: border-box; padding: 0 0 0 96px; display: flex; align-items: center; font-size: 12px">ABOUT 關於我們</span><a href="V4AboutOrigin.dc.html" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px; text-decoration: none; border-left: 1px solid #b4b4b4; font-size: 15px; font-weight: 700"><span class="m" style="font-size: 11px">A-01</span><span style="background: transparent; padding: 0 2px">成立緣起</span></a><a href="V4AboutOrg.dc.html" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px; text-decoration: none; border-left: 1px solid #b4b4b4; font-size: 15px; font-weight: 700"><span class="m" style="font-size: 11px">A-02</span><span style="background: transparent; padding: 0 2px">組織介紹</span></a><a href="V4AboutHistory.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px; text-decoration: none; border-left: 1px solid #b4b4b4; font-size: 15px; font-weight: 700; background: #1e40af; color: #fff"><span class="m" style="font-size: 11px">A-03</span><span style="background: transparent; padding: 0 2px">歷史沿革</span></a><a href="V4Contact.dc.html" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px; text-decoration: none; border-left: 1px solid #b4b4b4; font-size: 15px; font-weight: 700"><span class="m" style="font-size: 11px">A-04</span><span style="background: transparent; padding: 0 2px">聯絡我們</span></a><a href="V4Links.dc.html" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px; text-decoration: none; border-left: 1px solid #b4b4b4; font-size: 15px; font-weight: 700"><span class="m" style="font-size: 11px">A-05</span><span style="background: transparent; padding: 0 2px">友站連結</span></a><span style="flex: 1; border-left: 1px solid #b4b4b4"></span></nav>
+<section class="bd" style="border-top: 0; height: 460px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<span class="m pp" style="position: absolute; left: 96px; top: 48px; font-size: 13px">11 / 歷史沿革 · HONORS &amp; MILESTONES</span>
+<h1 class="sf" style="position: absolute; left: 88px; top: 80px; margin: 0; font-size: 128px; line-height: 1.12; font-weight: 900">榮耀與<br><span style="display: inline-block; line-height: 1; background: #ffdc8c; padding: 0 .04em">里程碑</span>。</h1>
+<p class="pp" style="position: absolute; left: 776px; top: 300px; width: 304px; margin: 0; font-size: 17px; line-height: 1.9">凝聚專業與信賴的軌跡：從哈佛、麻省理工的個案研討，到北美成長策略領先獎。</p>
+<div class="pp" style="position: absolute; left: 1104px; top: 48px; width: 264px; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px"><span class="m" style="font-size: 12px">SPAN 跨度</span><b class="sf" style="font-size: 48px; line-height: 1.1; font-weight: 900">1991<br>—2008</b><span style="font-size: 14px">9 項國際肯定</span></div>
+</section>
+
+<section class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 40px 24px; display: flex; flex-direction: column; gap: 10px"><span class="m" style="font-size: 13px">TIMELINE</span><span style="font-size: 14px; line-height: 1.8">由近到遠排列。</span></div>
+<div style="grid-column: 3 / 4; position: relative; padding: 24px 24px 56px 56px">
+<svg aria-hidden="true" width="2" height="100%" preserveAspectRatio="none" style="position: absolute; left: 29px; top: 64px; height: calc(100% - 140px)"><line x1="1" y1="0" x2="1" y2="2000" stroke="#60a5fa" stroke-width="2"></line></svg>
+<ol class="pp" style="list-style: none; margin: 0; padding: 0">
+<li class="tl" style="border-top: 0"><span class="y">2008</span><span class="t"><span class="hl">Frost &amp; Sullivan 頒北美成長策略領先獎</span></span><span class="m" style="font-size: 12px">AWARD · H-09</span></li>
+<li class="tl"><span class="y">2005</span><span class="t">美國財富雜誌年度最佳成長獎</span><span class="m" style="font-size: 12px">AWARD · H-08</span></li>
+<li class="tl"><span class="y">2004</span><span class="t">美國商業週刊年度最佳表現獎</span><span class="m" style="font-size: 12px">AWARD · H-07</span></li>
+<li class="tl"><span class="y">2001</span><span class="t">美國高齡協會年度最佳服務獎</span><span class="m" style="font-size: 12px">AWARD · H-06</span></li>
+<li class="tl"><span class="y">1998–99</span><span class="t">麻省理工史隆管理學院列為成功科技個案研討</span><span class="m" style="font-size: 12px">CASE STUDY · H-05</span></li>
+<li class="tl"><span class="y">1997–99</span><span class="t">哈佛大學列為成功個案研討</span><span class="m" style="font-size: 12px">CASE STUDY · H-04</span></li>
+<li class="tl"><span class="y">1994</span><span class="t">美國老人學會最佳產品設計獎</span><span class="m" style="font-size: 12px">AWARD · H-03</span></li>
+<li class="tl"><span class="y">1991</span><span class="t">美國 The Blue Chip 藍籌股年度第一績優獎</span><span class="m" style="font-size: 12px">AWARD · H-02</span></li>
+<li class="tl"><span class="y">1991</span><span class="t">美國最佳品質管制獎等獎項</span><span class="m" style="font-size: 12px">AWARD · H-01</span></li>
+</ol>
+</div>
+</section>
+
+<section class="bd" style="background: #1e40af; color: #fff; display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px"><span class="m" style="font-size: 13px">CONCLUSION</span></div>
+<div style="grid-column: 3 / 4; padding: 40px 24px 56px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 class="sf" style="margin: 0; font-size: 56px; line-height: 1.25; font-weight: 900">卓越品質，<br>永續守護。</h2><p style="margin: 0; font-size: 17px; line-height: 1.9">數十載的榮耀不只是對過去的肯定，更是我們對每一個生命承諾的基石。</p></div>
+<a href="V4Service.dc.html" class="btn" style="background: #FAF9F6; color: #1e40af">了解我們的服務 →</a>
+</div>
+</section>
+
+<dc-import name="V4Footer" sheet="11 / 14 — 歷史沿革" hint-size="1440px,200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

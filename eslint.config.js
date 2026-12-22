@@ -55,6 +55,29 @@ export default [
     },
   },
 
+  // v4 測試（Node 執行；page.evaluate 內的程式碼跑在瀏覽器）
+  {
+    files: ["tests/**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        require: "readonly",
+        module: "writable",
+        __dirname: "readonly",
+        process: "readonly",
+        Buffer: "readonly",
+        console: "readonly",
+        setTimeout: "readonly",
+        window: "readonly",
+        document: "readonly",
+        navigator: "readonly",
+        localStorage: "readonly",
+        getComputedStyle: "readonly",
+        HTMLAnchorElement: "readonly",
+      },
+    },
+  },
+
   // 忽略不必要的資料夾
   {
     ignores: ["node_modules/**", "dist/**", "build/**", "coverage/**", "public/**", ".nuxt/**"],

@@ -1,11 +1,12 @@
 <script setup>
-import { computed } from 'vue'
-import PageHeader from '../components/layout/PageHeader.vue'
+import { ref, computed, nextTick } from 'vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 
 const { t } = useI18n()
+const K = 'donate.v4.'
 
 // SEO Metadata
 useHead({
@@ -84,108 +85,146 @@ const donationMethods = computed(() => [
     ]
   }
 ])
+
+// ── v4 版面：四種方式為分頁，只顯示目前方式 ──────────────
+const activeMethod = ref(0)
+const tabRefs = ref([])
+const current = computed(() => donationMethods.value[activeMethod.value])
+const code = computed(() => 'M-0' + (activeMethod.value + 1))
+const selectMethod = async (i, focus = false) => {
+  activeMethod.value = i
+  if (focus) {
+    await nextTick()
+    tabRefs.value[i]?.focus()
+  }
+}
+// 方向鍵／Home／End 切換分頁（WAI-ARIA tabs，選取即切換）
+const onTabKey = (e) => {
+  const n = donationMethods.value.length
+  const map = { ArrowRight: activeMethod.value + 1, ArrowDown: activeMethod.value + 1, ArrowLeft: activeMethod.value - 1, ArrowUp: activeMethod.value - 1, Home: 0, End: n - 1 }
+  if (!(e.key in map)) return
+  e.preventDefault()
+  selectMethod((map[e.key] + n) % n, true)
+}
+const copiedValue = ref('')
+const copyValue = async (value) => {
+  try {
+    await navigator.clipboard.writeText(value)
+    copiedValue.value = value
+    setTimeout(() => { copiedValue.value = '' }, 2000)
+  } catch (error) {
+    console.error('複製失敗:', error)
+  }
+}
 </script>
 
 <template>
-  <div class="bg-gray-50 min-h-screen pb-24">
-    <PageHeader 
-      :title="t('donate.page_header.title')" 
-      :subtitle="t('donate.page_header.subtitle')"
-    />
+  <div class="v4-page">
+    <V4Guides />
 
-    <main class="container mx-auto px-4 md:px-6 -mt-10 relative z-10">
-      <!-- Intro Section -->
-      <section class="bg-white rounded-[40px] shadow-premium p-8 md:p-10 mb-16 relative overflow-hidden text-center border border-gray-100">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-foundation-blue/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-        <div class="relative z-10 max-w-3xl mx-auto space-y-6">
-          <span class="inline-block px-4 py-1.5 bg-foundation-orange/10 text-foundation-orange rounded-full text-xs font-black tracking-widest uppercase">{{ t('donate.intro.badge') }}</span>
-          <h2 class="text-2xl md:text-5xl font-black text-foundation-blue leading-tight italic">
-            <span>{{ t("donate.intro.title") }}</span>
-            <br>
-            <span class="text-foundation-lightblue">{{ t("donate.intro.subTitle") }}</span>
-          </h2>
-          <p class="text-gray-500 text-lg font-medium leading-relaxed italic">
-            {{ t("donate.intro.description") }}
-            <br>
-            {{ t("donate.intro.description2") }}
-          </p>
-          <div class="pt-8 flex justify-center">
-            <div class="bg-foundation-blue/5 rounded-3xl p-6 md:p-8 flex items-center space-x-6 border border-foundation-blue/10 group hover:bg-foundation-blue hover:text-white transition-all duration-500 cursor-pointer shadow-sm">
-               <div class="w-14 h-14 rounded-2xl bg-foundation-blue flex items-center justify-center text-white shrink-0 shadow-lg group-hover:bg-white group-hover:text-foundation-blue">
-                <Icon name="tel" class="w-8 h-8" />
-               </div>
-               <div class="text-left text-foundation-blue group-hover:text-white">
-                 <p class="text-sm font-black uppercase tracking-widest opacity-60">{{ t('donate.intro.phone_label') }}</p>
-                 <a href="tel:0800056789" class="text-xl md:text-3xl font-black">0800-056-789</a>
-               </div>
-            </div>
-          </div>
+    <!-- 標題 -->
+    <section class="relative z-[1]" aria-labelledby="dn-h1">
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_57.7778%_23.8889%]">
+        <div class="v4-paper col-[2/3] flex flex-col gap-3 pt-8 lg:px-6 lg:py-12">
+          <span class="v4-mono text-xs md:text-[13px]">12 / {{ t(K + 'section') }}</span>
+          <span class="hidden text-[15px] leading-[1.8] lg:block">{{ t(K + 'sub') }}</span>
         </div>
-      </section>
-
-      <!-- Donation Methods Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div 
-          v-for="method in donationMethods" 
-          :key="method.title"
-          class="p-6 md:p-8 bg-white rounded-[40px] shadow-sm hover:shadow-2xl transition-all duration-700 border border-gray-50 flex flex-col gap-6 group overflow-hidden"
-        >
-          <!-- Card Header -->
-          <div class="border-b border-gray-50 bg-gradient-to-br from-white to-gray-50/50">
-            <div class="flex gap-2 items-center justify-between mb-4">
-              <h3 class="text-3xl font-black text-foundation-blue tracking-tighter">{{ method.title }}</h3>
-              <div class="w-16 h-16 bg-foundation-blue/5 rounded-3xl flex items-center justify-center text-foundation-blue group-hover:bg-foundation-blue group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
-                  <Icon v-if="method.icon === 'post'" name="mailOutline" class="w-8 h-8" />
-                  <Icon v-if="method.icon === 'atm'" name="bank" class="w-8 h-8" />
-                  <Icon v-if="method.icon === 'check'" name="checkOutline" class="w-8 h-8" />
-                  <Icon v-if="method.icon === 'cash'" name="cash" class="w-8 h-8" />
-              </div>
-            </div>
-            <div class="space-y-3">
-              <div v-for="detail in method.details" :key="detail.label" class="flex flex-col md:flex-row md:items-center">
-                <span class="text-xs font-black text-gray-400 uppercase tracking-widest md:w-24 shrink-0">{{ detail.label }}</span>
-                <span :class="['font-black text-lg md:text-xl', detail.highlight ? 'text-foundation-lightblue underline decoration-foundation-lightblue/30 underline-offset-8' : 'text-foundation-blue/80']">{{ detail.value }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Body -->
-          <div class="space-y-6 flex-grow">
-            <h4 class="text-sm font-black text-gray-400 uppercase tracking-widest flex items-center">
-              <span class="w-8 h-px bg-gray-200 mr-3"></span>
-              {{ t('donate.process_title') }}
-            </h4>
-            <ul class="space-y-4">
-              <li v-for="(step, sIdx) in method.steps" :key="sIdx" class="flex items-start">
-                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-foundation-lightblue text-white text-[10px] font-black mr-4 mt-1 shrink-0 transition-colors">{{ sIdx + 1 }}</span>
-                <p class="text-gray-500 font-medium leading-relaxed italic">{{ step }}</p>
-              </li>
-            </ul>
-          </div>
+        <div class="v4-paper col-[2/3] flex flex-col gap-6 pb-10 pt-5 lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10">
+          <h1 id="dn-h1" class="m-0 font-serif text-[36px] font-black leading-[1.25] md:text-[60px] lg:text-[clamp(60px,5.6vw,80px)] lg:leading-[1.2]">
+            {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+          </h1>
+          <p class="m-0 max-w-[34em] text-base leading-[1.9] md:text-lg">{{ t(K + 'lead') }}</p>
+        </div>
+        <div class="relative col-[2/3] hidden flex-col justify-end gap-3 pb-12 pl-6 pr-8 lg:col-[4/5] lg:flex">
+          <span aria-hidden="true" class="absolute bottom-12 left-6 top-12 w-0.5 bg-foundation-lightblue" />
+          <p class="v4-paper m-0 pl-6 font-serif text-[22px] font-bold leading-[1.7]">{{ t(K + 'quote_1') }}<br />{{ t(K + 'quote_2') }}</p>
+          <p class="v4-mono v4-paper m-0 pl-6 text-xs">{{ t(K + 'ask') }}</p>
         </div>
       </div>
+    </section>
 
-      <!-- Footer Help Section -->
-      <section class="mt-24 text-center space-y-8 pb-10">
-         <div class="w-20 h-1 bg-foundation-beige mx-auto rounded-full"></div>
-         <p class="text-foundation-blue font-black text-xl italic">
-           {{ t('donate.footer.message') }}
-         </p>
-         <div class="flex flex-wrap justify-center gap-4">
-            <RouterLink to="/service-home-care" class="px-10 py-5 bg-foundation-blue text-white rounded-2xl font-black shadow-xl hover:-translate-y-1 transition-all">
-              {{ t('donate.footer.button1') }}
-            </RouterLink>
-            <RouterLink to="/news" class="px-10 py-5 bg-white text-foundation-blue border border-gray-100 rounded-2xl font-black shadow-lg hover:shadow-xl transition-all">
-              {{ t('nav.news') }}
-            </RouterLink>
-         </div>
-      </section>
-    </main>
+    <!-- 方式分頁 -->
+    <div class="v4-sec">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_minmax(0,1fr)_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 hidden self-center text-xs lg:block lg:px-6">{{ t(K + 'methods_label') }}</p>
+        <div role="tablist" :aria-label="t(K + 'methods_label')" class="col-[2/3] my-6 grid grid-cols-2 pl-px pt-px md:grid-cols-4 lg:col-[3/4] lg:my-0 lg:pl-0 lg:pt-0">
+          <button
+            v-for="(m, i) in donationMethods"
+            :id="'dn-tab-' + i"
+            :key="m.icon"
+            :ref="(el) => (tabRefs[i] = el)"
+            type="button"
+            role="tab"
+            :aria-selected="activeMethod === i"
+            aria-controls="dn-panel"
+            :tabindex="activeMethod === i ? 0 : -1"
+            class="dn-tab -ml-px -mt-px flex h-16 flex-col justify-center gap-0.5 border border-foundation-blue px-3.5 text-left md:h-20 lg:-mt-0 lg:ml-0 lg:h-24 lg:border-0 lg:border-r lg:border-r-foundation-gray lg:px-6 lg:first:border-l lg:first:border-l-foundation-gray"
+            :class="activeMethod === i ? 'bg-foundation-blue text-white' : 'bg-paper'"
+            @click="selectMethod(i)"
+            @keydown="onTabKey"
+          >
+            <span class="v4-mono flex items-center gap-2 text-[11px] md:text-xs">
+              <span aria-hidden="true" class="h-2 w-2" :class="activeMethod === i ? 'bg-foundation-beige' : 'border border-foundation-blue'" />M-0{{ i + 1 }}
+            </span>
+            <b class="font-serif text-lg font-black md:text-2xl"><span class="dn-t">{{ m.title }}</span></b>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 目前方式的資料與步驟 -->
+    <section id="dn-panel" role="tabpanel" :aria-labelledby="'dn-tab-' + activeMethod" class="v4-sec" tabindex="0">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_43.3333%_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 hidden pt-10 text-[13px] lg:block lg:px-6">{{ code }}</p>
+        <div class="col-[2/3] bg-paper pt-8 lg:col-[3/4] lg:px-6 lg:pb-14 lg:pt-10">
+          <span class="v4-mono block pb-3 text-xs">表 {{ code }}　{{ t(K + 'table') }}</span>
+          <dl class="m-0 border-t border-foundation-blue">
+            <div v-for="d in current.details" :key="d.label" class="grid grid-cols-[88px_minmax(0,1fr)] items-baseline border-b border-foundation-gray py-4 md:grid-cols-[110px_minmax(0,1fr)] md:py-5">
+              <dt class="v4-mono text-xs">{{ d.label }}</dt>
+              <dd class="m-0 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <b class="font-serif text-xl [overflow-wrap:anywhere] md:text-2xl" :class="d.highlight ? 'bg-foundation-beige px-1' : ''">{{ d.value }}</b>
+                <button v-if="d.highlight" type="button" class="v4-mono inline-flex h-9 items-center border border-foundation-blue bg-paper px-3 text-xs hover:bg-foundation-beige" :aria-label="t(K + 'copy') + ' ' + d.label" @click="copyValue(d.value)">
+                  {{ copiedValue === d.value ? t(K + 'copied') : t(K + 'copy') }}
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div class="col-[2/3] bg-paper pb-12 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pb-14">
+          <span class="v4-mono block pb-3 text-xs">{{ t(K + 'steps') }}</span>
+          <ol class="m-0 list-none border-t border-foundation-gray p-0">
+            <li v-for="(step, i) in current.steps" :key="i" class="grid grid-cols-[40px_minmax(0,1fr)] border-b border-foundation-gray py-4 text-[15px] leading-[1.85] md:grid-cols-[56px_minmax(0,1fr)] md:text-base">
+              <span class="v4-mono pt-0.5 text-xs md:text-[13px]">0{{ i + 1 }}</span><span>{{ step }}</span>
+            </li>
+          </ol>
+          <a href="tel:0287585858" class="mt-8 hidden h-16 items-center bg-foundation-orange px-7 text-[20px] font-bold text-white no-underline hover:bg-[#d96300] md:inline-flex">{{ t(K + 'call') }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 收據說明（常駐） -->
+    <section class="v4-sec" aria-label="NOTE">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-8 text-[13px] lg:px-6">NOTE</p>
+        <div class="col-[2/3] flex flex-col gap-4 bg-paper pb-12 pt-4 text-[15px] leading-[1.85] md:flex-row md:gap-12 md:text-base lg:col-[3/4] lg:px-6 lg:pt-8">
+          <p class="m-0 flex-1"><b class="bg-foundation-beige">{{ t(K + 'receipt') }}</b>　{{ t(K + 'receipt_text') }}</p>
+          <p class="m-0 flex-1"><b class="bg-foundation-beige">{{ t(K + 'member') }}</b>　{{ t(K + 'member_text') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 手機底部固定 -->
+    <nav data-testid="donate-call-bar" :aria-label="t('common.v4.quick_actions')" class="sticky bottom-0 z-40 md:hidden">
+      <a href="tel:0287585858" class="flex h-14 items-center justify-center bg-foundation-orange text-[19px] font-bold text-white no-underline">{{ t(K + 'call') }}</a>
+    </nav>
   </div>
 </template>
 
 <style scoped>
-.shadow-premium {
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.04);
+.dn-tab:not([aria-selected='true']):hover .dn-t {
+  background: #ffdc8c;
 }
 </style>
