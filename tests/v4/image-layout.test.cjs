@@ -42,7 +42,7 @@ function audit() {
   return bad
 }
 
-for (const width of [375, 390, 768, 820]) {
+for (const width of [375, 390, 768, 820, 1000]) {
   test(`圖片排版 ${width}：14 頁的圖片都對齊內容欄，窄圖一定成組並排`, async () => {
     const found = []
     for (const r of ALL_ROUTES) {
@@ -70,7 +70,7 @@ test('首頁四項服務手機版順序一致：標題 → 圖 → 說明', asyn
 
 test('文字欄寬：手機與平板，超過 50 字的段落不會被擠成不到內容欄 45% 的窄條', async () => {
   const found = []
-  for (const width of [375, 768, 820]) {
+  for (const width of [375, 768, 820, 1000]) {
     for (const r of ALL_ROUTES) {
       const { page, browser } = await openPage(server.url, r, { width, reducedMotion: 'reduce' })
       try {

@@ -117,11 +117,13 @@ const mediaText = computed(() => {
   if (kind === 'photo') return `${t(K + 'media_photo')} · ${photos || 1} ${t(K + 'unit_photo')}`
   return t(K + 'media_text')
 })
-// 相簿：附件超過一個、或含影片時才顯示
+// 相簿：附件超過一個、或含影片時才顯示。
+// 上方已用封面照（Facebook 的 full_picture 就是第一張照片，網址和附件不同無法比對），相簿跳過第一張照片
 const gallery = computed(() => {
   const media = newsItem.value.media || []
   if (media.length < 2 && !media.some((m) => m.type === 'video')) return []
-  return media.map((m) => ({
+  const firstPhoto = cover.value ? media.findIndex((m) => m.type === 'photo') : -1
+  return media.filter((m, i) => i !== firstPhoto).map((m) => ({
     img: m.src || m.thumbnail || '',
     href: m.type === 'video' ? m.source || m.url : m.src || m.url,
     video: m.type === 'video',

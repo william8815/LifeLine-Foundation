@@ -7,7 +7,7 @@ import { formatFBNews } from '@/utils/formatFBNews'
 import { postTitle, postSummary, postCover, postKind, dotDate, FB_PAGE_URL } from '@/utils/news/postView'
 import V4Guides from '@/components/v4/V4Guides.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
-import V4Slot from '@/components/v4/V4Slot.vue'
+import V4TextCover from '@/components/v4/V4TextCover.vue'
 
 const { t } = useI18n()
 const K = 'news.v4.'
@@ -222,7 +222,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
           <p class="v4-mono v4-paper col-[2/3] m-0 pt-8 text-[13px] lg:px-6 lg:pt-10">COVER {{ t(K + 'cover') }}</p>
           <RouterLink :to="cover.to" data-testid="news-item" class="news-ft group col-[2/3] flex min-w-0 flex-col gap-4 bg-paper pb-10 pt-5 no-underline lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10">
             <img v-if="cover.cover" :src="cover.cover" :alt="t(K + 'img_alt')" class="block aspect-[4/3] w-full border border-foundation-gray object-cover lg:aspect-auto lg:h-[400px]" />
-            <V4Slot v-else :label="'FIG — ' + KIND_LABEL[cover.kind]" />
+            <V4TextCover v-else :label="KIND_LABEL[cover.kind]" :text="cover.summary || cover.title" />
             <span class="v4-mono text-xs md:text-[13px]">No.{{ cover.no }} · {{ cover.date }}<template v-if="cover.tags.length"> · #{{ cover.tags[0] }}</template></span>
             <span data-testid="news-title" class="news-t font-serif text-[26px] font-black leading-[1.4] md:text-[40px]"><span class="t">{{ cover.title }}</span></span>
             <span v-if="cover.summary" class="line-clamp-3 text-base leading-[1.9] [overflow-wrap:anywhere] md:text-[17px]">{{ cover.summary }}</span>
@@ -238,7 +238,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
               :class="i === 0 ? 'border-t pt-7 pb-7 lg:border-b lg:border-t-0 lg:pt-0' : 'border-t pt-7 lg:border-t-0'"
             >
               <img v-if="n.cover" :src="n.cover" :alt="t(K + 'img_alt')" loading="lazy" class="block aspect-[16/9] w-full border border-foundation-gray object-cover lg:aspect-auto lg:h-[200px]" />
-              <V4Slot v-else :label="'FIG — ' + KIND_LABEL[n.kind]" ratio="16 / 9" />
+              <V4TextCover v-else :label="KIND_LABEL[n.kind]" :text="n.summary || n.title" ratio="16 / 9" />
               <span class="v4-mono text-xs">No.{{ n.no }} · {{ n.date }}</span>
               <span class="flex items-start justify-between gap-3">
                 <span data-testid="news-title" class="news-t font-serif text-xl font-bold leading-[1.5] md:text-2xl"><span class="t">{{ n.title }}</span></span>
@@ -273,7 +273,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
                 <span v-if="n.summary" class="hidden truncate text-sm md:block">{{ n.summary }}</span>
               </span>
               <img v-if="n.cover" :src="n.cover" :alt="t(K + 'img_alt')" loading="lazy" class="block aspect-[4/3] w-full border border-foundation-gray object-cover" />
-              <V4Slot v-else :label="KIND_LABEL[n.kind]" />
+              <V4TextCover v-else :label="KIND_LABEL[n.kind]" compact />
             </RouterLink>
             <div v-if="moreCount > 0" class="flex justify-center pt-10">
               <button type="button" class="inline-flex h-14 items-center gap-3 border border-foundation-blue bg-paper px-8 text-[17px] font-bold hover:bg-foundation-beige" @click="changePage(currentPage + 1)">
