@@ -98,12 +98,12 @@ test('手機：組織介紹兩張照片並排', async () => {
   } finally { await browser.close() }
 })
 
-test('手機：家醫兩張示意圖可點開大圖（另開新分頁）', async () => {
+test('手機：家醫三張圖（兩張示意圖＋服務範圍地圖）可點開大圖（另開新分頁）', async () => {
   const { page, browser } = await openPage(server.url, '/service-home-care', { width: 390 })
   try {
     const links = page.locator('[data-testid="zoom-link"]')
-    assert.equal(await links.count(), 2)
-    for (let i = 0; i < 2; i++) {
+    assert.equal(await links.count(), 3)
+    for (let i = 0; i < 3; i++) {
       assert.equal(await links.nth(i).getAttribute('target'), '_blank')
       assert.match(await links.nth(i).getAttribute('href'), /\.(png|jpe?g|webp)$/)
     }

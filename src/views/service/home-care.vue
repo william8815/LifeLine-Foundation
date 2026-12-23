@@ -7,8 +7,9 @@ import V4Guides from '@/components/v4/V4Guides.vue'
 import V4CountUp from '@/components/v4/V4CountUp.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4SectionIndex from '@/components/v4/V4SectionIndex.vue'
-import videoSample from '@/assets/video/home-care-sample.mp4'
-import videoPoster from '@/assets/video/home-care-sample-poster.webp'
+import videoSrc from '@/assets/video/home-care-video.mp4'
+import videoPoster from '@/assets/video/home-care-video-poster.webp'
+import imgArea from '@/assets/images/web/home-care-area.webp'
 import V4SeeAlso from '@/components/v4/V4SeeAlso.vue'
 import HomeCareSurvey from '@/components/home-care/HomeCareSurvey.vue'
 // images
@@ -146,14 +147,14 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
         <div class="col-[2/3] grid gap-8 bg-paper pt-10 md:grid-cols-2 lg:col-[3/4] lg:gap-0 lg:pt-12">
           <div class="flex flex-col gap-3 lg:px-6">
             <span class="v4-mono text-xs">MAP B-1　{{ t(K + 'map_label') }}</span>
-            <div class="relative h-[240px] border border-foundation-gray">
-              <svg aria-hidden="true" class="absolute inset-0 h-full w-full" viewBox="0 0 432 240" preserveAspectRatio="none" fill="none">
-                <polyline points="300,50 300,120 240,120 240,180 120,180" stroke="#60a5fa" stroke-width="2" vector-effect="non-scaling-stroke" />
-              </svg>
-              <ul class="m-0 list-none p-0">
-                <li v-for="(r, i) in regions" :key="r" class="absolute border border-foundation-blue bg-paper px-3 py-2 font-bold" :style="[{ left: '58%', top: '26px' }, { left: '42%', top: '100px' }, { left: '9%', top: '160px' }][i]">{{ r }}</li>
-              </ul>
-            </div>
+            <!-- 原站服務範圍地圖（534×352）；手機上字小，可點開原圖 -->
+            <a :href="imgArea" target="_blank" rel="noopener" data-testid="zoom-link" class="group block">
+              <img data-testid="area-map" :src="imgArea" :alt="t(K + 'map_alt')" loading="lazy" class="block aspect-[534/352] w-full border border-foundation-gray bg-white object-contain" />
+              <span class="mt-2.5 flex items-center justify-between gap-3">
+                <span class="v4-mono text-xs">{{ t(K + 'map_regions') }}：{{ regions.join('・') }}</span>
+                <span class="v4-mono flex shrink-0 items-center gap-1.5 text-xs font-bold">{{ t('common.v4.zoom') }}<span aria-hidden="true" class="v4-go !h-7 !w-7 !text-sm">↗</span><span class="sr-only">{{ t('common.v4.new_tab_sr') }}</span></span>
+              </span>
+            </a>
           </div>
           <div class="flex flex-col gap-3 lg:px-6">
             <span class="v4-mono text-xs">VIDEO B-2　{{ t(K + 'video_label') }}</span>
@@ -166,7 +167,7 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
               :poster="videoPoster"
               class="block aspect-video w-full border border-foundation-blue bg-black"
             >
-              <source :src="videoSample" type="video/mp4" />
+              <source :src="videoSrc" type="video/mp4" />
               {{ t(K + 'video_fallback') }}
             </video>
             <p class="m-0 text-sm leading-[1.7]">{{ t(K + 'video_note') }}</p>

@@ -37,6 +37,7 @@ const CASES = [
   { route: '/about-origin', sel: '[data-testid="origin-photo"]', n: 1 },
   { route: '/about-org', sel: '[data-testid="org-photo"]', n: 2 },
   { route: '/donate', sel: '[data-testid="donate-photo"]', n: 1 },
+  { route: '/service-home-care', sel: '[data-testid="area-map"]', n: 1 },
 ]
 
 for (const c of CASES) {
@@ -61,7 +62,7 @@ test('素材：老人協尋 App 截圖隨簡體切換為 _cn 版本', async () =
   } finally { await browser.close() }
 })
 
-test('素材：家醫頁有可播放的範例影片（mp4＋封面）', async () => {
+test('素材：家醫頁是正式的醫師推薦影片（壓縮後 mp4＋封面，不再是範例）', async () => {
   const { page, browser } = await openPage(server.url, '/service-home-care')
   try {
     const video = page.locator('[data-testid="home-care-video"]')
@@ -69,10 +70,14 @@ test('素材：家醫頁有可播放的範例影片（mp4＋封面）', async ()
     assert.ok(await video.isVisible())
     assert.ok(await video.getAttribute('poster'))
     const src = await video.locator('source').getAttribute('src')
-    assert.match(src, /\.mp4$/)
+    assert.match(src, /home-care-video[.-][^/]*mp4$/)
+    assert.doesNotMatch(await video.getAttribute('poster'), /sample/)
     const res = await page.request.get(new URL(src, server.url).href)
     assert.equal(res.status(), 200)
     assert.match(res.headers()['content-type'] || '', /video\/mp4/)
+    const mb = (await res.body()).length / 1024 / 1024
+    assert.ok(mb < 8, `影片 ${mb.toFixed(1)}MB，手機載入太重（上限 8MB）`)
+    assert.doesNotMatch(await page.locator('main').innerText(), /範例影片/)
   } finally { await browser.close() }
 })
 

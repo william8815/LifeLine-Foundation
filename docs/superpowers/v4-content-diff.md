@@ -34,7 +34,8 @@
 
 ### 家醫計畫 `/service-home-care`
 - **四個分頁改為一頁四段**（A 計畫緣起／B 服務實績／C 服務優勢／D 加盟評估）。
-- B 區「醫師推薦影片」目前是**範例影片**（`src/assets/video/home-care-sample.mp4`，用現場照片做的 12 秒輪播，畫面上標示「範例影片」）：原站 `<video>` 本來就沒有影片來源 → **需要提供正式影片**，同檔名覆蓋即可，封面圖為同資料夾的 `home-care-sample-poster.webp`。
+- B 區「醫師推薦影片」：原站的 R5.mp4（張參雄診所 張醫師，57 秒，原檔 1080p 95MB）壓縮成 720p `src/assets/video/home-care-video.mp4`（約 5.2MB，可邊下載邊播）＋封面 `home-care-video-poster.webp`；範例影片已刪除。
+- B 區「MAP B-1 服務範圍」：改用原站的 R2.png 地圖（`src/assets/images/web/home-care-area.webp`，可點開原圖），下方列出服務區域「北區・中區・澎湖外島」。注意：地圖只畫出台北市與新北市。
 - 原分頁的 6 張現場照片放在 B 區照片格；兩張示意圖（社區醫療群架構、中央政策落實）放在 A、C 區。
 - 加盟評估表：欄位、驗證、送出（開啟郵件程式寄到 services@lifecare.org.tw）完全不變，只換外觀。第 4 步「加盟意願＋聯絡方式」仍在同一畫面，步驟軌把它標為 STEP 03／04。
 

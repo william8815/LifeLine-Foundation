@@ -782,8 +782,10 @@
       "required_mark": "＊ 為必填",
       "submitted": "SUBMITTED — 已送出",
       "call_us": "有疑問請來電 (02) 87585858",
-      "video_note": "範例影片：正式的醫師推薦影片待基金會提供後替換。",
-      "video_fallback": "您的瀏覽器不支援影片播放。"
+      "video_note": "張參雄診所 張醫師分享與生命連線合作的經驗。",
+      "video_fallback": "您的瀏覽器不支援影片播放。",
+      "map_alt": "服務範圍地圖：台北市與新北市行政區，以紅點標示",
+      "map_regions": "服務區域"
     }
   },
   "service_emergency": {
