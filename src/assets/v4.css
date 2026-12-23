@@ -44,9 +44,62 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 details.v4-faq summary { list-style: none; cursor: pointer; }
 details.v4-faq summary::-webkit-details-marker { display: none; }
-details.v4-faq[open] .v4-pm { transform: rotate(45deg); }
+details.v4-faq .v4-pm-glyph { display: inline-block; }
+details.v4-faq[open] .v4-pm { background: #1e40af; color: #fff; }
+details.v4-faq[open] .v4-pm-glyph { transform: rotate(45deg); }
 
 /* 十字 */
 .v4-xh { position: absolute; top: 0; width: 15px; height: 15px; margin: -7px 0 0 -7px; z-index: 4; pointer-events: none; }
 .v4-xh::before { content: ""; position: absolute; left: 0; top: 7px; width: 15px; height: 1px; background: #1e40af; }
 .v4-xh::after { content: ""; position: absolute; left: 7px; top: 0; width: 1px; height: 15px; background: #1e40af; }
+
+/* ---------- 第二輪：可點提示 ---------- */
+/* 箭頭方塊＝可以點 */
+.v4-go { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 36px; height: 36px; background: #1e40af; color: #fff; font-weight: 700; font-size: 18px; line-height: 1; }
+.v4-golink { display: inline-flex; align-items: stretch; min-height: 48px; border: 1px solid #1e40af; background: #FAF9F6; color: #1e40af; font-weight: 700; text-decoration: none; }
+.v4-golink .v4-golink__label { display: flex; align-items: center; padding: 6px 16px; }
+.v4-golink .v4-go { height: auto; min-height: 46px; width: 46px; }
+.v4-golink:hover, .v4-golink:active { background: #ffdc8c; }
+.v4-golink--inverse { border-color: #fff; background: transparent; color: #fff; }
+.v4-golink--inverse .v4-go { background: #fff; color: #1e40af; }
+.v4-golink--inverse:hover, .v4-golink--inverse:active { background: #ffdc8c; color: #1e40af; }
+.v4-golink--inverse:hover .v4-go { background: #1e40af; color: #fff; }
+
+/* ---------- 第二輪：動畫（減少動態效果時全部不作用） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .v4-go { transition: transform .2s ease-out; }
+  .group:hover .v4-go, .group:active .v4-go { transform: translateX(4px); }
+  .v4-golink, .v4-tap { transition: background-color .2s ease-out, color .2s ease-out; }
+
+  /* 捲動淡入上移（v-reveal 只對畫面外元素加 v4-rv） */
+  .v4-rv { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rv-delay, 0ms); }
+  .v4-rv.v4-in { opacity: 1; transform: none; }
+  /* 步驟連接折線在節點出現後畫出 */
+  .v4-rv svg polyline { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset .8s ease-out; transition-delay: calc(var(--rv-delay, 0ms) + 350ms); }
+  .v4-rv.v4-in svg polyline { stroke-dashoffset: 0; }
+
+  /* 載入時：大標題逐行揭露（純 CSS，首次繪製即開始，不閃爍） */
+  .v4-line { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; margin-bottom: -.06em; }
+  .v4-line > span { display: inline-block; animation: v4-up .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--ld, 0ms); }
+  @keyframes v4-up { from { transform: translateY(110%); } }
+
+  /* 載入時：背景直線由上往下畫出 */
+  .v4-guide { transform-origin: top; animation: v4-draw-y 1.2s cubic-bezier(.6,0,.2,1) both; animation-delay: var(--ld, 0ms); }
+  @keyframes v4-draw-y { from { transform: scaleY(0); } }
+  .v4-fade-in { animation: v4-fade .8s ease-out both; animation-delay: var(--ld, 0ms); }
+  @keyframes v4-fade { from { opacity: 0; } }
+
+  /* 換頁淡入淡出 */
+  .v4-route-enter-active { transition: opacity .25s ease-out; }
+  .v4-route-leave-active { transition: opacity .15s ease-in; }
+  .v4-route-enter-from, .v4-route-leave-to { opacity: 0; }
+
+  /* 常見問題展開 */
+  details.v4-faq .v4-pm { transition: background-color .2s ease-out, color .2s ease-out; }
+  details.v4-faq .v4-pm-glyph { transition: transform .25s ease-out; }
+  details.v4-faq[open] > :not(summary) { animation: v4-drop .35s ease-out; }
+  @keyframes v4-drop { from { opacity: 0; transform: translateY(-8px); } }
+
+  /* 分頁內容切換 */
+  .v4-swap { animation: v4-fade .3s ease-out; }
+}

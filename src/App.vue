@@ -28,7 +28,12 @@ useSeoMeta({
   <div class="min-h-screen flex flex-col bg-paper font-sans text-foundation-blue">
     <Header />
     <main class="flex-grow mt-[60px] lg:mt-[88px]">
-      <RouterView />
+      <!-- 換頁淡入淡出（只動透明度；減少動態效果時 CSS 不設 transition） -->
+      <RouterView v-slot="{ Component, route }">
+        <Transition name="v4-route" mode="out-in">
+          <component :is="Component" :key="route.path" />
+        </Transition>
+      </RouterView>
     </main>
     <Footer />
   </div>
