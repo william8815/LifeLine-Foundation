@@ -52,9 +52,10 @@ const subsidy = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <V4ServiceHero
+      animate
       code="S-02"
       tag="FALL DETECTION · CARENET 4G"
       :crumb="t('nav.service_fall_detection')"
@@ -81,7 +82,7 @@ const subsidy = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
     </section>
 
     <!-- B 功能特色 -->
-    <section id="b" class="v4-anchor v4-sec" aria-labelledby="b-t">
+    <section v-reveal id="b" class="v4-anchor v4-sec" aria-labelledby="b-t">
       <V4CrossRow />
       <div class="v4-grid">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-12">
@@ -115,7 +116,7 @@ const subsidy = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
     </section>
 
     <!-- C 費用與補助 -->
-    <section id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
+    <section v-reveal id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:px-6 lg:py-12">

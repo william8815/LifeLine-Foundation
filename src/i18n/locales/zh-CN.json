@@ -64,7 +64,9 @@
       "buy": "立即购买",
       "social": "社群",
       "new_tab_sr": "（另开新分页）",
-      "index_more": "滑动"
+      "index_more": "滑动",
+      "zoom": "点图放大",
+      "swipe_hint": "左右滑动查看"
     }
   },
   "seo": {
@@ -1311,7 +1313,8 @@
       "emergency_cta": "了解紧急救援系统",
       "call": "拨打 (02) 87585858",
       "retry": "重新检测",
-      "mobile_call": "有疑问？拨 (02) 87585858"
+      "mobile_call": "有疑问？拨 (02) 87585858",
+      "answer_hint": "请点选「是」或「否」，会自动进入下一题。"
     }
   },
   "links": {
@@ -1542,7 +1545,8 @@
       "member": "会员",
       "member_text": "若您是本站会员，请附上会员暱称或 email，方便我们对帐。",
       "photo_alt": "长者与家人相依",
-      "photo_caption": "PHOTO 12　您的捐款，让独居长者身边一直有人"
+      "photo_caption": "PHOTO 12　您的捐款，让独居长者身边一直有人",
+      "tabs_hint": "点选任一方式，查看帐号与步骤。"
     }
   },
   "share": "分享",

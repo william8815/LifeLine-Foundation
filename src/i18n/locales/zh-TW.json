@@ -64,7 +64,9 @@
       "buy": "立即購買",
       "social": "社群",
       "new_tab_sr": "（另開新分頁）",
-      "index_more": "滑動"
+      "index_more": "滑動",
+      "zoom": "點圖放大",
+      "swipe_hint": "左右滑動查看"
     }
   },
   "seo": {
@@ -1311,7 +1313,8 @@
       "emergency_cta": "了解緊急救援系統",
       "call": "撥打 (02) 87585858",
       "retry": "重新檢測",
-      "mobile_call": "有疑問？撥 (02) 87585858"
+      "mobile_call": "有疑問？撥 (02) 87585858",
+      "answer_hint": "請點選「是」或「否」，會自動進入下一題。"
     }
   },
   "links": {
@@ -1542,7 +1545,8 @@
       "member": "會員",
       "member_text": "若您是本站會員，請附上會員暱稱或 email，方便我們對帳。",
       "photo_alt": "長者與家人相依",
-      "photo_caption": "PHOTO 12　您的捐款，讓獨居長者身邊一直有人"
+      "photo_caption": "PHOTO 12　您的捐款，讓獨居長者身邊一直有人",
+      "tabs_hint": "點選任一方式，查看帳號與步驟。"
     }
   },
   "share": "分享",

@@ -121,7 +121,7 @@ const copyValue = async (value) => {
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <!-- 標題 -->
     <section class="relative z-[1]" aria-labelledby="dn-h1">
@@ -132,7 +132,7 @@ const copyValue = async (value) => {
         </div>
         <div class="v4-paper col-[2/3] flex flex-col gap-6 pb-10 pt-5 lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10">
           <h1 id="dn-h1" class="m-0 font-serif text-[36px] font-black leading-[1.25] md:text-[60px] lg:text-[clamp(60px,5.6vw,80px)] lg:leading-[1.2]">
-            {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+            <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span>
           </h1>
           <p class="m-0 max-w-[34em] text-base leading-[1.9] md:text-lg">{{ t(K + 'lead') }}</p>
         </div>
@@ -151,11 +151,14 @@ const copyValue = async (value) => {
     </section>
 
     <!-- 方式分頁 -->
-    <div class="v4-sec">
+    <div v-reveal class="v4-sec">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_minmax(0,1fr)_5%]">
-        <p class="v4-mono v4-paper col-[2/3] m-0 hidden self-center text-xs lg:block lg:px-6">{{ t(K + 'methods_label') }}</p>
-        <div role="tablist" :aria-label="t(K + 'methods_label')" class="col-[2/3] my-6 grid grid-cols-2 pl-px pt-px md:grid-cols-4 lg:col-[3/4] lg:my-0 lg:pl-0 lg:pt-0">
+        <p class="v4-paper col-[2/3] m-0 flex flex-col gap-1.5 pt-8 lg:self-center lg:px-6 lg:pt-0">
+          <span class="v4-mono text-xs">{{ t(K + 'methods_label') }}</span>
+          <span data-testid="tabs-hint" class="text-sm leading-[1.7]">{{ t(K + 'tabs_hint') }}</span>
+        </p>
+        <div role="tablist" :aria-label="t(K + 'methods_label')" class="col-[2/3] my-6 grid grid-cols-2 pl-px pt-px md:grid-cols-4 lg:col-[3/4] lg:my-6">
           <button
             v-for="(m, i) in donationMethods"
             :id="'dn-tab-' + i"
@@ -166,8 +169,8 @@ const copyValue = async (value) => {
             :aria-selected="activeMethod === i"
             aria-controls="dn-panel"
             :tabindex="activeMethod === i ? 0 : -1"
-            class="dn-tab -ml-px -mt-px flex h-16 flex-col justify-center gap-0.5 border border-foundation-blue px-3.5 text-left md:h-20 lg:-mt-0 lg:ml-0 lg:h-24 lg:border-0 lg:border-r lg:border-r-foundation-gray lg:px-6 lg:first:border-l lg:first:border-l-foundation-gray"
-            :class="activeMethod === i ? 'bg-foundation-blue text-white' : 'bg-paper'"
+            class="dn-tab v4-tap -ml-px -mt-px flex h-16 flex-col justify-center gap-0.5 border border-foundation-blue px-3.5 text-left md:h-20 lg:h-24 lg:px-6"
+            :class="activeMethod === i ? 'bg-foundation-blue text-white' : 'bg-paper hover:bg-foundation-beige active:bg-foundation-beige'"
             @click="selectMethod(i)"
             @keydown="onTabKey"
           >
@@ -183,7 +186,8 @@ const copyValue = async (value) => {
     <!-- 目前方式的資料與步驟 -->
     <section id="dn-panel" role="tabpanel" :aria-labelledby="'dn-tab-' + activeMethod" class="v4-sec" tabindex="0">
       <V4CrossRow />
-      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_43.3333%_5%]">
+      <!-- 切換方式時內容淡入 -->
+      <div :key="activeMethod" class="v4-swap grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_43.3333%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 hidden pt-10 text-[13px] lg:block lg:px-6">{{ code }}</p>
         <div class="col-[2/3] bg-paper pt-8 lg:col-[3/4] lg:px-6 lg:pb-14 lg:pt-10">
           <span class="v4-mono block pb-3 text-xs">表 {{ code }}　{{ t(K + 'table') }}</span>
@@ -212,7 +216,7 @@ const copyValue = async (value) => {
     </section>
 
     <!-- 收據說明（常駐） -->
-    <section class="v4-sec" aria-label="NOTE">
+    <section v-reveal class="v4-sec" aria-label="NOTE">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-8 text-[13px] lg:px-6">NOTE</p>

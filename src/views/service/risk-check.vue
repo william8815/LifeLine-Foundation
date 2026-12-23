@@ -111,7 +111,7 @@ const submitForm = async () => {
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
     <section class="relative z-[1]" :aria-label="t('service_risk_check.v4.label')">
       <V4CrossRow />
       <div class="v4-grid min-h-[640px] lg:min-h-[860px]">
@@ -137,21 +137,22 @@ const submitForm = async () => {
               </div>
             </div>
             <h2 aria-live="polite" class="m-0 min-h-[4.2em] font-serif text-[28px] font-black leading-[1.4] md:min-h-[2.6em] md:text-[40px] md:leading-[1.3] lg:text-[52px]">
-              {{ questions[current] }}
+              <span :key="current" class="v4-swap block">{{ questions[current] }}</span>
             </h2>
+            <p data-testid="answer-hint" class="m-0 -mb-2 text-sm md:-mb-5">{{ t('service_risk_check.v4.answer_hint') }}</p>
             <div role="group" :aria-label="t('service_risk_check.v4.answer_group')" class="flex">
               <button
                 v-for="(opt, i) in ['yes', 'no']"
                 :key="opt"
                 type="button"
-                class="flex h-[112px] flex-1 cursor-pointer items-center justify-between border border-foundation-blue bg-paper px-5 text-foundation-blue hover:bg-foundation-beige md:h-[148px] md:px-8"
+                class="v4-tap group flex h-[112px] flex-1 cursor-pointer items-center justify-between gap-2 border border-foundation-blue bg-paper px-4 text-foundation-blue hover:bg-foundation-beige active:bg-foundation-beige md:h-[148px] md:px-8"
                 :class="i === 1 ? '-ml-px' : ''"
                 :aria-label="t('service_risk_check.v4.' + opt)"
                 @click="answer(opt)"
               >
                 <span class="v4-mono text-xs md:text-[13px]">{{ i === 0 ? 'A' : 'B' }}</span>
                 <span class="font-serif text-[48px] font-black leading-none md:text-[72px]">{{ t('service_risk_check.v4.' + opt) }}</span>
-                <span aria-hidden="true" class="hidden text-[28px] md:inline">→</span>
+                <span aria-hidden="true" data-v4-go class="v4-go">→</span>
               </button>
             </div>
             <div class="flex justify-between border-t border-foundation-gray pt-2 md:pt-3">

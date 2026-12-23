@@ -39,7 +39,7 @@ const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIC
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
     <V4AboutNav current="contact" />
 
     <!-- 標題 -->
@@ -50,13 +50,13 @@ const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIC
           <span class="text-sm leading-[1.8] md:text-[15px]">{{ t(K + 'sub') }}</span>
         </div>
         <h1 id="ct-h1" class="v4-paper col-[2/3] m-0 self-start justify-self-start pb-12 pt-6 font-serif text-[48px] font-black leading-[1.12] md:text-[80px] lg:col-[3/4] lg:px-6 lg:pt-10 lg:text-[clamp(80px,7.8vw,112px)]">
-          {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+          <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span>
         </h1>
       </div>
     </section>
 
     <!-- 聯絡資訊＋地圖 -->
-    <section class="v4-sec" :aria-label="t(K + 'info_label')">
+    <section v-reveal class="v4-sec" :aria-label="t(K + 'info_label')">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_43.3333%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">C / {{ t(K + 'info_label') }}</p>
@@ -93,7 +93,7 @@ const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIC
     </section>
 
     <!-- 交通方式 -->
-    <section class="v4-sec" aria-labelledby="ct-route">
+    <section v-reveal class="v4-sec" aria-labelledby="ct-route">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:px-6">

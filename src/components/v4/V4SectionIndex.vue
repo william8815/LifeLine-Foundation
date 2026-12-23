@@ -1,8 +1,9 @@
 <script setup>
 // 本頁章節列：目前所在章節標米黃底（aria-current="location"）；
-// 手機可橫向捲動時，右側出現「滑動 →」提示，捲到底就消失
+// 手機可橫向捲動時，右端出現「滑動 →」提示（占自己的位置、不蓋住連結），捲到底就消失
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useScrollHint } from '@/composables/useScrollHint.js'
 
 const props = defineProps({
   items: { type: Array, required: true }, // [{ id, label }]
@@ -12,14 +13,9 @@ const props = defineProps({
 const { t } = useI18n()
 const scroller = ref(null)
 const active = ref('')
-const canMore = ref(false)
+const { canMore, measure, more, reveal } = useScrollHint(scroller)
 let raf = 0
 
-function measure() {
-  const el = scroller.value
-  if (!el) return
-  canMore.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
-}
 // 頁首＋章節列約 150px：章節頂端捲過這條線就算「目前章節」
 function spy() {
   cancelAnimationFrame(raf)
@@ -32,33 +28,23 @@ function spy() {
     if (cur !== active.value) {
       active.value = cur
       // 手機上把目前章節捲進章節列可見範圍
-      const link = scroller.value && scroller.value.querySelector(`a[href="#${cur}"]`)
-      const el = scroller.value
-      if (link && el && (link.offsetLeft < el.scrollLeft || link.offsetLeft + link.offsetWidth > el.scrollLeft + el.clientWidth)) {
-        el.scrollTo({ left: link.offsetLeft - 24, behavior: 'smooth' })
-      }
+      reveal(scroller.value && scroller.value.querySelector(`a[href="#${cur}"]`))
     }
   })
 }
-function more() {
-  scroller.value.scrollBy({ left: 160, behavior: 'smooth' })
-}
 onMounted(() => {
-  measure()
   spy()
   window.addEventListener('scroll', spy, { passive: true })
-  window.addEventListener('resize', measure)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', spy)
-  window.removeEventListener('resize', measure)
   cancelAnimationFrame(raf)
 })
 </script>
 
 <template>
-  <nav :aria-label="t('common.v4.page_index')" class="v4-paper sticky top-[60px] z-[5] h-14 border-y border-foundation-gray lg:top-[88px]">
-    <div ref="scroller" data-index-scroll class="flex h-full overflow-x-auto [scrollbar-width:none] md:pl-[18.3334%]" @scroll.passive="measure">
+  <nav :aria-label="t('common.v4.page_index')" class="v4-paper sticky top-[60px] z-[5] h-14 border-y border-foundation-gray lg:top-[88px] flex">
+    <div ref="scroller" data-index-scroll class="flex h-full min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] md:pl-[18.3334%]" @scroll.passive="measure">
       <a
         v-for="(item, i) in items"
         :key="item.id"
@@ -91,7 +77,7 @@ onBeforeUnmount(() => {
       tabindex="-1"
       aria-hidden="true"
       data-testid="index-more"
-      class="v4-mono absolute inset-y-0 right-0 flex items-center gap-1.5 border-l border-foundation-blue bg-paper px-3 text-xs font-bold text-foundation-blue"
+      class="v4-mono flex shrink-0 items-center gap-1.5 border-l border-foundation-blue bg-paper px-3 text-xs font-bold text-foundation-blue"
       @click="more"
     >
       {{ t('common.v4.index_more') }}<span class="v4-go !h-6 !w-6 !text-sm">→</span>

@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CountUp from '@/components/v4/V4CountUp.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4SectionIndex from '@/components/v4/V4SectionIndex.vue'
 import videoSample from '@/assets/video/home-care-sample.mp4'
@@ -63,7 +64,7 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <!-- 標題 -->
     <section class="relative z-[1]" :aria-label="t(K + 'title_1') + t(K + 'title_2')">
@@ -75,10 +76,10 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
         <div class="col-[2/3] mt-6 flex flex-col gap-2 md:col-[2/6] md:pl-4 lg:col-[2/5] lg:row-start-2">
           <span class="v4-mono v4-paper self-start text-xs md:pl-2 md:text-[13px]">S-04 / FOR CLINICS · {{ t(K + 'tag') }}</span>
           <h1 class="v4-paper m-0 self-start font-serif text-[52px] font-black leading-[1.1] md:text-[96px] lg:text-[clamp(96px,8.9vw,128px)]">
-            {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2') }}
+            <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2') }}</span></span>
           </h1>
         </div>
-        <figure class="col-[2/3] m-0 mt-8 bg-foundation-blue text-white md:col-[2/7] lg:col-[5/7] lg:row-[1/6] lg:mt-10 lg:self-start">
+        <figure style="--ld: 300ms" class="v4-fade-in col-[2/3] m-0 mt-8 bg-foundation-blue text-white md:col-[2/7] lg:col-[5/7] lg:row-[1/6] lg:mt-10 lg:self-start">
           <img :src="imgNurse" :alt="t(K + 'hero_alt')" class="block h-[240px] w-full object-cover md:h-[360px]" />
           <figcaption class="relative flex flex-wrap items-end justify-between gap-3 px-6 pb-6 pt-5 md:px-7">
             <span aria-hidden="true" class="absolute left-6 right-6 top-0 flex items-center md:left-7 md:right-7"><span class="h-2 w-2 bg-foundation-lightblue" /><span class="h-0.5 flex-1 bg-foundation-lightblue" /></span>
@@ -110,8 +111,13 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
           <p class="m-0 text-base leading-[1.95] md:text-[17px]">{{ t(K + 'a_p1') }}</p>
           <p class="m-0 text-base leading-[1.95] md:text-[17px]">{{ t(K + 'a_p2') }}</p>
           <figure class="m-0 mt-4">
-            <img :src="isZh_TW ? homeCare1 : homeCare1_cn" :alt="t(K + 'fig_a')" class="block w-full border border-foundation-gray bg-white object-contain" />
-            <figcaption class="v4-mono mt-2.5 text-xs">FIG A-1 — {{ t(K + 'fig_a') }}</figcaption>
+            <a :href="isZh_TW ? homeCare1 : homeCare1_cn" target="_blank" rel="noopener" data-testid="zoom-link" class="group block">
+              <img :src="isZh_TW ? homeCare1 : homeCare1_cn" :alt="t(K + 'fig_a')" class="block w-full border border-foundation-gray bg-white object-contain" />
+              <span class="mt-2.5 flex items-center justify-between gap-3">
+                <span class="v4-mono text-xs">FIG A-1 — {{ t(K + 'fig_a') }}</span>
+                <span class="v4-mono flex shrink-0 items-center gap-1.5 text-xs font-bold">{{ t('common.v4.zoom') }}<span aria-hidden="true" class="v4-go !h-7 !w-7 !text-sm">↗</span><span class="sr-only">{{ t('common.v4.new_tab_sr') }}</span></span>
+              </span>
+            </a>
           </figure>
         </div>
         <div class="col-[2/3] bg-paper pb-14 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pb-16 lg:pt-12">
@@ -123,7 +129,7 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
     </section>
 
     <!-- B 服務實績 -->
-    <section id="b" class="v4-anchor v4-sec" aria-labelledby="b-t">
+    <section v-reveal id="b" class="v4-anchor v4-sec" aria-labelledby="b-t">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:row-[1/4] lg:px-6 lg:pt-12">
@@ -133,7 +139,7 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
         <div class="col-[2/3] grid grid-cols-3 bg-paper pt-8 lg:col-[3/4] lg:pt-12">
           <div v-for="(s, i) in stats" :key="s.value" class="flex flex-col gap-1.5 lg:px-6" :class="i > 0 ? 'border-l border-foundation-gray pl-3 lg:border-l-0' : ''">
             <span class="v4-mono text-xs">P-0{{ i + 1 }}</span>
-            <b class="font-serif text-[36px] font-black leading-none md:text-[64px] lg:text-[96px]">{{ s.value }}</b>
+            <b class="font-serif text-[36px] font-black leading-none md:text-[64px] lg:text-[96px]"><V4CountUp :value="s.value" /></b>
             <span class="text-sm md:text-[15px]"><b>{{ s.unit }}</b>｜{{ s.label }}</span>
           </div>
         </div>
@@ -178,7 +184,7 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
     </section>
 
     <!-- C 服務優勢 -->
-    <section id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
+    <section v-reveal id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs md:text-[13px] lg:px-6 lg:pt-12">C / {{ t(K + 'idx_c') }}</p>
@@ -202,15 +208,20 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
             </div>
           </div>
           <figure class="m-0 lg:w-1/2">
-            <img :src="isZh_TW ? homeCare3_1 : homeCare3_1_cn" :alt="t(K + 'fig_c')" loading="lazy" class="block w-full border border-foundation-gray bg-white object-contain" />
-            <figcaption class="v4-mono mt-2.5 text-xs">FIG C-1 — {{ t(K + 'fig_c') }}</figcaption>
+            <a :href="isZh_TW ? homeCare3_1 : homeCare3_1_cn" target="_blank" rel="noopener" data-testid="zoom-link" class="group block">
+              <img :src="isZh_TW ? homeCare3_1 : homeCare3_1_cn" :alt="t(K + 'fig_c')" loading="lazy" class="block w-full border border-foundation-gray bg-white object-contain" />
+              <span class="mt-2.5 flex items-center justify-between gap-3">
+                <span class="v4-mono text-xs">FIG C-1 — {{ t(K + 'fig_c') }}</span>
+                <span class="v4-mono flex shrink-0 items-center gap-1.5 text-xs font-bold">{{ t('common.v4.zoom') }}<span aria-hidden="true" class="v4-go !h-7 !w-7 !text-sm">↗</span><span class="sr-only">{{ t('common.v4.new_tab_sr') }}</span></span>
+              </span>
+            </a>
           </figure>
         </div>
       </div>
     </section>
 
     <!-- D 加盟評估 -->
-    <section id="d" class="v4-anchor v4-sec" :aria-label="t(K + 'idx_d')">
+    <section v-reveal id="d" class="v4-anchor v4-sec" :aria-label="t(K + 'idx_d')">
       <V4CrossRow />
       <HomeCareSurvey />
     </section>
