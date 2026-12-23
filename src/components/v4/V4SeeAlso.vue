@@ -18,7 +18,7 @@ const others = computed(() => ALL.filter((s) => s.id !== props.current))
 </script>
 
 <template>
-  <section class="v4-sec v4-grid" :aria-label="t('common.v4.see_also')">
+  <section v-reveal class="v4-sec v4-grid" :aria-label="t('common.v4.see_also')">
     <V4CrossRow />
     <p class="v4-mono col-[2/3] m-0 pt-7 text-xs md:col-[2/3] md:pt-8">SEE ALSO</p>
     <!-- 每項是整塊可點的卡片：右側箭頭方塊＋移上或按下時米黃底 -->

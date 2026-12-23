@@ -142,7 +142,7 @@ const copyLink = async () => {
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <!-- 返回列 -->
     <div class="relative z-[1] grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
@@ -154,7 +154,7 @@ const copyLink = async () => {
 
     <!-- 正文 -->
     <article v-if="status === 'ok'">
-      <header class="v4-sec">
+      <header v-reveal class="v4-sec">
         <V4CrossRow />
         <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
           <dl class="v4-paper col-[2/3] m-0 grid grid-cols-2 gap-3.5 pt-8 text-sm md:grid-cols-3 lg:grid-cols-1 lg:self-start lg:px-6 lg:pt-10">
@@ -169,7 +169,7 @@ const copyLink = async () => {
         </div>
       </header>
 
-      <div class="v4-sec">
+      <div v-reveal class="v4-sec">
         <V4CrossRow />
         <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
           <div data-testid="news-share" class="col-[2/3] flex flex-col bg-paper pt-8 md:flex-row md:flex-wrap md:items-end lg:flex-col lg:items-stretch lg:self-start lg:px-6" role="group" :aria-label="t(K + 'share')">
@@ -196,7 +196,7 @@ const copyLink = async () => {
         </aside>
       </div>
 
-      <section v-if="gallery.length" class="v4-sec" :aria-label="t(K + 'gallery')">
+      <section v-reveal v-if="gallery.length" class="v4-sec" :aria-label="t(K + 'gallery')">
         <V4CrossRow />
         <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
           <p class="v4-mono v4-paper col-[2/3] m-0 pt-8 text-[13px] lg:px-6">GALLERY {{ t(K + 'gallery') }}</p>
@@ -215,7 +215,7 @@ const copyLink = async () => {
     </article>
 
     <!-- 載入中（預渲染也落在這裡） -->
-    <section v-else-if="status === 'loading'" class="v4-sec" aria-busy="true">
+    <section v-reveal v-else-if="status === 'loading'" class="v4-sec" aria-busy="true">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">LOADING…</p>
@@ -231,7 +231,7 @@ const copyLink = async () => {
     </section>
 
     <!-- 載入失敗 -->
-    <section v-else class="v4-sec" data-testid="news-error">
+    <section v-else v-reveal class="v4-sec" data-testid="news-error">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">ERROR</p>

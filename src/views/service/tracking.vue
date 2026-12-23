@@ -64,9 +64,10 @@ const compare = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <V4ServiceHero
+      animate
       code="S-03"
       tag="TRACKING · NFC × GPS"
       :crumb="t('nav.service_tracking')"
@@ -122,7 +123,7 @@ const compare = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
     </section>
 
     <!-- B 裝置介紹 -->
-    <section id="b" class="v4-anchor v4-sec" aria-labelledby="b-t">
+    <section v-reveal id="b" class="v4-anchor v4-sec" aria-labelledby="b-t">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_43.3333%_5%]">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:px-6 lg:py-12">
@@ -139,12 +140,13 @@ const compare = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
             </div>
           </div>
           <figure class="m-0 mt-6">
-            <ul class="m-0 grid list-none grid-cols-2 gap-4 p-0">
-              <li v-for="a in appShots" :key="a.src">
+            <!-- 手機：左右滑動（每張約 72% 寬，露出下一張提示可滑）；平板以上兩張並排 -->
+            <ul class="m-0 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto p-0 pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
+              <li v-for="a in appShots" :key="a.src" class="w-[72%] shrink-0 snap-start md:w-auto">
                 <img data-testid="app-shot" :src="a.src" :alt="a.alt" loading="lazy" class="block aspect-[9/15] w-full border border-foundation-blue bg-white object-cover object-top" />
               </li>
             </ul>
-            <figcaption class="v4-mono mt-2.5 text-xs">{{ t(K + 'app_caption') }}</figcaption>
+            <figcaption class="v4-mono mt-2.5 flex justify-between gap-3 text-xs">{{ t(K + 'app_caption') }}<span class="md:hidden">{{ t('common.v4.swipe_hint') }} →</span></figcaption>
           </figure>
         </div>
         <div class="col-[2/3] bg-paper pb-14 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pt-12">
@@ -170,7 +172,7 @@ const compare = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
     </section>
 
     <!-- C 費用說明 -->
-    <section id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
+    <section v-reveal id="c" class="v4-anchor v4-sec" aria-labelledby="c-t">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs md:text-[13px] lg:px-6 lg:py-12">C / {{ t(K + 'idx_c') }}</p>

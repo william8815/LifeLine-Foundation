@@ -42,7 +42,7 @@ const pillars = computed(() => [
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
     <V4AboutNav current="origin" />
 
     <!-- 標題 -->
@@ -51,7 +51,7 @@ const pillars = computed(() => [
       <div class="v4-grid pb-12 lg:min-h-[560px] lg:content-start lg:pb-16">
         <span class="v4-mono v4-paper col-[2/3] self-start pt-8 text-xs md:col-[2/6] md:pl-6 md:text-[13px] lg:row-start-1 lg:pt-12">09 / {{ t(K + 'section') }} · OUR VISION</span>
         <h1 id="ao-h1" class="v4-paper col-[2/3] m-0 mt-4 self-start justify-self-start font-serif text-[52px] font-black leading-[1.12] md:col-[2/6] md:pl-4 md:text-[96px] lg:row-start-2 lg:text-[clamp(96px,8.9vw,128px)]">
-          {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+          <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span>
         </h1>
         <p class="v4-paper col-[2/3] m-0 mt-8 text-base leading-[1.9] md:col-[3/5] md:pl-4 md:text-lg lg:row-start-3 lg:mt-10">{{ t(K + 'lead') }}</p>
         <div class="v4-paper col-[2/3] mt-10 flex flex-col gap-2 border-t border-foundation-blue pt-5 md:col-[3/5] md:pl-4 lg:col-[6/7] lg:row-[1/3] lg:mt-12 lg:self-start lg:border-t-0 lg:px-6 lg:pt-0">
@@ -63,7 +63,7 @@ const pillars = computed(() => [
     </section>
 
     <!-- 緣起全文＋引言 -->
-    <section class="v4-sec" :aria-label="t(K + 'text_label')">
+    <section v-reveal class="v4-sec" :aria-label="t(K + 'text_label')">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">TEXT {{ t(K + 'text_label') }}</p>
@@ -88,7 +88,7 @@ const pillars = computed(() => [
     </section>
 
     <!-- 兩大支柱 -->
-    <section class="v4-sec" aria-labelledby="ao-pillars">
+    <section v-reveal class="v4-sec" aria-labelledby="ao-pillars">
       <V4CrossRow />
       <div class="v4-grid pb-14 lg:pb-16">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 md:col-[2/7] lg:col-[2/3] lg:row-start-1 lg:px-6 lg:pt-11">

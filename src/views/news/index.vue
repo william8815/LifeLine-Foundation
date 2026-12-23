@@ -130,7 +130,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <!-- 刊頭 -->
     <section class="relative z-[1]" aria-labelledby="news-h1">
@@ -142,7 +142,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
         </div>
         <div class="col-[2/3] flex flex-col gap-6 pb-10 pt-6 lg:col-[3/4] lg:flex-row lg:items-end lg:justify-between lg:px-6 lg:pb-10 lg:pt-9">
           <h1 id="news-h1" class="v4-paper m-0 self-start font-serif text-[64px] font-black leading-none md:text-[96px] lg:text-[clamp(96px,10vw,144px)]">
-            {{ t(K + 'title_a') }}<br /><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_b') }}
+            <span class="v4-line"><span>{{ t(K + 'title_a') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms"><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_b') }}</span></span>
           </h1>
           <div class="v4-paper flex flex-col items-start gap-4 lg:items-end">
             <span v-if="status === 'ok'" class="v4-mono text-[13px]">ISSUE {{ issue }} · {{ allNews.length }} {{ t(K + 'count') }}</span>
@@ -153,7 +153,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
     </section>
 
     <!-- 載入中：灰線骨架，無動畫 -->
-    <section v-if="status === 'loading'" class="v4-sec" aria-busy="true" :aria-label="t(K + 'loading')">
+    <section v-reveal v-if="status === 'loading'" class="v4-sec" aria-busy="true" :aria-label="t(K + 'loading')">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">LOADING…</p>
@@ -168,7 +168,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
     </section>
 
     <!-- 載入失敗 -->
-    <section v-else-if="status === 'error'" class="v4-sec" data-testid="news-error" aria-labelledby="news-err">
+    <section v-reveal v-else-if="status === 'error'" class="v4-sec" data-testid="news-error" aria-labelledby="news-err">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">ERROR</p>
@@ -183,7 +183,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
     </section>
 
     <!-- 空清單 -->
-    <section v-else-if="status === 'empty'" class="v4-sec" aria-labelledby="news-empty">
+    <section v-reveal v-else-if="status === 'empty'" class="v4-sec" aria-labelledby="news-empty">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">EMPTY</p>
@@ -197,7 +197,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
 
     <template v-else>
       <!-- 標籤篩選 -->
-      <div v-if="tags.length" class="v4-sec">
+      <div v-reveal v-if="tags.length" class="v4-sec">
         <V4CrossRow />
         <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
           <p class="v4-mono v4-paper col-[2/3] m-0 self-center pt-6 text-xs lg:px-6 lg:pt-0">FILTER</p>
@@ -216,17 +216,17 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
       </div>
 
       <!-- 主打：最新一則＋側欄兩則 -->
-      <section v-if="cover" class="v4-sec" :aria-label="t(K + 'cover')">
+      <section v-reveal v-if="cover" class="v4-sec" :aria-label="t(K + 'cover')">
         <V4CrossRow />
         <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
           <p class="v4-mono v4-paper col-[2/3] m-0 pt-8 text-[13px] lg:px-6 lg:pt-10">COVER {{ t(K + 'cover') }}</p>
-          <RouterLink :to="cover.to" data-testid="news-item" class="news-ft col-[2/3] flex min-w-0 flex-col gap-4 bg-paper pb-10 pt-5 no-underline lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10">
+          <RouterLink :to="cover.to" data-testid="news-item" class="news-ft group col-[2/3] flex min-w-0 flex-col gap-4 bg-paper pb-10 pt-5 no-underline lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10">
             <img v-if="cover.cover" :src="cover.cover" :alt="t(K + 'img_alt')" class="block aspect-[4/3] w-full border border-foundation-gray object-cover lg:aspect-auto lg:h-[400px]" />
             <V4Slot v-else :label="'FIG — ' + KIND_LABEL[cover.kind]" />
             <span class="v4-mono text-xs md:text-[13px]">No.{{ cover.no }} · {{ cover.date }}<template v-if="cover.tags.length"> · #{{ cover.tags[0] }}</template></span>
             <span data-testid="news-title" class="news-t font-serif text-[26px] font-black leading-[1.4] md:text-[40px]"><span class="t">{{ cover.title }}</span></span>
             <span v-if="cover.summary" class="line-clamp-3 text-base leading-[1.9] [overflow-wrap:anywhere] md:text-[17px]">{{ cover.summary }}</span>
-            <span class="text-base font-bold underline underline-offset-[6px]">{{ t(K + 'read_more') }} →</span>
+            <span class="v4-golink self-start"><span class="v4-golink__label">{{ t(K + 'read_more') }}</span><span data-v4-go aria-hidden="true" class="v4-go">→</span></span>
           </RouterLink>
           <div v-if="side.length" class="col-[2/3] flex min-w-0 flex-col bg-paper pb-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pb-12 lg:pt-10">
             <RouterLink
@@ -234,20 +234,23 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
               :key="n.id"
               :to="n.to"
               data-testid="news-item"
-              class="news-ft flex flex-col gap-2.5 border-foundation-gray no-underline"
+              class="news-ft group flex flex-col gap-2.5 border-foundation-gray no-underline"
               :class="i === 0 ? 'border-t pt-7 pb-7 lg:border-b lg:border-t-0 lg:pt-0' : 'border-t pt-7 lg:border-t-0'"
             >
               <img v-if="n.cover" :src="n.cover" :alt="t(K + 'img_alt')" loading="lazy" class="block aspect-[16/9] w-full border border-foundation-gray object-cover lg:aspect-auto lg:h-[200px]" />
               <V4Slot v-else :label="'FIG — ' + KIND_LABEL[n.kind]" ratio="16 / 9" />
               <span class="v4-mono text-xs">No.{{ n.no }} · {{ n.date }}</span>
-              <span data-testid="news-title" class="news-t font-serif text-xl font-bold leading-[1.5] md:text-2xl"><span class="t">{{ n.title }}</span></span>
+              <span class="flex items-start justify-between gap-3">
+                <span data-testid="news-title" class="news-t font-serif text-xl font-bold leading-[1.5] md:text-2xl"><span class="t">{{ n.title }}</span></span>
+                <span data-v4-go aria-hidden="true" class="v4-go mt-0.5">→</span>
+              </span>
             </RouterLink>
           </div>
         </div>
       </section>
 
       <!-- 目錄：更早的消息 -->
-      <section v-if="rows.length" class="v4-sec" :aria-label="t(K + 'earlier')">
+      <section v-reveal v-if="rows.length" class="v4-sec" :aria-label="t(K + 'earlier')">
         <V4CrossRow />
         <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
           <p class="v4-mono v4-paper col-[2/3] m-0 pt-8 text-[13px] lg:px-6 lg:pt-10">INDEX {{ t(K + 'earlier') }}</p>
@@ -260,7 +263,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
               :key="n.id"
               :to="n.to"
               data-testid="news-item"
-              class="news-ft grid grid-cols-[40px_minmax(0,1fr)_88px] items-center gap-x-3 border-b border-foundation-gray py-5 no-underline md:grid-cols-[64px_120px_minmax(0,1fr)_180px] md:gap-x-6"
+              class="news-ft v4-tap grid grid-cols-[40px_minmax(0,1fr)_88px] items-center gap-x-3 border-b border-foundation-gray py-5 no-underline hover:bg-foundation-beige active:bg-foundation-beige md:grid-cols-[64px_120px_minmax(0,1fr)_180px] md:gap-x-6"
             >
               <span class="v4-mono text-xs md:text-sm">{{ n.no }}</span>
               <span class="v4-mono hidden text-sm md:block">{{ n.date }}</span>

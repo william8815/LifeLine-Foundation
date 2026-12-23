@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CountUp from '@/components/v4/V4CountUp.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4AboutNav from '@/components/v4/V4AboutNav.vue'
 import photoCenter from '@/assets/images/web/emergency1_2.webp'
@@ -52,7 +53,7 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
     <V4AboutNav current="org" />
 
     <!-- 標題 -->
@@ -60,7 +61,7 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
       <div class="v4-grid pb-12 lg:min-h-[520px] lg:content-start lg:pb-16">
         <span class="v4-mono v4-paper col-[2/3] self-start pt-8 text-xs md:col-[2/6] md:pl-6 md:text-[13px] lg:row-start-1 lg:pt-12">10 / {{ t(K + 'section') }} · ORGANIZATION</span>
         <h1 id="ag-h1" class="v4-paper col-[2/3] m-0 mt-4 self-start justify-self-start font-serif text-[48px] font-black leading-[1.15] md:col-[2/6] md:pl-4 md:text-[88px] lg:row-start-2 lg:text-[clamp(88px,8.3vw,120px)]">
-          {{ t(K + 'title_1') }}<br />{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}
+          <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span>
         </h1>
         <p class="v4-paper col-[2/3] m-0 mt-8 text-base leading-[1.9] md:col-[3/5] md:pl-4 md:text-[17px] lg:col-[5/6] lg:row-start-3 lg:mt-6">{{ t(K + 'lead') }}</p>
         <div class="v4-paper col-[2/3] mt-10 flex flex-col gap-2 border-t border-foundation-blue pt-5 md:col-[3/5] md:pl-4 lg:col-[6/7] lg:row-[1/4] lg:mt-12 lg:self-start lg:border-t-0 lg:px-6 lg:pt-0">
@@ -72,7 +73,7 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
     </section>
 
     <!-- 救援網絡 -->
-    <section class="v4-sec" aria-labelledby="ag-net">
+    <section v-reveal class="v4-sec" aria-labelledby="ag-net">
       <V4CrossRow />
       <div class="v4-grid pb-14 lg:pb-16">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 md:col-[2/7] lg:col-[2/3] lg:row-start-1 lg:px-6 lg:pt-11">
@@ -105,7 +106,7 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
           <figcaption class="v4-mono v4-paper mt-6 inline-block text-[11px] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-1.5">DIAGRAM N-0　{{ t(K + 'diagram') }}</figcaption>
         </figure>
         <figure class="col-[2/3] m-0 mt-10 md:col-[2/7] lg:col-[3/7] lg:row-start-2 lg:mt-12 lg:px-6">
-          <ul class="m-0 grid list-none gap-4 p-0 md:grid-cols-2 md:gap-6">
+          <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 md:gap-6">
             <li v-for="(src, i) in [photoCenter, photoTeam]" :key="i">
               <img data-testid="org-photo" :src="src" :alt="tm(K + 'photo_alts').map((a) => rt(a))[i]" loading="lazy" class="block aspect-[3/2] w-full border border-foundation-blue object-cover" />
             </li>
@@ -116,7 +117,7 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
     </section>
 
     <!-- 廣受信賴 -->
-    <section class="v4-sec" aria-labelledby="ag-trust">
+    <section v-reveal class="v4-sec" aria-labelledby="ag-trust">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_minmax(0,1fr)_5%]">
         <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pt-10 lg:px-6">
@@ -126,7 +127,7 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
         <div class="col-[2/3] grid grid-cols-2 gap-y-0 bg-paper pb-12 pt-8 md:grid-cols-4 lg:col-[3/4] lg:pt-10">
           <div v-for="(s, i) in stats" :key="i" class="flex flex-col gap-2 pb-6 md:pb-0 lg:px-6" :class="STAT_BORDER[i]">
             <span class="v4-mono text-xs">T-0{{ i + 1 }}</span>
-            <b class="font-serif text-[40px] font-black leading-none md:text-[48px] lg:text-[72px]">{{ s.value }}</b>
+            <b class="font-serif text-[40px] font-black leading-none md:text-[48px] lg:text-[72px]"><V4CountUp v-if="i < 2" :value="s.value" /><template v-else>{{ s.value }}</template></b>
             <span class="text-sm md:text-[15px]">{{ s.label }}</span>
           </div>
         </div>
@@ -134,7 +135,7 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
     </section>
 
     <!-- 國內夥伴 -->
-    <section class="v4-sec" :aria-label="t(K + 'partners_label')">
+    <section v-reveal class="v4-sec" :aria-label="t(K + 'partners_label')">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_46.6667%_30%_5%]">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">P / {{ t(K + 'partners_label') }}</p>

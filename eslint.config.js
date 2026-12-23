@@ -76,6 +76,8 @@ export default [
         HTMLAnchorElement: "readonly",
         URL: "readonly",
         MutationObserver: "readonly",
+        NodeFilter: "readonly",
+        scrollY: "readonly",
       },
     },
   },
