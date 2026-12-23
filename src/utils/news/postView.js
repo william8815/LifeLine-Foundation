@@ -35,4 +35,5 @@ export const postKind = (item) => {
 /** 2026-12-18 → 2026.12.18 */
 export const dotDate = (d) => (d || "").replace(/-/g, ".");
 
-export const FB_PAGE_URL = "https://www.facebook.com/211410289347262";
+// 粉絲專頁連結（頁尾與最新消息共用）；抓貼文用的 PAGE_ID 在 views/news/index.vue，不受影響
+export const FB_PAGE_URL = "https://www.facebook.com/profile.php?id=100070009235861&locale=zh_TW";
