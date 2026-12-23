@@ -1,7 +1,7 @@
 <script setup>
 // 四步驟連線軌跡：桌機交錯排列並以淺藍折線相連，手機／平板改直列＋左側直線
 defineProps({
-  steps: { type: Array, required: true }, // [{ code, title, desc }]
+  steps: { type: Array, required: true }, // [{ code, title, desc, img?: { src, alt } }]
 })
 </script>
 
@@ -18,6 +18,14 @@ defineProps({
       <span class="v4-mono text-xs">{{ step.code }}</span>
       <b class="font-serif text-[22px]">{{ step.title }}</b>
       <span class="text-sm leading-[1.7]">{{ step.desc }}</span>
+      <img
+        v-if="step.img"
+        data-testid="step-img"
+        :src="step.img.src"
+        :alt="step.img.alt"
+        loading="lazy"
+        class="mt-2 block aspect-video w-full border lg:aspect-[4/3] border-foundation-blue bg-white object-cover"
+      />
       <svg
         v-if="i < steps.length - 1"
         aria-hidden="true"

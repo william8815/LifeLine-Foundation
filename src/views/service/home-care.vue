@@ -6,7 +6,8 @@ import { useI18n } from 'vue-i18n'
 import V4Guides from '@/components/v4/V4Guides.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4SectionIndex from '@/components/v4/V4SectionIndex.vue'
-import V4Slot from '@/components/v4/V4Slot.vue'
+import videoSample from '@/assets/video/home-care-sample.mp4'
+import videoPoster from '@/assets/video/home-care-sample-poster.webp'
 import V4SeeAlso from '@/components/v4/V4SeeAlso.vue'
 import HomeCareSurvey from '@/components/home-care/HomeCareSurvey.vue'
 // images
@@ -150,7 +151,19 @@ const FEATURE_BORDER = ['', 'border-t md:border-l md:border-t-0', 'border-t lg:b
           </div>
           <div class="flex flex-col gap-3 lg:px-6">
             <span class="v4-mono text-xs">VIDEO B-2　{{ t(K + 'video_label') }}</span>
-            <V4Slot :label="t(K + 'video_slot')" class="h-[240px]" />
+            <video
+              data-testid="home-care-video"
+              controls
+              controlslist="nodownload"
+              preload="none"
+              playsinline
+              :poster="videoPoster"
+              class="block aspect-video w-full border border-foundation-blue bg-black"
+            >
+              <source :src="videoSample" type="video/mp4" />
+              {{ t(K + 'video_fallback') }}
+            </video>
+            <p class="m-0 text-sm leading-[1.7]">{{ t(K + 'video_note') }}</p>
           </div>
         </div>
         <div class="col-[2/3] flex flex-col gap-3 bg-paper pb-14 pt-10 lg:col-[3/4] lg:px-6 lg:pb-16">

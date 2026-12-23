@@ -13,6 +13,16 @@ import V4MobileBar from '@/components/v4/V4MobileBar.vue'
 // images
 import emergency2_1 from '@/assets/images/services/emergency2_1.png'
 import emergency2_2 from '@/assets/images/services/emergency2_2.png'
+import step1 from '@/assets/images/web/emergency1_1.webp'
+import step2 from '@/assets/images/web/emergency1_2.webp'
+import step3 from '@/assets/images/web/emergency1_3.webp'
+import step4 from '@/assets/images/web/emergency1_4.webp'
+import wearNecklace from '@/assets/images/web/emergency2_3.webp'
+import wearBand from '@/assets/images/web/emergency2_4.webp'
+import wearWatch from '@/assets/images/web/emergency2_5.webp'
+
+const STEP_IMGS = [step1, step2, step3, step4]
+const WEAR_IMGS = [wearNecklace, wearBand, wearWatch]
 
 const { t, tm, rt } = useI18n()
 
@@ -40,8 +50,12 @@ useSeoMeta({
 const K = 'service_emergency.v4.'
 const list = (key) => tm(K + key).map((o) => (typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rt(v)])) : rt(o)))
 const index = computed(() => ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, label: t(K + 'idx_' + id) })))
-const steps = computed(() => list('steps').map((s, i) => ({ code: `B-${i + 1}`, ...s })))
+const steps = computed(() => {
+  const alts = list('step_img_alts')
+  return list('steps').map((s, i) => ({ code: `B-${i + 1}`, ...s, img: { src: STEP_IMGS[i], alt: alts[i] } }))
+})
 const t1 = computed(() => ({ cols: list('t1_cols'), rows: list('t1_rows') }))
+const wear = computed(() => t1.value.rows.map((r, i) => ({ src: WEAR_IMGS[i], name: r.name })))
 const t2 = computed(() => ({ cols: list('t2_cols'), rows: list('t2_rows') }))
 const faq = computed(() => list('faq'))
 </script>
@@ -104,6 +118,15 @@ const faq = computed(() => list('faq'))
           <p class="m-0 mt-2 text-[15px] leading-[1.85]">{{ t(K + 'phone_desc') }}</p>
         </div>
         <div class="col-[2/3] bg-paper pb-12 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pb-14 lg:pt-12">
+          <figure class="m-0 mb-9">
+            <ul class="m-0 grid list-none grid-cols-3 gap-px border border-foundation-blue bg-foundation-blue p-0">
+              <li v-for="w in wear" :key="w.name" class="flex flex-col bg-white">
+                <img data-testid="wear-img" :src="w.src" :alt="w.name" loading="lazy" class="block aspect-square w-full object-contain p-3" />
+                <span class="border-t border-foundation-gray bg-paper px-3 py-2 text-center font-serif text-base font-bold">{{ w.name }}</span>
+              </li>
+            </ul>
+            <figcaption class="v4-mono mt-2.5 text-xs">{{ t(K + 'wear_caption') }}</figcaption>
+          </figure>
           <div class="overflow-x-auto">
             <table class="v4-spec">
               <caption class="v4-mono pb-3 text-left text-[13px]">表 C-1　{{ t(K + 't1_caption') }}</caption>

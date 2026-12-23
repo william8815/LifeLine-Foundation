@@ -74,6 +74,7 @@ export default [
         localStorage: "readonly",
         getComputedStyle: "readonly",
         HTMLAnchorElement: "readonly",
+        URL: "readonly",
       },
     },
   },

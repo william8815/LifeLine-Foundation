@@ -13,9 +13,18 @@ import V4MobileBar from '@/components/v4/V4MobileBar.vue'
 import tracking1_1 from '@/assets/images/services/tracking1_1.png'
 import tracking1_1_cn from '@/assets/images/services/tracking1_1_cn.png'
 import tracking2_1 from '@/assets/images/services/tracking2_1.png'
+import app1 from '@/assets/images/web/tracking1_2.webp'
+import app1_cn from '@/assets/images/web/tracking1_2_cn.webp'
+import app2 from '@/assets/images/web/tracking1_3.webp'
+import app2_cn from '@/assets/images/web/tracking1_3_cn.webp'
 
 const { t, tm, rt, locale } = useI18n()
 const isZh_TW = computed(() => locale.value === 'zh-TW')
+// App 截圖內有文字，依繁簡切換版本
+const appShots = computed(() => {
+  const alts = tm('service_tracking.v4.app_alts').map((a) => rt(a))
+  return (isZh_TW.value ? [app1, app2] : [app1_cn, app2_cn]).map((src, i) => ({ src, alt: alts[i] }))
+})
 
 // SEO Metadata
 useHead({
@@ -129,6 +138,14 @@ const compare = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
               <span class="text-sm leading-[1.75]">{{ p.desc }}</span>
             </div>
           </div>
+          <figure class="m-0 mt-6">
+            <ul class="m-0 grid list-none grid-cols-2 gap-4 p-0">
+              <li v-for="a in appShots" :key="a.src">
+                <img data-testid="app-shot" :src="a.src" :alt="a.alt" loading="lazy" class="block aspect-[9/15] w-full border border-foundation-blue bg-white object-cover object-top" />
+              </li>
+            </ul>
+            <figcaption class="v4-mono mt-2.5 text-xs">{{ t(K + 'app_caption') }}</figcaption>
+          </figure>
         </div>
         <div class="col-[2/3] bg-paper pb-14 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pt-12">
           <table class="v4-spec text-base">
