@@ -132,7 +132,7 @@ const copyValue = async (value) => {
         </div>
         <div class="v4-paper col-[2/3] flex flex-col gap-6 pb-10 pt-5 lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10">
           <h1 id="dn-h1" class="m-0 font-serif text-[36px] font-black leading-[1.25] md:text-[60px] lg:text-[clamp(60px,5.6vw,80px)] lg:leading-[1.2]">
-            <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span>
+            <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="whitespace-nowrap"><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span></span>
           </h1>
           <p class="m-0 max-w-[34em] text-base leading-[1.9] md:text-lg">{{ t(K + 'lead') }}</p>
         </div>

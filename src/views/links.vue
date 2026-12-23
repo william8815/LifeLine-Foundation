@@ -78,7 +78,7 @@ const host = (url) => url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]
           <span class="text-sm leading-[1.8] md:text-[15px]">{{ t(K + 'sub') }}</span>
         </div>
         <h1 id="lk-h1" class="v4-paper col-[2/3] m-0 self-start justify-self-start pt-6 font-serif text-[48px] font-black leading-[1.15] md:text-[80px] lg:col-[3/4] lg:px-6 lg:pb-12 lg:pt-10 lg:text-[clamp(72px,7.2vw,104px)]">
-          <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms"><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span>
+          <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms"><span class="whitespace-nowrap"><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span></span>
         </h1>
         <p class="v4-paper col-[2/3] m-0 pb-12 pt-6 text-base leading-[1.95] lg:col-[4/5] lg:self-end lg:border-l lg:border-foundation-gray lg:px-6 lg:py-12">{{ t(K + 'lead') }}</p>
       </div>

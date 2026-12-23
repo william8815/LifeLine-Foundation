@@ -142,7 +142,7 @@ const KIND_LABEL = { photo: 'PHOTO', video: 'VIDEO', text: 'TEXT' }
         </div>
         <div class="col-[2/3] flex flex-col gap-6 pb-10 pt-6 lg:col-[3/4] lg:flex-row lg:items-end lg:justify-between lg:px-6 lg:pb-10 lg:pt-9">
           <h1 id="news-h1" class="v4-paper m-0 self-start font-serif text-[64px] font-black leading-none md:text-[96px] lg:text-[clamp(96px,10vw,144px)]">
-            <span class="v4-line"><span>{{ t(K + 'title_a') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms"><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_b') }}</span></span>
+            <span class="v4-line"><span>{{ t(K + 'title_a') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms"><span class="whitespace-nowrap"><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_b') }}</span></span></span>
           </h1>
           <div class="v4-paper flex flex-col items-start gap-4 lg:items-end">
             <span v-if="status === 'ok'" class="v4-mono text-[13px]">ISSUE {{ issue }} · {{ allNews.length }} {{ t(K + 'count') }}</span>
