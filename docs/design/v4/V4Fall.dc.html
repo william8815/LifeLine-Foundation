@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 服務頁 跌倒偵測</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#b4b4b4;pointer-events:none;z-index:0}
+.bd{position:relative;border-top:1px solid #b4b4b4;z-index:1}
+.m{font-family:'JetBrains Mono','Noto Sans TC',monospace;letter-spacing:.04em}
+.sf{font-family:'Noto Serif TC',serif}
+.pp{background:#FAF9F6}
+.hl{background:#ffdc8c;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f06e00;outline-offset:3px}
+.slot{position:relative;border:1px solid #b4b4b4;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.slot svg{position:absolute;inset:0;width:100%;height:100%}
+.slot span{position:relative;background:#FAF9F6;padding:4px 10px;font-size:12px}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+.pg{position:relative;width:1440px;margin:0 auto;background:#FAF9F6;color:#1e40af;font-family:'Noto Sans TC',system-ui,sans-serif}
+.xh{position:absolute;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;z-index:4;pointer-events:none}
+.xh::before{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:#1e40af}
+.xh::after{content:"";position:absolute;left:7px;top:0;width:1px;height:15px;background:#1e40af}
+.dim{position:relative;height:27px;border-left:1px solid #1e40af;border-right:1px solid #1e40af;margin-top:12px}
+.dim::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:#1e40af}
+.dim span{position:relative;z-index:1;display:table;margin:4px auto 0;padding:0 10px;background:#FAF9F6;font-size:12px}
+.idx a{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;text-decoration:none;border-left:1px solid #b4b4b4;font-size:15px;font-weight:700}
+.idx a:hover span.t{background:#ffdc8c}
+.node{position:absolute;box-sizing:border-box;padding:14px 16px;border:1px solid #1e40af;background:#FAF9F6;display:flex;flex-direction:column;gap:6px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{border-top:1px solid #b4b4b4;padding:14px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.spec th{font-family:'JetBrains Mono','Noto Sans TC',monospace;font-size:12px;font-weight:600;letter-spacing:.04em}
+.spec tr>*:first-child{padding-left:0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px;text-decoration:none;font-size:17px;font-weight:700;box-sizing:border-box}
+.b-blue{background:#1e40af;color:#fff}
+.b-org{background:#f06e00;color:#fff;font-size:19px}
+.b-line{border:1px solid #1e40af;color:#1e40af;background:#FAF9F6}
+.lk{font-size:16px;font-weight:700;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
+.see a:hover .t{background:#ffdc8c}
+.ft{position:relative;padding:32px 32px 36px;display:flex;flex-direction:column;gap:10px;background:#FAF9F6}
+.bar{height:9px;background:#1e40af}</style>
+</helmet>
+<div class="pg">
+<div class="gl" style="left: 72px"></div><div class="gl" style="left: 264px"></div><div class="gl" style="left: 600px"></div><div class="gl" style="left: 744px"></div><div class="gl" style="left: 1104px"></div><div class="gl" style="left: 1368px"></div>
+<dc-import name="V4Header" active="services" hint-size="1440px,88px"></dc-import>
+<section class="bd" style="border-top: 0; height: 620px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<p class="m pp" style="position: absolute; left: 96px; top: 32px; margin: 0; font-size: 13px"><a href="V4Home.dc.html">首頁</a> / 照護服務 / S-02 跌倒偵測</p>
+<div aria-hidden="true" class="sf" style="position: absolute; left: 22px; top: 80px; writing-mode: vertical-rl; font-size: 20px; font-weight: 700; letter-spacing: .2em">守護每一步。</div>
+<span class="m pp" style="position: absolute; left: 96px; top: 96px; font-size: 13px">S-02 / FALL DETECTION · CARENET 4G</span>
+<h1 class="sf" style="position: absolute; left: 88px; top: 124px; margin: 0; font-size: 128px; line-height: 1.1; font-weight: 900">跌倒<br>偵測</h1>
+<p class="pp" style="position: absolute; left: 280px; top: 420px; width: 440px; margin: 0; font-size: 18px; line-height: 1.9">偵測到疑似跌倒的衝擊，<span class="hl">自動發出警報並通知中心</span>，讓黃金救援時間不再浪費在找人。</p>
+<div style="position: absolute; left: 280px; top: 532px; display: flex; align-items: center; gap: 24px">
+<a href="tel:0287585858" class="btn b-org">諮詢補助 (02) 87585858</a>
+<a href="V4Check.dc.html" class="lk pp">先做獨居能力檢測 →</a>
+</div>
+<div style="position: absolute; left: 768px; top: 40px; width: 576px">
+<img src="/_blob/d6f3219390fe066ea95d9123fd2cfa62" alt="Carenet 4G 智慧協尋衛星定位器" style="width: 576px; height: 440px; object-fit: contain; display: block; background: #fff">
+<div class="dim m"><span>Carenet 4G 智慧協尋衛星定位器</span></div>
+<p class="m pp" style="margin: 10px 0 0; font-size: 12px">FIG.04 — 4G 通訊 × 高精準度感測。</p>
+</div>
+</section>
+
+<nav class="bd idx pp" aria-label="本頁章節" style="position: sticky; top: 0; z-index: 5; display: flex; height: 56px; border-bottom: 1px solid #b4b4b4; padding-left: 263px">
+<a href="#a"><span class="m" style="font-size: 12px">A</span><span class="t">裝置介紹</span></a>
+<a href="#b"><span class="m" style="font-size: 12px">B</span><span class="t">功能特色</span></a>
+<a href="#c"><span class="m" style="font-size: 12px">C</span><span class="t">費用與補助</span></a>
+<a href="tel:0287585858" style="margin-left: auto; border-right: 1px solid #b4b4b4"><span class="m" style="font-size: 12px">TEL</span>(02) 87585858</a>
+</nav>
+
+<section id="a" class="bd" style="border-top: 0; display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div style="grid-column: 2 / 3; padding: 48px 24px"><span class="m" style="font-size: 13px">A / 裝置介紹</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px 64px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end">
+<p class="sf" style="margin: 0; font-size: 48px; line-height: 1.45; font-weight: 900">長者的守護者，<br>也是<span class="hl">家屬最安心的依靠</span>。</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.95">Carenet 4G 智慧協尋衛星定位器結合先進的 4G 通訊與高精準度感測技術。透過即時追蹤與跌倒偵測，讓意外發生時的黃金救援時間得到最有效的利用。</p>
+</div>
+</section>
+
+<section id="b" class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px; display: flex; flex-direction: column; gap: 14px"><span class="m" style="font-size: 13px">B / 功能特色</span><h2 class="sf" style="margin: 0; font-size: 26px; line-height: 1.4; font-weight: 900">一台裝置，<br>四道防線。</h2></div>
+<div style="grid-column: 3 / 4; padding: 48px 24px 64px">
+<div style="position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #1e40af">
+<div class="ft" style="border-right: 1px solid #1e40af; border-bottom: 1px solid #1e40af"><span class="m" style="font-size: 12px">F-1 · FALL</span><b class="sf" style="font-size: 30px">跌倒偵測</b><span style="font-size: 16px; line-height: 1.85; max-width: 22em">內建高靈敏度加速感應器，偵測到疑似跌倒衝擊時，自動發出警報並通知中心。</span></div>
+<div class="ft" style="border-bottom: 1px solid #1e40af; padding-left: 76px"><span class="m" style="font-size: 12px">F-2 · GEOFENCE</span><b class="sf" style="font-size: 30px">電子圍籬</b><span style="font-size: 16px; line-height: 1.85; max-width: 22em">設定安全活動範圍，長者一旦超出預設區域，系統立即推播提醒家屬。</span></div>
+<div class="ft" style="border-right: 1px solid #1e40af"><span class="m" style="font-size: 12px">F-3 · GPS</span><b class="sf" style="font-size: 30px">GPS 定位</b><span style="font-size: 16px; line-height: 1.85; max-width: 22em">多重導航衛星系統，提供精準的即時位置，有效縮短搜救時間。</span></div>
+<div class="ft" style="padding-left: 76px"><span class="m" style="font-size: 12px">F-4 · 24H CENTER</span><b class="sf" style="font-size: 30px">專業服務</b><span style="font-size: 16px; line-height: 1.85; max-width: 22em">連動 24 小時生命連線中心，由專業護理人員與社工即時關懷與轉介。</span></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; background: #1e40af; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600">4G</div>
+<svg aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; overflow: visible" viewBox="0 0 120 120" fill="none"><rect x="1" y="1" width="118" height="118" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 6"></rect></svg>
+</div>
+</div>
+</section>
+
+<section id="c" class="bd" style="display: grid; grid-template-columns: 72px 192px 672px 432px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px; display: flex; flex-direction: column; gap: 14px"><span class="m" style="font-size: 13px">C / 費用與補助</span><h2 class="sf" style="margin: 0; font-size: 26px; line-height: 1.4; font-weight: 900">政府補助，<br>最高全額。</h2></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 28px">
+<table class="spec" style="font-size: 16px">
+<caption class="m" style="text-align: left; font-size: 13px; padding-bottom: 12px">表 C-1　輔具補助比例</caption>
+<thead><tr><th scope="col">身分別</th><th scope="col" style="width: 52%">補助比例</th><th scope="col">說明</th></tr></thead>
+<tbody>
+<tr><td class="sf" style="font-size: 22px; font-weight: 700">低收入戶</td><td><div class="bar" style="width: 100%; margin-top: 10px"></div></td><td><b>最高全額補助</b></td></tr>
+<tr><td class="sf" style="font-size: 22px; font-weight: 700">中低收入戶</td><td><div class="bar" style="width: 75%; margin-top: 10px"></div></td><td><b>最高補助 75%</b></td></tr>
+<tr><td class="sf" style="font-size: 22px; font-weight: 700">一般戶</td><td><div class="bar" style="width: 50%; margin-top: 10px"></div></td><td><b>最高補助 50%</b></td></tr>
+</tbody>
+</table>
+<p style="margin: 0; padding: 18px 20px; border: 1px solid #1e40af; font-size: 16px; line-height: 1.9"><span class="m" style="font-size: 12px; margin-right: 12px">NOTE</span>購買前，須經政府設置或委託辦理之輔具服務單位評估人員（含特約評估人員）申請開立<span class="hl"><b>「輔具評估報告書」</b></span>。</p>
+</div>
+<div class="pp" style="grid-column: 4 / 5; padding: 48px 24px 64px; border-left: 1px solid #b4b4b4; display: flex; flex-direction: column">
+<span class="m" style="font-size: 12px">Carenet 4G Positioning Device</span>
+<b class="sf" style="font-size: 72px; line-height: 1.1; font-weight: 900; margin-top: 12px"><span class="m" style="font-size: 20px; font-weight: 600; margin-right: 6px">NT$</span>10,000</b>
+<span style="font-size: 15px; margin-top: 8px">保固期限：兩年（2 Years Warranty）</span>
+<div style="display: flex; flex-direction: column; margin-top: 28px">
+<a href="#" class="btn b-blue" style="justify-content: space-between">立即購買 <span aria-hidden="true">→</span></a>
+<a href="tel:0287585858" class="btn b-org" style="justify-content: space-between">補助諮詢 (02) 87585858</a>
+</div>
+</div>
+</section>
+
+<section class="bd see" aria-label="其他服務" style="display: grid; grid-template-columns: 72px 192px 480px 360px 336px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 40px 24px"><span class="m" style="font-size: 13px">SEE ALSO</span></div>
+<a href="V4Service.dc.html" class="pp" style="padding: 40px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px"><span class="m" style="font-size: 12px">S-01</span><span class="sf" style="font-size: 30px; font-weight: 900"><span class="t">緊急救援系統</span> →</span><span style="font-size: 15px">獨居、需要一鍵求救的長輩</span></a>
+<a href="V4Tracking.dc.html" class="pp" style="padding: 40px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid #b4b4b4"><span class="m" style="font-size: 12px">S-03</span><span class="sf" style="font-size: 30px; font-weight: 900"><span class="t">老人協尋</span> →</span><span style="font-size: 15px">有失智傾向、擔心走失的長輩</span></a>
+<a href="V4HomeCare.dc.html" style="padding: 40px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; background: #1e40af; color: #fff"><span class="m" style="font-size: 12px">S-04</span><span class="sf" style="font-size: 30px; font-weight: 900">家醫計畫 →</span><span style="font-size: 15px">給診所與社區醫療群</span></a>
+</section>
+
+<dc-import name="V4Footer" sheet="04 / 14 — 跌倒偵測" hint-size="1440px,200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2530}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

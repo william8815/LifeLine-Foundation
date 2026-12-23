@@ -73,15 +73,4 @@ export const routes = [
     name: "Links",
     component: () => import("../views/links.vue"),
   },
-  // Admin
-  {
-    path: "/admin-login",
-    name: "AdminLogin",
-    component: () => import("../views/admin/login.vue"),
-  },
-  {
-    path: "/admin-dashboard",
-    name: "AdminDashboard",
-    component: () => import("../views/admin/dashboard.vue"),
-  },
 ];

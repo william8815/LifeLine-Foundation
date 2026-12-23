@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 服務頁 家醫計畫</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#b4b4b4;pointer-events:none;z-index:0}
+.bd{position:relative;border-top:1px solid #b4b4b4;z-index:1}
+.m{font-family:'JetBrains Mono','Noto Sans TC',monospace;letter-spacing:.04em}
+.sf{font-family:'Noto Serif TC',serif}
+.pp{background:#FAF9F6}
+.hl{background:#ffdc8c;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f06e00;outline-offset:3px}
+.slot{position:relative;border:1px solid #b4b4b4;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.slot svg{position:absolute;inset:0;width:100%;height:100%}
+.slot span{position:relative;background:#FAF9F6;padding:4px 10px;font-size:12px}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+.pg{position:relative;width:1440px;margin:0 auto;background:#FAF9F6;color:#1e40af;font-family:'Noto Sans TC',system-ui,sans-serif}
+.xh{position:absolute;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;z-index:4;pointer-events:none}
+.xh::before{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:#1e40af}
+.xh::after{content:"";position:absolute;left:7px;top:0;width:1px;height:15px;background:#1e40af}
+.dim{position:relative;height:27px;border-left:1px solid #1e40af;border-right:1px solid #1e40af;margin-top:12px}
+.dim::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:#1e40af}
+.dim span{position:relative;z-index:1;display:table;margin:4px auto 0;padding:0 10px;background:#FAF9F6;font-size:12px}
+.idx a{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;text-decoration:none;border-left:1px solid #b4b4b4;font-size:15px;font-weight:700}
+.idx a:hover span.t{background:#ffdc8c}
+.node{position:absolute;box-sizing:border-box;padding:14px 16px;border:1px solid #1e40af;background:#FAF9F6;display:flex;flex-direction:column;gap:6px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{border-top:1px solid #b4b4b4;padding:14px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.spec th{font-family:'JetBrains Mono','Noto Sans TC',monospace;font-size:12px;font-weight:600;letter-spacing:.04em}
+.spec tr>*:first-child{padding-left:0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px;text-decoration:none;font-size:17px;font-weight:700;box-sizing:border-box}
+.b-blue{background:#1e40af;color:#fff}
+.b-org{background:#f06e00;color:#fff;font-size:19px}
+.b-line{border:1px solid #1e40af;color:#1e40af;background:#FAF9F6}
+.lk{font-size:16px;font-weight:700;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
+.see a:hover .t{background:#ffdc8c}
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl>span{font-family:'JetBrains Mono','Noto Sans TC',monospace;font-size:12px;letter-spacing:.04em}
+.in{box-sizing:border-box;height:52px;padding:0 14px;border:1px solid #1e40af;border-radius:0;background:#FAF9F6;color:#1e40af;font:16px 'Noto Sans TC',sans-serif;width:100%}
+.in::placeholder{color:#4b5fa8}
+.cks{display:flex;flex-wrap:wrap;padding:1px 0 0 1px}
+.ck{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid #1e40af;margin:-1px 0 0 -1px;cursor:pointer;font-size:15px;background:#FAF9F6}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:14px;height:14px;border:1px solid #1e40af;border-radius:0;margin:0;background:#FAF9F6}
+.ck input:checked{background:#1e40af}
+.ck:has(input:checked){background:#ffdc8c}
+.yn{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-height:150px;padding:24px 28px;border:1px solid #1e40af;background:#FAF9F6;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#1e40af}
+.yn:hover{background:#ffdc8c}
+.nx{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;background:#1e40af;color:#fff;font-size:17px;font-weight:700}
+.bk{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:6px}</style>
+</helmet>
+<div class="pg">
+<div class="gl" style="left: 72px"></div><div class="gl" style="left: 264px"></div><div class="gl" style="left: 600px"></div><div class="gl" style="left: 744px"></div><div class="gl" style="left: 1104px"></div><div class="gl" style="left: 1368px"></div>
+<dc-import name="V4Header" active="partners" hint-size="1440px,88px"></dc-import>
+<section class="bd" style="border-top: 0; height: 620px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<p class="m pp" style="position: absolute; left: 96px; top: 32px; margin: 0; font-size: 13px"><a href="V4Home.dc.html">首頁</a> / 醫療院所合作 / S-04 家醫計畫</p>
+<div aria-hidden="true" class="sf" style="position: absolute; left: 22px; top: 80px; writing-mode: vertical-rl; font-size: 20px; font-weight: 700; letter-spacing: .2em">厚澤民生。</div>
+<span class="m pp" style="position: absolute; left: 96px; top: 96px; font-size: 13px">S-04 / FOR CLINICS · 給診所與社區醫療群</span>
+<h1 class="sf" style="position: absolute; left: 88px; top: 124px; margin: 0; font-size: 128px; line-height: 1.1; font-weight: 900">家醫<br>計畫</h1>
+<p class="pp" style="position: absolute; left: 280px; top: 420px; width: 440px; margin: 0; font-size: 18px; line-height: 1.9">雲端智慧醫療・個性化健康管家。協助診所 <span class="hl"><b>Do more with less</b></span>，為長輩維護健康與尊嚴。</p>
+<div style="position: absolute; left: 280px; top: 532px; display: flex; align-items: center; gap: 24px">
+<a href="#d" class="btn b-blue">填寫加盟評估 <span aria-hidden="true">→</span></a>
+<a href="tel:0287585858" class="lk pp">或來電 (02) 87585858</a>
+</div>
+<div style="position: absolute; left: 768px; top: 40px; width: 576px; height: 520px; background: #1e40af; color: #fff">
+<img src="/_blob/5072bc32b34532f68bf5293cb4d4faf6" alt="護理師陪伴長者" style="width: 576px; height: 360px; object-fit: cover; display: block">
+<div style="position: relative; padding: 22px 28px; display: flex; align-items: flex-end; justify-content: space-between">
+<svg aria-hidden="true" width="520" height="10" style="position: absolute; left: 28px; top: 0"><rect x="0" y="0" width="8" height="8" fill="#60a5fa"></rect><line x1="8" y1="4" x2="520" y2="4" stroke="#60a5fa" stroke-width="2"></line></svg>
+<span style="display: flex; flex-direction: column; gap: 4px; margin-top: 14px"><span class="m" style="font-size: 12px">OVER 1,000,000 LIVES PROTECTED</span><b class="sf" style="font-size: 40px; line-height: 1.2">百萬名長者</b></span>
+<span class="m" style="font-size: 12px; text-align: right">全台最大獨居老人<br>緊急救護通報中心</span>
+</div>
+</div>
+</section>
+
+<nav class="bd idx pp" aria-label="本頁章節" style="position: sticky; top: 0; z-index: 5; display: flex; height: 56px; border-bottom: 1px solid #b4b4b4; padding-left: 263px">
+<a href="#a"><span class="m" style="font-size: 12px">A</span><span class="t">計畫緣起</span></a>
+<a href="#b"><span class="m" style="font-size: 12px">B</span><span class="t">服務實績</span></a>
+<a href="#c"><span class="m" style="font-size: 12px">C</span><span class="t">服務優勢</span></a>
+<a href="#d"><span class="m" style="font-size: 12px">D</span><span class="t">加盟評估</span></a>
+<a href="mailto:foundation@lifeline.net.tw" style="margin-left: auto; border-right: 1px solid #b4b4b4"><span class="m" style="font-size: 12px">MAIL</span>foundation@lifeline.net.tw</a>
+</nav>
+
+<section id="a" class="bd" style="border-top: 0; display: grid; grid-template-columns: 72px 192px 672px 432px 72px">
+<div style="grid-column: 2 / 3; padding: 48px 24px"><span class="m" style="font-size: 13px">A / 計畫緣起</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 22px">
+<h2 class="sf" style="margin: 0; font-size: 48px; line-height: 1.35; font-weight: 900">雲端智慧醫療<br>的領航者。</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.95">生命連線基金會秉持「厚澤民生」之宗旨，以美國 Lifeline 技術為基礎，發展雲端智慧醫療照護暨個性化高端健康管家服務，獨步全台。</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.95">近年承接「社區醫療群」第三方服務專案，遍及北區、中區及澎湖外島，績效卓著。我們以輔助診所【Do more with less】自期，協助整合計畫執行，與您共創健康價值。</p>
+</div>
+<div class="pp" style="grid-column: 4 / 5; padding: 48px 24px 64px; border-left: 1px solid #b4b4b4">
+<blockquote class="sf" style="margin: 0; padding: 24px 0 0; border-top: 1px solid #1e40af; font-size: 26px; line-height: 1.7; font-weight: 700">「廿年來，生命連線已是<span class="hl">全台最大的獨居老人緊急救護通報中心</span>，服務對象已超過百萬名。」</blockquote>
+</div>
+</section>
+
+<section id="b" class="bd" style="display: grid; grid-template-columns: 72px 192px 336px 144px 360px 264px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px; display: flex; flex-direction: column; gap: 14px"><span class="m" style="font-size: 13px">B / 服務實績</span><h2 class="sf" style="margin: 0; font-size: 24px; line-height: 1.45; font-weight: 900">Lifeline<br>照護網 ×<br>社區醫療群</h2></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px; display: flex; flex-direction: column; gap: 6px"><span class="m" style="font-size: 12px">P-01</span><b class="sf" style="font-size: 96px; line-height: 1; font-weight: 900">20+</b><span style="font-size: 15px"><b>家</b>｜合作醫院</span></div>
+<div class="pp" style="grid-column: 4 / 6; padding: 48px 24px; display: flex; flex-direction: column; gap: 6px"><span class="m" style="font-size: 12px">P-02</span><b class="sf" style="font-size: 96px; line-height: 1; font-weight: 900">500+</b><span style="font-size: 15px"><b>間</b>｜加盟診所</span></div>
+<div class="pp" style="grid-column: 6 / 7; padding: 48px 24px; display: flex; flex-direction: column; gap: 6px"><span class="m" style="font-size: 12px">P-03</span><b class="sf" style="font-size: 96px; line-height: 1; font-weight: 900">15+</b><span style="font-size: 15px"><b>年</b>｜專案輔導經驗</span></div>
+<div class="pp" style="grid-column: 3 / 5; padding: 0 24px 56px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px">MAP B-1　服務範圍</span>
+<div style="position: relative; height: 240px; border: 1px solid #b4b4b4">
+<svg aria-hidden="true" width="100%" height="240" viewBox="0 0 432 240" preserveAspectRatio="none" fill="none" style="position: absolute; inset: 0"><polyline points="300,50 300,120 240,120 240,180 120,180" stroke="#60a5fa" stroke-width="2"></polyline></svg>
+<div style="position: absolute; left: 252px; top: 26px; padding: 8px 12px; border: 1px solid #1e40af; background: #FAF9F6; font-weight: 700">北區</div>
+<div style="position: absolute; left: 180px; top: 100px; padding: 8px 12px; border: 1px solid #1e40af; background: #FAF9F6; font-weight: 700">中區</div>
+<div style="position: absolute; left: 40px; top: 160px; padding: 8px 12px; border: 1px solid #1e40af; background: #FAF9F6; font-weight: 700">澎湖外島</div>
+</div>
+</div>
+<div class="pp" style="grid-column: 5 / 7; padding: 0 24px 56px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px">VIDEO B-2　專業醫師一致認可</span>
+<div class="slot" style="height: 240px"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line><line x1="100" y1="0" x2="0" y2="100" stroke="#b4b4b4" vector-effect="non-scaling-stroke"></line></svg><span class="m">VIDEO — 醫師推薦影片</span></div>
+</div>
+</section>
+
+<section id="c" class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px"><span class="m" style="font-size: 13px">C / 服務優勢</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 40px 24px 64px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
+<h2 class="sf" style="margin: 0; font-size: 96px; line-height: 1.05; font-weight: 900">Do less &amp;<br><span style="display: inline-block; line-height: 1; background: #ffdc8c; padding: 0 .04em">Earn more.</span></h2>
+<p style="margin: 0; max-width: 20em; font-size: 18px; line-height: 1.9">協助診所行政減壓，提升醫療給付效益與患者滿意度。</p>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1.25fr; border: 1px solid #1e40af">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><span class="m" style="font-size: 12px">V-1</span><b class="sf" style="font-size: 24px">中央政策落實</b><span style="font-size: 15px; line-height: 1.8">定期與合作醫院、健保局溝通，為診所精確對接醫政窗口。</span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #1e40af"><span class="m" style="font-size: 12px">V-2</span><b class="sf" style="font-size: 24px">照護品質提升</b><span style="font-size: 15px; line-height: 1.8">專業個案討論會，促進基層同儕交流，強化醫療網共生價值。</span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #1e40af"><span class="m" style="font-size: 12px">V-3</span><b class="sf" style="font-size: 24px">彰顯基層醫療</b><span style="font-size: 15px; line-height: 1.8">走入居家，細心照護。</span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; background: #1e40af; color: #fff"><span class="m" style="font-size: 12px">EXCELLENCE IN CARE</span><b class="sf" style="font-size: 24px">生命連線資源利用</b><span style="font-size: 15px; line-height: 1.8">專業服務團隊 24 小時無間斷，協助診所與患者即時溝通，醫師照護更從容。</span></div>
+</div>
+</div>
+</section>
+
+<section id="d" class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px; min-height: 1000px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px; display: flex; flex-direction: column; gap: 18px">
+<span class="m" style="font-size: 13px">D / 加盟評估</span>
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #1e40af">
+<sc-for list="{{ rail }}" as="r" hint-placeholder-count="4">
+<li style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #b4b4b4; font-size: 14px; line-height: 1.5"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; margin-top: 4px; border: 1px solid #1e40af; background: {{ r.sq }}"></span><span><span class="m" style="display: block; font-size: 11px">{{ r.no }}</span><b style="background: {{ r.bg }}">{{ r.t }}</b></span></li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-size: 13px; line-height: 1.8">約 3 分鐘。提交後由專人於 3 個工作天內與您聯繫。</p>
+</div>
+<div class="pp" style="grid-column: 3 / 4; padding: 48px 24px 72px">
+
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<span class="m" style="font-size: 13px">Q 01 / 04</span>
+<h2 class="sf" style="margin: 0; font-size: 52px; line-height: 1.3; font-weight: 900">請問貴診所是否曾加入<br><span class="hl">【社區醫療群】</span>？</h2>
+<div style="display: flex">
+<button type="button" class="yn" onClick="{{ pickYes }}"><span class="m" style="font-size: 13px">A</span><span class="sf" style="font-size: 64px; font-weight: 900; line-height: 1">是</span><span style="font-size: 15px">曾加入過醫療群計畫 →</span></button>
+<button type="button" class="yn" onClick="{{ pickNo }}" style="margin-left: -1px"><span class="m" style="font-size: 13px">B</span><span class="sf" style="font-size: 64px; font-weight: 900; line-height: 1">否</span><span style="font-size: 15px">尚未加入任何醫療群 →</span></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s1yes }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span class="m" style="font-size: 13px">Q 02 / 04</span>
+<h2 class="sf" style="margin: 0; font-size: 40px; line-height: 1.3; font-weight: 900">請提供貴醫療群的現況</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px">
+<label class="fl"><span>貴醫療群名稱？</span><input class="in" type="text" placeholder="請輸入正式名稱"></label>
+<div class="fl"><span>是否仍在運作（有參加）？</span><div class="cks"><label class="ck"><input type="radio" name="op">是</label><label class="ck"><input type="radio" name="op">否</label></div></div>
+<div class="fl"><span>當初是如何成立的？</span><div class="cks" style="flex-direction: column"><label class="ck"><input type="radio" name="fd">由合作醫院輔導成立</label><label class="ck"><input type="radio" name="fd">由醫師公會輔導成立</label><label class="ck"><input type="radio" name="fd">由第三方管理顧問公司輔導成立</label><label class="ck"><input type="radio" name="fd">其他（請註明）</label></div></div>
+<div class="fl"><span>負責行政業務之單位在何處？</span><div class="cks" style="flex-direction: column"><label class="ck"><input type="radio" name="ad">醫療群之診所</label><label class="ck"><input type="radio" name="ad">合作醫院</label><label class="ck"><input type="radio" name="ad">第三方管理顧問機構</label><label class="ck"><input type="radio" name="ad">其他（請註明）</label></div></div>
+<div class="fl" style="grid-column: 1 / 3"><span>參與主要動機？（可複選，至多 3 項）</span><div class="cks"><label class="ck"><input type="checkbox">因認同理念</label><label class="ck"><input type="checkbox">改善醫病關係</label><label class="ck"><input type="checkbox">促進民眾健康</label><label class="ck"><input type="checkbox">響應政府政策</label><label class="ck"><input type="checkbox">同儕認同</label><label class="ck"><input type="checkbox">吸引更多患者</label><label class="ck"><input type="checkbox">增加額外收入</label></div></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #b4b4b4; padding-top: 16px"><button type="button" class="bk" onClick="{{ back }}">← 上一步</button><button type="button" class="nx" onClick="{{ next }}">下一步 →</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s1no }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span class="m" style="font-size: 13px">Q 02 / 04</span>
+<h2 class="sf" style="margin: 0; font-size: 40px; line-height: 1.3; font-weight: 900">為什麼尚未參加社區醫療群？</h2>
+<div class="fl"><span>可複選，至多 3 項</span><div class="cks"><label class="ck"><input type="checkbox">與家醫計畫理念不同</label><label class="ck"><input type="checkbox">行政文書繁瑣</label><label class="ck"><input type="checkbox">補助有限</label><label class="ck"><input type="checkbox">診所人力不足</label><label class="ck"><input type="checkbox">太花時間</label><label class="ck"><input type="checkbox">沒有人邀約</label><label class="ck"><input type="checkbox">其他</label></div></div>
+<label class="fl" style="max-width: 540px"><span>其他原因，請註明</span><input class="in" type="text" placeholder="選填"></label>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #b4b4b4; padding-top: 16px"><button type="button" class="bk" onClick="{{ back }}">← 上一步</button><button type="button" class="nx" onClick="{{ next }}">下一步 →</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span class="m" style="font-size: 13px">Q 03 / 04</span>
+<h2 class="sf" style="margin: 0; max-width: 22em; font-size: 34px; line-height: 1.45; font-weight: 900">如果以上問題可以獲得<span class="hl">全程協助</span>，而您只需由給付額中抽出極小比例，是否有意願加入家醫計畫？</h2>
+<div class="cks"><label class="ck" style="min-height: 64px; font-size: 18px; font-weight: 700"><input type="radio" name="will" checked>是，有意願</label><label class="ck" style="min-height: 64px; font-size: 18px; font-weight: 700"><input type="radio" name="will">否，暫無意願</label></div>
+<div class="fl"><span>期待從第三方獲得哪些協助？（可複選）</span><div class="cks"><label class="ck"><input type="checkbox">24 小時緊急醫療諮詢專線</label><label class="ck"><input type="checkbox">寄發會員通知單</label><label class="ck"><input type="checkbox">Callout 服務（提醒）</label><label class="ck"><input type="checkbox">全程專案輔導與協助</label><label class="ck"><input type="checkbox">診所會員管理系統</label><label class="ck"><input type="checkbox">診所會員健康管理 APP</label><label class="ck"><input type="checkbox">提供服務報價</label></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #b4b4b4; padding-top: 16px"><button type="button" class="bk" onClick="{{ back }}">← 上一步</button><button type="button" class="nx" onClick="{{ next }}">下一步 →</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span class="m" style="font-size: 13px">Q 04 / 04</span>
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 class="sf" style="margin: 0; font-size: 40px; line-height: 1.3; font-weight: 900">最後，請留下您的聯繫方式</h2><p style="margin: 0; font-size: 16px">我們會依您的專業需求，提供最合適的服務方案。<span class="m" style="font-size: 12px">＊ 為必填</span></p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px 24px">
+<label class="fl"><span>診所名稱 ＊</span><input class="in" type="text" required></label>
+<label class="fl"><span>聯絡人 ＊</span><input class="in" type="text" placeholder="姓名" required></label>
+<label class="fl"><span>職稱 ＊</span><select class="in" required><option>請選擇職稱</option><option>醫師</option><option>藥師</option><option>護士</option><option>其他</option></select></label>
+<label class="fl"><span>連絡電話 ＊</span><input class="in" type="tel" required></label>
+<label class="fl"><span>行動電話</span><input class="in" type="tel"></label>
+<label class="fl"><span>電子郵件 ＊</span><input class="in" type="email" required></label>
+<div class="fl" style="grid-column: 1 / 4"><span>診所科別</span><div class="cks"><label class="ck"><input type="checkbox">家醫科</label><label class="ck"><input type="checkbox">內科</label><label class="ck"><input type="checkbox">外科</label><label class="ck"><input type="checkbox">兒科</label><label class="ck"><input type="checkbox">婦產科</label><label class="ck"><input type="checkbox">其他</label></div></div>
+<label class="fl"><span>診療地址 ＊</span><select class="in"><option>選擇縣市</option></select></label>
+<label class="fl"><span>&nbsp;</span><select class="in" aria-label="行政區"><option>選擇行政區</option></select></label>
+<label class="fl"><span>&nbsp;</span><input class="in" type="text" placeholder="詳細地址" aria-label="詳細地址"></label>
+<div class="fl" style="grid-column: 1 / 4"><span>方便聯絡時間</span><div class="cks"><label class="ck"><input type="checkbox">上午</label><label class="ck"><input type="checkbox">午休</label><label class="ck"><input type="checkbox">下午</label><label class="ck"><input type="checkbox">晚上</label></div></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #b4b4b4; padding-top: 16px"><button type="button" class="bk" onClick="{{ back }}">← 上一步</button><span style="display: flex; align-items: center; gap: 20px"><span style="font-size: 14px">提交後專人於 3 個工作天內聯繫</span><button type="button" class="nx" onClick="{{ next }}">正式提交加盟評估 →</button></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<span class="m" style="font-size: 13px">SUBMITTED — 已送出</span>
+<h2 class="sf" style="margin: 0; font-size: 64px; line-height: 1.2; font-weight: 900">表單<span style="background: #ffdc8c">提交成功</span>。</h2>
+<p style="margin: 0; max-width: 34em; font-size: 18px; line-height: 1.9">感謝您撥冗填寫問卷。我們的專業團隊將在 1–2 個工作天內與您聯繫，討論後續合作事宜。</p>
+<div style="display: flex; align-items: center; gap: 24px"><a href="tel:0287585858" class="btn b-org">有疑問請來電 (02) 87585858</a><button type="button" class="bk" onClick="{{ reset }}">重新填寫問卷</button></div>
+</div>
+</sc-if>
+
+</div>
+</section>
+<dc-import name="V4Footer" sheet="06 / 14 — 家醫計畫" hint-size="1440px,200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage": {"editor": "enum", "options": ["01 是否加入", "02 現況（已加入）", "02 原因（未加入）", "03 加盟意願", "04 聯絡方式", "完成"], "default": "01 是否加入"}, "$preview": {"width": 1440, "height": 3600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: null, joined: null };
+  }
+  renderVals() {
+    const pre = { '01 是否加入': [0, 'yes'], '02 現況（已加入）': [1, 'yes'], '02 原因（未加入）': [1, 'no'], '03 加盟意願': [2, 'yes'], '04 聯絡方式': [3, 'yes'], '完成': [4, 'yes'] };
+    const p = pre[this.props.stage] ?? pre['01 是否加入'];
+    const step = this.state.step ?? p[0];
+    const joined = this.state.joined ?? p[1];
+    const go = (s, j) => this.setState({ step: s, joined: j ?? joined });
+    const labels = ['是否加入醫療群', joined === 'no' ? '尚未加入的原因' : '醫療群現況', '加盟意願', '聯絡方式'];
+    return {
+      rail: labels.map((t, i) => ({
+        no: 'STEP 0' + (i + 1), t: t,
+        sq: i < step ? '#1e40af' : i === step ? '#ffdc8c' : 'transparent',
+        bg: i === step ? '#ffdc8c' : 'transparent'
+      })),
+      s0: step === 0, s1yes: step === 1 && joined !== 'no', s1no: step === 1 && joined === 'no',
+      s2: step === 2, s3: step === 3, s4: step >= 4,
+      pickYes: () => go(1, 'yes'), pickNo: () => go(1, 'no'),
+      next: () => go(step + 1), back: () => go(Math.max(0, step - 1)), reset: () => go(0, 'yes')
+    };
+  }
+}
+</script>
+</body>
+</html>

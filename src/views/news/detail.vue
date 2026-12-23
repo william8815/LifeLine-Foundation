@@ -1,11 +1,15 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { ref, computed, onMounted } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import Icon from '@/components/base/Icon.vue'
 import { formatFBNews } from '@/utils/formatFBNews'
+import { postTitle, postCover, postKind, dotDate, FB_PAGE_URL } from '@/utils/news/postView'
+import V4Guides from '@/components/v4/V4Guides.vue'
+import V4CrossRow from '@/components/v4/V4CrossRow.vue'
+import V4Slot from '@/components/v4/V4Slot.vue'
 
 const { t } = useI18n()
+const K = 'news.v4.'
 
 const route = useRoute()
 const router = useRouter()
@@ -14,8 +18,10 @@ const router = useRouter()
 const newsItem = ref({})
 const isLoadingNews = ref(false)
 const newsError = ref(null)
+const fetched = ref(false)
 onMounted(async()=> {
   await initPostItem()
+  fetched.value = true
 })
 async function initPostItem() {
   isLoadingNews.value = true
@@ -93,182 +99,180 @@ const handleShare = async () => {
 onMounted(() => {
   window.scrollTo(0, 0)
 })
+
+// ── v4 版面 ──────────────────────────────
+// 狀態：抓到貼文 → ok；抓取失敗或貼文被 formatFBNews 濾掉 → error；其餘（含預渲染）→ loading
+const status = computed(() => {
+  if (newsItem.value.id) return 'ok'
+  if (newsError.value || fetched.value) return 'error'
+  return 'loading'
+})
+const title = computed(() => postTitle(newsItem.value))
+const cover = computed(() => postCover(newsItem.value))
+const date = computed(() => dotDate(newsItem.value.created_time))
+const mediaText = computed(() => {
+  const kind = postKind(newsItem.value)
+  const photos = (newsItem.value.media || []).filter((m) => m.type === 'photo').length
+  if (kind === 'video') return t(K + 'media_video')
+  if (kind === 'photo') return `${t(K + 'media_photo')} · ${photos || 1} ${t(K + 'unit_photo')}`
+  return t(K + 'media_text')
+})
+// 相簿：附件超過一個、或含影片時才顯示。
+// 上方已用封面照（Facebook 的 full_picture 就是第一張照片，網址和附件不同無法比對），相簿跳過第一張照片
+const gallery = computed(() => {
+  const media = newsItem.value.media || []
+  if (media.length < 2 && !media.some((m) => m.type === 'video')) return []
+  const firstPhoto = cover.value ? media.findIndex((m) => m.type === 'photo') : -1
+  return media.filter((m, i) => i !== firstPhoto).map((m) => ({
+    img: m.src || m.thumbnail || '',
+    href: m.type === 'video' ? m.source || m.url : m.src || m.url,
+    video: m.type === 'video',
+    label: m.type === 'video' ? 'VIDEO' : 'PHOTO',
+  }))
+})
+const copied = ref(false)
+const copyLink = async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href)
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
+  } catch (error) {
+    console.error('複製失敗:', error)
+  }
+}
 </script>
 
 <template>
-  <div class="bg-white min-h-screen pb-16">
-    <!-- Skeleton Loading State -->
-    <div v-if="isLoadingNews">
-      <!-- Header Skeleton -->
-      <div class="relative h-[30vh] min-h-[300px] overflow-hidden bg-gray-200 animate-pulse">
-        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
-      </div>
-      
-      <!-- Content Skeleton -->
-      <main class="container mx-auto px-4 md:px-6 pt-12">
-        <div class="flex items-center justify-between space-x-6 mb-8">
-          <div class="h-6 bg-gray-200 rounded w-48 animate-pulse"></div>
-          <div class="h-10 bg-gray-200 rounded-xl w-32 animate-pulse"></div>
-        </div>
-        
-        <div class="space-y-6">
-          <div class="h-4 bg-gray-200 rounded w-full animate-pulse"></div>
-          <div class="h-4 bg-gray-200 rounded w-full animate-pulse"></div>
-          <div class="h-4 bg-gray-200 rounded w-3/4 animate-pulse"></div>
-          <div class="h-4 bg-gray-200 rounded w-full animate-pulse"></div>
-          <div class="h-4 bg-gray-200 rounded w-5/6 animate-pulse"></div>
-        </div>
-        
-        <div class="flex gap-4 mt-8">
-          <div class="h-8 bg-gray-200 rounded-full w-24 animate-pulse"></div>
-          <div class="h-8 bg-gray-200 rounded-full w-20 animate-pulse"></div>
-        </div>
-      </main>
+  <div class="v4-page">
+    <V4Guides animate />
+
+    <!-- 返回列 -->
+    <div class="relative z-[1] grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+      <RouterLink to="/news" class="v4-paper col-[2/3] flex min-h-14 items-center gap-2 self-start text-[15px] font-bold underline underline-offset-[5px] lg:px-6">← {{ t(K + 'back') }}</RouterLink>
+      <p class="v4-mono v4-paper col-[2/3] m-0 hidden min-h-14 items-center text-[13px] md:flex lg:col-[3/4] lg:row-start-1 lg:px-6">
+        <RouterLink to="/" class="underline underline-offset-4">{{ t(K + 'home') }}</RouterLink>&nbsp;/&nbsp;<RouterLink to="/news" class="underline underline-offset-4">{{ t(K + 'section') }}</RouterLink><template v-if="status === 'ok'">&nbsp;/&nbsp;{{ date }}</template>
+      </p>
     </div>
 
-    <!-- Actual Content -->
-    <template v-else>
-      <!-- Article Header Area -->
-      <div class="relative h-[30vh] min-h-[300px] overflow-hidden bg-gray-900">
-        <img :src="newsItem.full_picture" class="w-full h-full object-cover animate-slow-zoom" :class="newsItem.imageLoaded ? 'opacity-70' : 'opacity-0'" :alt="newsItem.message" loading="lazy" @load="newsItem.imageLoaded = true">
-        
-        <!-- Sticky Back Button -->
-        <button 
-          @click="goBack" 
-          class="absolute top-8 left-4 md:left-8 z-50 w-12 h-12 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-all duration-300 group shadow-lg border border-white/30"
-        >
-          <Icon name="arrowForward" class="w-6 h-6 rotate-180"></Icon>
-        </button>
+    <!-- 正文 -->
+    <article v-if="status === 'ok'">
+      <header v-reveal class="v4-sec">
+        <V4CrossRow />
+        <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+          <dl class="v4-paper col-[2/3] m-0 grid grid-cols-2 gap-3.5 pt-8 text-sm md:grid-cols-3 lg:grid-cols-1 lg:self-start lg:px-6 lg:pt-10">
+            <div><dt class="v4-mono text-[11px]">DATE {{ t(K + 'meta_date') }}</dt><dd class="v4-mono m-0 mt-0.5 text-[15px]">{{ date }}</dd></div>
+            <div><dt class="v4-mono text-[11px]">MEDIA {{ t(K + 'meta_media') }}</dt><dd class="m-0 mt-0.5">{{ mediaText }}</dd></div>
+            <div v-if="newsItem.tags.length" class="col-span-2 md:col-span-1"><dt class="v4-mono text-[11px]">TAG</dt><dd class="m-0 mt-0.5 [overflow-wrap:anywhere]">{{ newsItem.tags.map((x) => '#' + x).join(' ') }}</dd></div>
+          </dl>
+          <div class="v4-paper col-[2/3] flex flex-col gap-5 pb-9 pt-6 lg:col-[3/4] lg:px-6 lg:pt-10">
+            <span class="v4-mono text-xs md:text-[13px]">07 / {{ t(K + 'section') }} — FACEBOOK POST</span>
+            <h1 class="m-0 max-w-[16em] font-serif text-[30px] font-black leading-[1.3] [overflow-wrap:anywhere] md:text-[48px] lg:text-[64px]">{{ title }}</h1>
+          </div>
+        </div>
+      </header>
+
+      <div v-reveal class="v4-sec">
+        <V4CrossRow />
+        <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+          <div data-testid="news-share" class="col-[2/3] flex flex-col bg-paper pt-8 md:flex-row md:flex-wrap md:items-end lg:flex-col lg:items-stretch lg:self-start lg:px-6" role="group" :aria-label="t(K + 'share')">
+            <span class="v4-mono mb-2.5 text-[11px] md:mb-0 md:mr-4 md:self-center lg:mb-2.5 lg:mr-0 lg:self-start">SHARE {{ t(K + 'share') }}</span>
+            <button type="button" class="news-sh" @click="handleShare">{{ t(K + 'share_this') }} <span aria-hidden="true">↗</span></button>
+            <button type="button" class="news-sh" @click="copyLink">{{ copied ? t(K + 'copied') : t(K + 'copy_link') }} <span aria-hidden="true">⧉</span></button>
+            <a :href="newsItem.permalink_url" target="_blank" rel="noopener" class="news-sh no-underline">{{ t(K + 'view_fb') }} <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure v-if="cover" class="col-[2/3] m-0 bg-paper pt-8 lg:col-[3/4] lg:px-6">
+            <img data-testid="news-hero-img" :src="cover" :alt="title" class="block max-h-[620px] w-full border border-foundation-gray bg-paper object-contain" />
+            <figcaption class="v4-mono mt-2.5 text-xs">FIG.01 — {{ title }}</figcaption>
+          </figure>
+        </div>
       </div>
 
-      <!-- Article Content Area -->
-      <main class="container mx-auto px-4 md:px-6 pt-12">
-        <div class="flex items-center justify-between space-x-6 text-gray-500 font-bold mb-8">
-          <span class="italic text-gray-400">{{ t('publish_date') }} : {{ newsItem.created_time }}</span>
-          <div class="flex gap-4">
-            <button @click="handleShare" class="px-6 py-3 bg-foundation-blue text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 font-black flex items-center">
-              <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
-              {{ t('share') }}
-            </button>
-            <a :href="newsItem.permalink_url" target="_blank" class="px-6 py-3 bg-foundation-blue text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 font-black flex items-center">
-              前往 FB 查看
-          </a>
-          </div>
+      <div class="relative z-[1] grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_58.3333%_18.3333%_5%]">
+        <div class="col-[2/3] flex flex-col gap-5 bg-paper pb-10 pt-10 text-base leading-[2] md:text-lg lg:col-[3/4] lg:px-6 lg:pb-14">
+          <div class="news-body [overflow-wrap:anywhere]" v-html="newsItem.formattedMessage" />
+          <p v-if="newsItem.tags.length" class="v4-mono m-0 text-sm">{{ newsItem.tags.map((x) => '#' + x).join(' ') }}</p>
         </div>
-        <article class="prose prose-xl max-w-none">
-          <div class="space-y-10 text-gray-600 leading-[1.8] font-medium text-lg md:text-xl">
-             <span v-html="newsItem.formattedMessage"></span>
-          </div>
-        </article>
-        <!-- 標籤 -->
-        <div v-if="newsItem?.tags?.length" class="my-4 py-4">
-          <div class="flex items-center gap-4 flex-wrap font-bold">
-            <span v-for="tag in newsItem.tags" :key="tag" class="text-sm bg-white text-foundation-blue border border-foundation-blue py-2 px-4 rounded-full"># {{ tag }}</span>
-          </div>
+        <aside class="col-[2/3] flex flex-col gap-3 border-t border-foundation-gray bg-paper pb-10 pt-6 lg:col-[4/5] lg:border-l lg:border-t-0 lg:px-6 lg:pt-10">
+          <span class="v4-mono text-[11px]">NOTE {{ t(K + 'note') }}</span>
+          <p class="m-0 text-sm leading-[1.85]">{{ t(K + 'note_text') }}</p>
+        </aside>
+      </div>
+
+      <section v-reveal v-if="gallery.length" class="v4-sec" :aria-label="t(K + 'gallery')">
+        <V4CrossRow />
+        <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+          <p class="v4-mono v4-paper col-[2/3] m-0 pt-8 text-[13px] lg:px-6">GALLERY {{ t(K + 'gallery') }}</p>
+          <ul class="col-[2/3] m-0 grid list-none grid-cols-2 gap-4 bg-paper p-0 pb-12 pt-6 md:grid-cols-3 md:gap-6 lg:col-[3/4] lg:px-6 lg:pt-8">
+            <li v-for="(m, i) in gallery" :key="i" class="flex flex-col gap-2">
+              <a :href="m.href" target="_blank" rel="noopener" class="relative block">
+                <img v-if="m.img" :src="m.img" :alt="m.label" loading="lazy" class="block aspect-[4/3] w-full border border-foundation-gray object-cover" />
+                <V4Slot v-else :label="m.label" />
+                <span v-if="m.video" class="absolute bottom-0 left-0 bg-foundation-blue px-3 py-1.5 text-sm font-bold text-white">▶ {{ t(K + 'video_label') }}</span>
+              </a>
+              <span class="v4-mono text-xs">FIG.{{ String(i + 2).padStart(2, '0') }}</span>
+            </li>
+          </ul>
         </div>
-        <!-- 媒體列表 -->
-        <div class="mt-8 mb-4">
-          <h3 class="text-2xl font-black mb-2 md:col-span-2 text-foundation-blue">{{ t('media_list') }}</h3>
+      </section>
+    </article>
 
-          <div class="flex gap-4 items-center overflow-x-auto overflow-y-hidden">
-            <!-- 照片 -->
-            <div 
-              v-for="(media, idx) in newsItem.media" 
-              :key="`photo-${idx}`" 
-              class="rounded-xl overflow-hidden aspect-square relative bg-gray-100 h-[200px] aspect-[4/3]"
-            >
-              <a 
-                v-if="media.type === 'photo'"
-                :href="media.src || media.url" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="block w-full h-full relative group"
-                >
-                <!-- Skeleton UI -->
-                <div 
-                  v-if="!media.loaded" 
-                  class="absolute inset-0 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 animate-pulse"
-                >
-                  <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
-                </div>
-                
-                <img 
-                  :src="media.src" 
-                  class="w-full h-full object-cover transition-opacity duration-500" 
-                  :class="media.loaded ? 'opacity-100' : 'opacity-0'" 
-                  :alt="newsItem.message" 
-                  @load="media.loaded = true" 
-                  loading="lazy"
-                >
-              </a>
+    <!-- 載入中（預渲染也落在這裡） -->
+    <section v-reveal v-else-if="status === 'loading'" class="v4-sec" aria-busy="true">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">LOADING…</p>
+        <div class="col-[2/3] flex flex-col gap-[18px] bg-paper pb-16 pt-6 lg:col-[3/4] lg:px-6 lg:pt-10">
+          <h1 class="m-0 font-serif text-[30px] font-black leading-[1.3] md:text-[48px]">{{ t(K + 'detail_loading_title') }}</h1>
+          <span class="v4-mono text-[13px]">{{ t(K + 'detail_loading') }}</span>
+          <div class="h-14 w-[70%] border border-foundation-gray" />
+          <div class="h-[240px] border border-foundation-gray md:h-[400px]" />
+          <div class="h-[18px] border border-foundation-gray" />
+          <div class="h-[18px] w-[85%] border border-foundation-gray" />
+        </div>
+      </div>
+    </section>
 
-              <a 
-                v-if="media.type === 'video'"
-                :href="media.source || media.url" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="block w-full h-full relative group"
-              >
-                <!-- 影片縮圖 -->
-                <img 
-                  :src="media.thumbnail" 
-                  class="w-full h-full object-cover" 
-                  :alt="newsItem.url"
-                  loading="lazy"
-                >
-                
-                <!-- 播放按鈕 -->
-                <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition-colors">
-                  <div class="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <svg class="w-10 h-10 text-foundation-blue ml-1" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
-                    </svg>
-                  </div>
-                </div>
-              </a>
+    <!-- 載入失敗 -->
+    <section v-else v-reveal class="v4-sec" data-testid="news-error">
+      <V4CrossRow />
+      <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%]">
+        <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-[13px] lg:px-6">ERROR</p>
+        <div class="col-[2/3] bg-paper pb-20 pt-6 lg:col-[3/4] lg:px-6 lg:pb-24 lg:pt-10">
+          <div class="flex flex-col items-start gap-5 border border-foundation-blue p-6 md:p-10">
+            <h1 class="m-0 font-serif text-[30px] font-black leading-[1.35] md:text-[48px]">{{ t(K + 'detail_error_title_a') }}<span class="bg-foundation-beige">{{ t(K + 'detail_error_title_hl') }}</span>。</h1>
+            <p class="m-0 max-w-[40em] text-base leading-[1.9] md:text-[17px]">{{ t(K + 'detail_error_text') }}</p>
+            <div class="flex flex-wrap items-center gap-6">
+              <RouterLink to="/news" class="inline-flex h-14 items-center bg-foundation-blue px-7 text-[17px] font-bold text-white no-underline hover:bg-[#1a3895]">{{ t(K + 'back') }}</RouterLink>
+              <a :href="FB_PAGE_URL" target="_blank" rel="noopener" class="v4-link">{{ t(K + 'go_fb') }} <span aria-hidden="true">↗</span></a>
             </div>
-
-            <!-- 影片 -->
-            <!-- <div 
-              v-for="(media, idx) in newsItem.media.filter(m => m.type === 'video')" 
-              :key="`video-${idx}`" 
-              class="rounded-xl overflow-hidden shadow-2xl hover:scale-[1.02] transition-transform duration-700 aspect-video relative bg-gray-900 max-h-[200px] "
-            >
-              <a 
-                :href="media.source || media.url" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="block w-full h-full relative group"
-              >
-                <img 
-                  :src="media.thumbnail" 
-                  class="w-full h-full object-cover" 
-                  :alt="newsItem.url"
-                  loading="lazy"
-                >
-                
-                <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition-colors">
-                  <div class="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <svg class="w-10 h-10 text-foundation-blue ml-1" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
-                    </svg>
-                  </div>
-                </div>
-              </a>
-            </div> -->
           </div>
         </div>
-      </main>
-    </template>
+      </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
-@keyframes slow-zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.15); }
+.news-sh {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #1e40af;
+  margin-top: -1px;
+  background: #faf9f6;
+  color: #1e40af;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.animate-slow-zoom {
-  animation: slow-zoom 10s linear infinite alternate;
+@media (min-width: 768px) and (max-width: 1023px) {
+  .news-sh { margin-top: 0; margin-left: -1px; }
 }
+.news-sh:hover { background: #ffdc8c; }
+.news-body :deep(a) { color: #1e40af; text-decoration: underline; text-underline-offset: 4px; }
+.news-body :deep(a:hover) { background: #ffdc8c; }
 </style>

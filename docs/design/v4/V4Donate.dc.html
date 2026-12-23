@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v4 愛心捐款</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+.pg{position:relative;width:1440px;margin:0 auto;background:#FAF9F6;color:#1e40af;font-family:'Noto Sans TC',system-ui,sans-serif}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#b4b4b4;pointer-events:none;z-index:0}
+.bd{position:relative;border-top:1px solid #b4b4b4;z-index:1}
+.xh{position:absolute;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;z-index:4;pointer-events:none}
+.xh::before{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:#1e40af}
+.xh::after{content:"";position:absolute;left:7px;top:0;width:1px;height:15px;background:#1e40af}
+.m{font-family:'JetBrains Mono','Noto Sans TC',monospace;letter-spacing:.04em}
+.sf{font-family:'Noto Serif TC',serif}
+.pp{background:#FAF9F6}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #f06e00;outline-offset:3px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;height:96px;padding:0 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-left:1px solid #b4b4b4}
+.tab:hover b{background:#ffdc8c}
+.kv{display:grid;grid-template-columns:140px 1fr;border-top:1px solid #b4b4b4}
+.kv>*{padding:18px 0;border-bottom:1px solid #b4b4b4}
+.copy{all:unset;cursor:pointer;margin-left:16px;font-size:13px;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.st{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid #b4b4b4}
+.st li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-bottom:1px solid #b4b4b4;font-size:16px;line-height:1.85}
+.st li::before{content:"0" counter(s);font-family:'JetBrains Mono',monospace;font-size:13px;padding-top:3px}
+</style>
+</helmet>
+<div class="pg">
+<div class="gl" style="left: 72px"></div><div class="gl" style="left: 264px"></div><div class="gl" style="left: 600px"></div><div class="gl" style="left: 744px"></div><div class="gl" style="left: 1104px"></div><div class="gl" style="left: 1368px"></div>
+<dc-import name="V4Header" active="donate" hint-size="1440px,88px"></dc-import>
+
+<!-- 標題 -->
+<section class="bd" style="border-top: 0; display: grid; grid-template-columns: 72px 192px 832px 344px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 48px 24px; display: flex; flex-direction: column; gap: 12px"><span class="m" style="font-size: 13px">12 / 愛心捐款</span><span style="font-size: 15px; line-height: 1.8">善款入帳後，皆依法開立正式收據。</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 40px 24px 48px; display: flex; flex-direction: column; gap: 24px">
+<h1 class="sf" style="margin: 0; font-size: 80px; line-height: 1.2; font-weight: 900">守護弱勢長者，<br>您也可以<span style="display: inline-block; line-height: 1; background: #ffdc8c; padding: 0 .04em">盡一份力</span>。</h1>
+<p style="margin: 0; max-width: 34em; font-size: 18px; line-height: 1.9">您的每一份支持，都會轉化為第一線的守護服務。選一種方便的方式，下方只會顯示那一種的步驟。</p>
+</div>
+<div style="grid-column: 4 / 5; padding: 48px 32px 48px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; position: relative">
+<svg aria-hidden="true" width="2" height="160" style="position: absolute; left: 24px; top: 48px"><line x1="1" y1="0" x2="1" y2="160" stroke="#60a5fa" stroke-width="2"></line></svg>
+<span aria-hidden="true" style="position: absolute; left: 21px; top: 204px; width: 8px; height: 8px; background: #60a5fa"></span>
+<p class="sf pp" style="margin: 0; padding-left: 24px; font-size: 22px; line-height: 1.7; font-weight: 700">「愛心無界，<br>長者有依。」</p>
+<p class="m pp" style="margin: 0; padding-left: 24px; font-size: 12px">捐款問題請洽 (02) 87585858</p>
+</div>
+</section>
+
+<!-- 方式切換 -->
+<nav class="bd pp" aria-label="捐款方式" style="display: flex; padding-left: 263px; border-bottom: 1px solid #b4b4b4">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button type="button" class="tab" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="background: {{ t.bg }}; color: {{ t.fg }}"><span class="m" style="font-size: 12px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; background: {{ t.sq }}"></span>{{ t.no }}</span><b class="sf" style="font-size: 24px; font-weight: 900; align-self: flex-start">{{ t.label }}</b></button>
+</sc-for>
+<span style="width: 72px; border-left: 1px solid #b4b4b4"></span>
+</nav>
+
+<!-- 內容 -->
+<section class="bd" style="border-top: 0; display: grid; grid-template-columns: 72px 192px 480px 624px 72px">
+<div style="grid-column: 2 / 3; padding: 40px 24px"><span class="m" style="font-size: 13px">{{ code }}</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 40px 24px 56px">
+<span class="m" style="display: block; font-size: 12px; padding-bottom: 12px">表 {{ code }}　資料</span>
+<div class="kv">
+<sc-for list="{{ kv }}" as="r" hint-placeholder-count="3">
+<span class="m" style="font-size: 12px; padding-top: 22px">{{ r.k }}</span><span><b class="sf" style="font-size: 24px">{{ r.v }}</b><sc-if value="{{ r.copy }}" hint-placeholder-val="{{ false }}"><button type="button" class="copy">複製</button></sc-if></span>
+</sc-for>
+</div>
+</div>
+<div class="pp" style="grid-column: 4 / 5; padding: 40px 24px 56px; border-left: 1px solid #b4b4b4">
+<span class="m" style="display: block; font-size: 12px; padding-bottom: 12px">步驟</span>
+<ol class="st">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4"><li>{{ st.t }}</li></sc-for>
+</ol>
+<a href="tel:0287585858" style="margin-top: 32px; display: inline-flex; align-items: center; gap: 14px; height: 64px; padding: 0 28px; background: #f06e00; color: #fff; text-decoration: none; font-size: 20px; font-weight: 700">捐款問題 (02) 87585858</a>
+</div>
+</section>
+
+<!-- 收據說明 -->
+<section class="bd" style="display: grid; grid-template-columns: 72px 192px 1104px 72px">
+<div class="xh" aria-hidden="true" style="left: 72px"></div><div class="xh" aria-hidden="true" style="left: 264px"></div><div class="xh" aria-hidden="true" style="left: 600px"></div><div class="xh" aria-hidden="true" style="left: 744px"></div><div class="xh" aria-hidden="true" style="left: 1104px"></div><div class="xh" aria-hidden="true" style="left: 1368px"></div>
+<div style="grid-column: 2 / 3; padding: 32px 24px"><span class="m" style="font-size: 13px">NOTE</span></div>
+<div class="pp" style="grid-column: 3 / 4; padding: 32px 24px 48px; display: flex; gap: 48px; font-size: 16px; line-height: 1.85">
+<p style="margin: 0; flex: 1"><b style="background: #ffdc8c">收據</b>　善款入帳後，基金會依法開立正式收據，寄至您提供的地址。</p>
+<p style="margin: 0; flex: 1"><b style="background: #ffdc8c">會員</b>　若您是本站會員，請附上會員暱稱或 email，方便我們對帳。</p>
+</div>
+</section>
+<dc-import name="V4Footer" sheet="12 / 14 — 愛心捐款" hint-size="1440px,200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { m: 0 };
+  }
+  renderVals() {
+    const M = [
+      { label: '郵政劃撥', kv: [['劃撥帳號', '[劃撥帳號]', true], ['戶名', '財團法人生命連線基金會']],
+        steps: ['至全國各地郵局填寫劃撥單。', '在寄款人欄位填上您的姓名、地址、電話。', '若您是本站會員，請在通訊欄註明會員暱稱或 email。', '本基金會將開立收據，寄至您提供的地址。'] },
+      { label: 'ATM 轉帳', kv: [['行庫代碼', '[行庫代碼]'], ['匯入帳號', '[帳號]', true], ['戶名', '生命連線基金會']],
+        steps: ['完成匯款後，將交易明細表附上姓名、地址、電話。', '傳真至 (02) 7718-2828。', '若您是本站會員，請附上會員暱稱或 email。', '本基金會將開立收據，寄至您提供的地址。'] },
+      { label: '支票捐款', kv: [['抬頭', '財團法人生命連線基金會'], ['註記', '禁止背書轉讓']],
+        steps: ['以掛號寄至：110 台北市信義區忠孝東路五段 552 號 15 樓 生命連線基金會 收。', '若您是本站會員，請附上會員暱稱或 email。', '善款入帳後，本基金會將開立收據。'] },
+      { label: '現金捐款', kv: [['服務門市', '本基金會辦公室'], ['地址', '忠孝東路五段 552 號 15 樓']],
+        steps: ['親洽本基金會，將有專員為您服務。', '若您是本站會員，請告知會員暱稱或 email。', '完成捐款手續後，立即開立收據。'] }
+    ];
+    const m = this.state.m;
+    const cur = M[m];
+    return {
+      code: 'M-0' + (m + 1),
+      tabs: M.map((x, i) => ({
+        label: x.label, no: 'M-0' + (i + 1),
+        pressed: i === m ? 'true' : 'false',
+        bg: i === m ? '#1e40af' : 'transparent',
+        fg: i === m ? '#FAF9F6' : '#1e40af',
+        sq: i === m ? '#f06e00' : 'transparent',
+        pick: () => this.setState({ m: i })
+      })),
+      kv: cur.kv.map((r) => ({ k: r[0], v: r[1], copy: !!r[2] })),
+      steps: cur.steps.map((t) => ({ t: t }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,11 +1,16 @@
 <script setup>
 import { RouterView } from "vue-router";
+import { computed } from "vue";
 import { useSeoMeta, useHead } from "@unhead/vue";
+import { useI18n } from "vue-i18n";
 import Header from "./components/layout/Header.vue";
 import Footer from "./components/layout/Footer.vue";
 
-// 預設 SEO Meta 資訊
+const { locale } = useI18n();
+
+// 預設 SEO Meta 資訊；html lang 跟著語言切換
 useHead({
+  htmlAttrs: { lang: computed(() => locale.value) },
   link: [
     { rel: 'icon', href: '/favicon.ico' },
     { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
@@ -20,18 +25,16 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col font-sans text-gray-900">
+  <div class="min-h-screen flex flex-col bg-paper font-sans text-foundation-blue">
     <Header />
-    <main class="flex-grow mt-[80px]">
-      <RouterView />
+    <main class="flex-grow mt-[60px] lg:mt-[88px]">
+      <!-- 換頁淡入淡出（只動透明度；減少動態效果時 CSS 不設 transition） -->
+      <RouterView v-slot="{ Component, route }">
+        <Transition name="v4-route" mode="out-in">
+          <component :is="Component" :key="route.path" />
+        </Transition>
+      </RouterView>
     </main>
     <Footer />
   </div>
 </template>
-
-<style>
-/* html, */
-body {
-  scroll-behavior: smooth;
-}
-</style>

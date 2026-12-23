@@ -1,10 +1,11 @@
-import "animate.css";
 import "./assets/main.css";
+import "./assets/v4.css";
 
 import { ViteSSG } from "vite-ssg";
 import { routes } from "./router/routes"; // 這邊 router 只要給好的路由即可 (下方有例子)
 import App from "./App.vue";
 import i18n from "./i18n"; // 引入 i18n
+import reveal from "./directives/reveal.js";
 
 // `export const createApp` is required instead of the original `createApp(App).mount('#app')`
 export const createApp = ViteSSG(
@@ -27,5 +28,6 @@ export const createApp = ViteSSG(
     // params : { app, router, routes, isClient, initialState }
     // install plugins etc.
     app.use(i18n); // 安裝 i18n 插件
+    app.directive("reveal", reveal); // 捲動淡入
   }
 );
