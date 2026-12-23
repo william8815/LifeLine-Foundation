@@ -782,8 +782,10 @@
       "required_mark": "＊ 为必填",
       "submitted": "SUBMITTED — 已送出",
       "call_us": "有疑问请来电 (02) 87585858",
-      "video_note": "范例影片：正式的医师推荐影片待基金会提供后替换。",
-      "video_fallback": "您的浏览器不支援影片播放。"
+      "video_note": "张参雄诊所 张医师分享与生命连线合作的经验。",
+      "video_fallback": "您的浏览器不支援影片播放。",
+      "map_alt": "服务范围地图：台北市与新北市行政区，以红点标示",
+      "map_regions": "服务区域"
     }
   },
   "service_emergency": {
