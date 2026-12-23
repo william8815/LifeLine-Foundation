@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n'
 import V4Guides from '@/components/v4/V4Guides.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4AboutNav from '@/components/v4/V4AboutNav.vue'
+import photoCare from '@/assets/images/web/emergency1_4.webp'
 
 const { t, tm, rt } = useI18n()
 
@@ -72,10 +73,16 @@ const pillars = computed(() => [
           </p>
         </div>
         <div class="col-[2/3] bg-paper pb-14 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pt-10">
-          <blockquote class="m-0 border-t border-foundation-blue pt-6 font-serif text-[22px] font-bold leading-[1.7] md:text-[28px] lg:sticky lg:top-[160px]">
-            「<span class="v4-hl">{{ t(K + 'quote_hl') }}</span>{{ t(K + 'quote_rest') }}」
-            <footer class="v4-mono mt-3.5 text-xs font-normal">{{ t(K + 'quote_by') }}</footer>
-          </blockquote>
+          <div class="flex flex-col gap-8 lg:sticky lg:top-[160px]">
+            <blockquote class="m-0 border-t border-foundation-blue pt-6 font-serif text-[22px] font-bold leading-[1.7] md:text-[28px]">
+              「<span class="v4-hl">{{ t(K + 'quote_hl') }}</span>{{ t(K + 'quote_rest') }}」
+              <footer class="v4-mono mt-3.5 text-xs font-normal">{{ t(K + 'quote_by') }}</footer>
+            </blockquote>
+            <figure class="m-0">
+              <img data-testid="origin-photo" :src="photoCare" :alt="t(K + 'photo_alt')" loading="lazy" class="block aspect-[4/3] w-full border border-foundation-blue object-cover" />
+              <figcaption class="v4-mono mt-2.5 text-xs">{{ t(K + 'photo_caption') }}</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

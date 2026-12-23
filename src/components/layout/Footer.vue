@@ -40,6 +40,12 @@ const LINKS = [
   { key: 'nav.v4.contact', to: '/contact' },
   { key: 'nav.v4.links', to: '/links' },
 ]
+
+// 社群連結（沿用原站頁尾的網址）
+const SOCIAL = [
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100070009235861&locale=zh_TW' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@%E7%94%9F%E5%91%BD%E9%80%A3%E7%B7%9A%E5%9F%BA%E9%87%91%E6%9C%83-y3z' },
+]
 </script>
 
 <template>
@@ -72,7 +78,11 @@ const LINKS = [
         <nav :aria-label="t('nav.v4.footer_links')" class="flex flex-wrap gap-x-6 gap-y-1">
           <RouterLink v-for="l in LINKS" :key="l.to + l.key" :to="l.to" class="underline">{{ t(l.key) }}</RouterLink>
         </nav>
-        <span>{{ t('common.v4.copyright') }}</span>
+        <span class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          <span class="v4-mono text-xs">SOCIAL {{ t('common.v4.social') }}</span>
+          <a v-for="s in SOCIAL" :key="s.name" :href="s.href" target="_blank" rel="noopener" class="font-bold underline">{{ s.name }} ↗<span class="sr-only">{{ t('common.v4.new_tab_sr') }}</span></a>
+          <span>{{ t('common.v4.copyright') }}</span>
+        </span>
       </div>
     </div>
 
@@ -96,6 +106,10 @@ const LINKS = [
       <nav :aria-label="t('nav.v4.footer_links')" class="flex flex-wrap gap-x-5 gap-y-1 pt-4 text-sm">
         <RouterLink v-for="l in LINKS" :key="l.to + l.key" :to="l.to" class="flex min-h-[44px] items-center underline">{{ t(l.key) }}</RouterLink>
       </nav>
+      <div class="flex flex-wrap items-center gap-x-5 border-t border-foundation-gray pt-2 text-sm">
+        <span class="v4-mono text-[11px]">SOCIAL</span>
+        <a v-for="s in SOCIAL" :key="s.name" :href="s.href" target="_blank" rel="noopener" class="flex min-h-[44px] items-center font-bold underline">{{ s.name }} ↗<span class="sr-only">{{ t('common.v4.new_tab_sr') }}</span></a>
+      </div>
       <p class="m-0 pt-3 text-xs">
         {{ t('common.v4.copyright') }}<br /><span class="v4-mono">{{ sheet }}</span>
       </p>

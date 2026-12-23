@@ -6,6 +6,8 @@ import { useI18n } from 'vue-i18n'
 import V4Guides from '@/components/v4/V4Guides.vue'
 import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4AboutNav from '@/components/v4/V4AboutNav.vue'
+import photoCenter from '@/assets/images/web/emergency1_2.webp'
+import photoTeam from '@/assets/images/web/emergency1_3.webp'
 
 const { t, tm, rt } = useI18n()
 
@@ -101,6 +103,14 @@ const STAT_BORDER = ['', 'border-l border-foundation-gray pl-4 lg:pl-6', 'border
             </li>
           </ul>
           <figcaption class="v4-mono v4-paper mt-6 inline-block text-[11px] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-1.5">DIAGRAM N-0　{{ t(K + 'diagram') }}</figcaption>
+        </figure>
+        <figure class="col-[2/3] m-0 mt-10 md:col-[2/7] lg:col-[3/7] lg:row-start-2 lg:mt-12 lg:px-6">
+          <ul class="m-0 grid list-none gap-4 p-0 md:grid-cols-2 md:gap-6">
+            <li v-for="(src, i) in [photoCenter, photoTeam]" :key="i">
+              <img data-testid="org-photo" :src="src" :alt="tm(K + 'photo_alts').map((a) => rt(a))[i]" loading="lazy" class="block aspect-[3/2] w-full border border-foundation-blue object-cover" />
+            </li>
+          </ul>
+          <figcaption class="v4-mono v4-paper mt-2.5 inline-block text-xs">{{ t(K + 'photo_caption') }}</figcaption>
         </figure>
       </div>
     </section>

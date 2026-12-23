@@ -29,7 +29,8 @@ for (const route of V4_ROUTES) {
           const bad = []
           for (const el of document.querySelectorAll('main *, header *, footer *, main, header, footer')) {
             const s = getComputedStyle(el)
-            if (s.borderRadius !== '0px' || s.boxShadow !== 'none' || s.backgroundImage.includes('gradient')) {
+            // 不參與排版的元素（如 <video> 內的 <source>）計算樣式為空字串，視為無樣式
+            if ((s.borderRadius && s.borderRadius !== '0px') || (s.boxShadow && s.boxShadow !== 'none') || s.backgroundImage.includes('gradient')) {
               bad.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)} r=${s.borderRadius} sh=${s.boxShadow.slice(0, 30)}`)
             }
           }

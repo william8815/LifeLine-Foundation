@@ -1,4 +1,5 @@
 <script setup>
+import photoFamily from '@/assets/images/web/hero-banner.webp'
 import { ref, computed, nextTick } from 'vue'
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
@@ -141,6 +142,12 @@ const copyValue = async (value) => {
           <p class="v4-mono v4-paper m-0 pl-6 text-xs">{{ t(K + 'ask') }}</p>
         </div>
       </div>
+      <figure class="m-0 grid grid-cols-[28px_minmax(0,1fr)_16px] pb-12 md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_76.6667%_5%] lg:pb-16">
+        <div class="col-[2/3] lg:col-[3/4] lg:px-6">
+          <img data-testid="donate-photo" :src="photoFamily" :alt="t(K + 'photo_alt')" loading="lazy" class="block h-[220px] w-full border border-foundation-blue object-cover [object-position:58%_center] md:h-[340px] lg:h-[420px]" />
+          <figcaption class="v4-mono v4-paper mt-2.5 inline-block text-xs">{{ t(K + 'photo_caption') }}</figcaption>
+        </div>
+      </figure>
     </section>
 
     <!-- 方式分頁 -->

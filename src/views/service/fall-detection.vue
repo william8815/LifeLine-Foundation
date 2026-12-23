@@ -11,6 +11,12 @@ import V4SeeAlso from '@/components/v4/V4SeeAlso.vue'
 import V4MobileBar from '@/components/v4/V4MobileBar.vue'
 // images
 import falldetection1_1 from '@/assets/images/services/falldetection1_1.png'
+import iconFall from '@/assets/images/web/falldetection2_1.png'
+import iconFence from '@/assets/images/web/falldetection2_2.png'
+import iconGps from '@/assets/images/web/falldetection2_3.png'
+import iconService from '@/assets/images/web/falldetection2_4.png'
+
+const FEATURE_ICONS = [iconFall, iconFence, iconGps, iconService]
 
 const { t, tm, rt } = useI18n()
 
@@ -94,6 +100,7 @@ const subsidy = computed(() => ({ cols: list('t_cols'), rows: list('t_rows').map
                 i < 2 ? 'md:border-b md:border-foundation-blue' : '',
               ]"
             >
+              <img data-testid="feature-icon" :src="FEATURE_ICONS[i]" alt="" aria-hidden="true" loading="lazy" class="mb-1 block h-16 w-16 object-contain md:h-20 md:w-20" />
               <span class="v4-mono text-xs">{{ f.code }}</span>
               <b class="font-serif text-[24px] md:text-[30px]">{{ f.title }}</b>
               <span class="max-w-[22em] text-base leading-[1.85]">{{ f.desc }}</span>
