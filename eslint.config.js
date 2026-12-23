@@ -75,6 +75,7 @@ export default [
         getComputedStyle: "readonly",
         HTMLAnchorElement: "readonly",
         URL: "readonly",
+        MutationObserver: "readonly",
       },
     },
   },

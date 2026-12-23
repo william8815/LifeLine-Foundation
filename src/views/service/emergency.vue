@@ -62,9 +62,10 @@ const faq = computed(() => list('faq'))
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <V4ServiceHero
+      animate
       code="S-01"
       :tag="'EMERGENCY · ' + t(K + 'tag')"
       :crumb="t('nav.service_emergency')"
@@ -82,7 +83,7 @@ const faq = computed(() => list('faq'))
     <!-- A 認識系統 -->
     <section id="a" class="v4-anchor relative z-[1] v4-grid">
       <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs md:col-[2/7] md:px-0 md:text-[13px] lg:col-[2/3] lg:px-6 lg:pt-12">A / {{ t(K + 'idx_a') }}</p>
-      <div class="v4-paper col-[2/3] flex flex-col gap-6 pb-14 pt-4 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-16 lg:pt-12">
+      <div v-reveal class="v4-paper col-[2/3] flex flex-col gap-6 pb-14 pt-4 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-16 lg:pt-12">
         <p class="m-0 max-w-[18em] font-serif text-[30px] font-black leading-[1.45] md:text-[40px] lg:text-[48px]">
           {{ t(K + 'a_title_a') }}<span class="v4-hl">{{ t(K + 'a_title_hl') }}</span>{{ t(K + 'a_title_b') }}
         </p>
@@ -94,11 +95,11 @@ const faq = computed(() => list('faq'))
     <section id="b" class="v4-anchor v4-sec" :aria-labelledby="'b-t'">
       <V4CrossRow />
       <div class="v4-grid pb-12 pt-10 lg:min-h-[420px] lg:pb-0 lg:pt-0">
-        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 self-start md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-11">
+        <div v-reveal class="v4-paper col-[2/3] flex flex-col gap-3.5 self-start md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-11">
           <span class="v4-mono text-xs md:text-[13px]">B / {{ t(K + 'idx_b') }}</span>
           <h2 id="b-t" class="m-0 font-serif text-[28px] font-black leading-[1.35] md:text-[30px]">{{ t(K + 'b_title_1') }}<br class="hidden lg:block" />{{ t(K + 'b_title_2') }}</h2>
         </div>
-        <V4Steps class="col-[2/3] mt-8 md:col-[2/7] lg:col-[3/8] lg:mt-0 lg:pr-12" :steps="steps" />
+        <V4Steps reveal class="col-[2/3] mt-8 md:col-[2/7] lg:col-[3/8] lg:mt-0 lg:pr-12" :steps="steps" />
       </div>
     </section>
 
@@ -112,13 +113,13 @@ const faq = computed(() => list('faq'))
             {{ t(K + 'c_title_1') }}<br class="hidden lg:block" />{{ t(K + 'c_title_2') }}<br class="hidden lg:block" />{{ t(K + 'c_title_3') }}
           </h2>
         </div>
-        <div class="col-[2/3] flex flex-col gap-3 bg-paper pt-8 lg:col-[3/4] lg:px-6 lg:py-12">
+        <div v-reveal class="col-[2/3] flex flex-col gap-3 bg-paper pt-8 lg:col-[3/4] lg:px-6 lg:py-12">
           <img :src="emergency2_2" :alt="t(K + 'phone_alt')" class="block h-[220px] w-full bg-white object-contain md:h-[300px]" />
           <div class="v4-dim v4-mono"><span>{{ t(K + 'phone_dim') }}</span></div>
           <p class="m-0 mt-2 text-[15px] leading-[1.85]">{{ t(K + 'phone_desc') }}</p>
         </div>
         <div class="col-[2/3] bg-paper pb-12 pt-10 lg:col-[4/5] lg:border-l lg:border-foundation-gray lg:px-6 lg:pb-14 lg:pt-12">
-          <figure class="m-0 mb-9">
+          <figure v-reveal="{ delay: 120 }" class="m-0 mb-9">
             <ul class="m-0 grid list-none grid-cols-3 gap-px border border-foundation-blue bg-foundation-blue p-0">
               <li v-for="w in wear" :key="w.name" class="flex flex-col bg-white">
                 <img data-testid="wear-img" :src="w.src" :alt="w.name" loading="lazy" class="block aspect-square w-full object-contain p-3" />
@@ -127,7 +128,7 @@ const faq = computed(() => list('faq'))
             </ul>
             <figcaption class="v4-mono mt-2.5 text-xs">{{ t(K + 'wear_caption') }}</figcaption>
           </figure>
-          <div class="overflow-x-auto">
+          <div v-reveal="{ delay: 200 }" class="overflow-x-auto">
             <table class="v4-spec">
               <caption class="v4-mono pb-3 text-left text-[13px]">表 C-1　{{ t(K + 't1_caption') }}</caption>
               <thead><tr><th v-for="c in t1.cols" :key="c" scope="col">{{ c }}</th></tr></thead>
@@ -140,7 +141,7 @@ const faq = computed(() => list('faq'))
               </tbody>
             </table>
           </div>
-          <div class="mt-9 overflow-x-auto">
+          <div v-reveal class="mt-9 overflow-x-auto">
             <table class="v4-spec">
               <caption class="v4-mono pb-3 text-left text-[13px]">表 C-2　{{ t(K + 't2_caption') }}</caption>
               <thead><tr><th v-for="c in t2.cols" :key="c" scope="col">{{ c }}</th></tr></thead>
@@ -162,13 +163,13 @@ const faq = computed(() => list('faq'))
       <div class="v4-grid">
         <p class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs md:col-[2/7] md:text-[13px] lg:col-[2/3] lg:px-6 lg:pt-12">D / {{ t(K + 'idx_d') }}</p>
         <div class="col-[2/3] grid items-start gap-8 bg-paper pb-14 pt-4 md:col-[2/7] lg:col-[3/7] lg:grid-cols-2 lg:gap-12 lg:px-6 lg:pb-16 lg:pt-12">
-          <div class="flex flex-col gap-5">
+          <div v-reveal class="flex flex-col gap-5">
             <h2 id="d-t" class="m-0 font-serif text-[28px] font-black leading-[1.4] md:text-[36px] lg:text-[clamp(32px,3.05vw,44px)]">
               {{ t(K + 'd_title_a') }}<br /><span class="v4-hl">{{ t(K + 'd_title_hl') }}</span>
             </h2>
             <p class="m-0 text-base leading-[1.9] md:text-[17px]">{{ t(K + 'd_desc') }}</p>
           </div>
-          <div class="flex flex-col border border-foundation-blue">
+          <div v-reveal="{ delay: 150 }" class="flex flex-col border border-foundation-blue">
             <div class="flex items-baseline gap-4 border-b border-foundation-blue px-5 py-5 md:px-6">
               <span class="v4-mono text-xs">NOTE</span><b class="text-base md:text-[17px]">{{ t(K + 'd_note') }}</b>
             </div>
@@ -189,7 +190,7 @@ const faq = computed(() => list('faq'))
       <V4CrossRow />
       <div class="v4-grid">
         <h2 id="e-t" class="v4-mono v4-paper col-[2/3] m-0 pt-10 text-xs font-normal md:col-[2/7] md:text-[13px] lg:col-[2/3] lg:px-6 lg:pt-12">E / {{ t(K + 'idx_e') }}</h2>
-        <V4Faq prefix="E" :items="faq" class="v4-paper col-[2/3] pb-12 pt-2 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-14 lg:pt-8" />
+        <V4Faq v-reveal prefix="E" :items="faq" class="v4-paper col-[2/3] pb-12 pt-2 md:col-[2/7] lg:col-[3/7] lg:px-6 lg:pb-14 lg:pt-8" />
       </div>
     </section>
 

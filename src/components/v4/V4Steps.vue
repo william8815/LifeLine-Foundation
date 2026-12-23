@@ -2,6 +2,7 @@
 // 四步驟連線軌跡：桌機交錯排列並以淺藍折線相連，手機／平板改直列＋左側直線
 defineProps({
   steps: { type: Array, required: true }, // [{ code, title, desc, img?: { src, alt } }]
+  reveal: { type: Boolean, default: false }, // 捲動時依序出現、折線畫出
 })
 </script>
 
@@ -11,21 +12,27 @@ defineProps({
     <li
       v-for="(step, i) in steps"
       :key="step.code"
+      v-reveal="{ delay: i * 140, off: !reveal }"
       class="v4-node relative self-start"
       :class="i % 2 === 1 ? 'lg:mt-[150px]' : ''"
     >
       <span aria-hidden="true" class="absolute left-[-25px] top-6 h-2 w-2 bg-foundation-lightblue md:left-[-28px] lg:hidden" />
       <span class="v4-mono text-xs">{{ step.code }}</span>
-      <b class="font-serif text-[22px]">{{ step.title }}</b>
-      <span class="text-sm leading-[1.7]">{{ step.desc }}</span>
-      <img
-        v-if="step.img"
-        data-testid="step-img"
-        :src="step.img.src"
-        :alt="step.img.alt"
-        loading="lazy"
-        class="mt-2 block aspect-video w-full border lg:aspect-[4/3] border-foundation-blue bg-white object-cover"
-      />
+      <!-- 手機／平板：文字在左、96px 方形縮圖在右；桌機：文字下方大圖 -->
+      <div class="flex items-start gap-3 lg:flex-col lg:gap-1.5">
+        <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+          <b class="font-serif text-[22px]">{{ step.title }}</b>
+          <span class="text-sm leading-[1.7]">{{ step.desc }}</span>
+        </div>
+        <img
+          v-if="step.img"
+          data-testid="step-img"
+          :src="step.img.src"
+          :alt="step.img.alt"
+          loading="lazy"
+          class="block h-24 w-24 shrink-0 border border-foundation-blue bg-white object-cover lg:mt-2 lg:aspect-[4/3] lg:h-auto lg:w-full"
+        />
+      </div>
       <svg
         v-if="i < steps.length - 1"
         aria-hidden="true"

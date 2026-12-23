@@ -7,6 +7,8 @@ import V4CrossRow from '@/components/v4/V4CrossRow.vue'
 import V4Label from '@/components/v4/V4Label.vue'
 import V4Button from '@/components/v4/V4Button.vue'
 import V4Steps from '@/components/v4/V4Steps.vue'
+import V4GoLink from '@/components/v4/V4GoLink.vue'
+import V4CountUp from '@/components/v4/V4CountUp.vue'
 // images
 import imgHero from '@/assets/images/hero-banner.jpeg'
 import imgEmergency from '@/assets/images/services/emergency2_1.png'
@@ -16,6 +18,8 @@ import imgTrackingCn from '@/assets/images/services/tracking1_1_cn.png'
 import imgHomeCare from '@/assets/images/hero-banner2.jpg'
 
 const { t, tm, rt, locale } = useI18n()
+// 連結文字尾端的箭頭改由箭頭方塊表示
+const noArrow = (s) => String(s).replace(/\s*[→↓]\s*$/, '')
 // 協尋圖片內含文字，简体另有一張
 const trackingImg = computed(() => (locale.value === 'zh-TW' ? imgTracking : imgTrackingCn))
 
@@ -53,7 +57,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
 
 <template>
   <div class="v4-page">
-    <V4Guides />
+    <V4Guides animate />
 
     <!-- 01 主視覺 -->
     <section class="relative z-[1]" :aria-label="t('home.v4.hero_title')">
@@ -68,8 +72,9 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
           SHEET 01 — {{ t('home.v4.sheet') }} / HOME<span class="hidden sm:inline">　·　{{ t('home.v4.tagline') }}</span>
         </p>
         <h1 class="col-[2/3] m-0 mt-4 font-serif text-[58px] font-black leading-[1.1] tracking-[-.01em] md:col-[2/6] md:pl-4 md:text-[104px] lg:text-[clamp(120px,12.2vw,176px)]">
-          <span class="v4-paper">{{ t('home.v4.hero_title_1') }}</span><br />
-          <span class="v4-paper">{{ t('home.v4.hero_title_2a') }}</span><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t('home.v4.hero_title_2b') }}</span><span class="v4-paper">{{ t('home.v4.hero_title_2c') }}</span>
+          <!-- 載入時逐行由下往上揭露（純 CSS） -->
+          <span class="v4-line"><span class="v4-paper">{{ t('home.v4.hero_title_1') }}</span></span><br />
+          <span class="v4-line"><span style="--ld: 160ms"><span class="v4-paper">{{ t('home.v4.hero_title_2a') }}</span><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t('home.v4.hero_title_2b') }}</span><span class="v4-paper">{{ t('home.v4.hero_title_2c') }}</span></span></span>
         </h1>
         <p class="v4-paper col-[2/3] m-0 mt-6 text-base leading-[1.9] md:col-[3/5] md:mt-8 md:pl-4 md:text-lg">
           {{ t('home.v4.hero_desc') }}
@@ -79,9 +84,9 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
         </p>
         <div class="col-[2/3] mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:col-[3/6] md:pb-12 md:pl-4">
           <V4Button to="/service-risk-check" variant="blue" arrow class="w-full md:w-auto">{{ t('home.v4.hero_cta') }}</V4Button>
-          <a href="#services" class="v4-link v4-paper">{{ t('home.v4.hero_more') }}</a>
+          <V4GoLink href="#services">{{ noArrow(t('home.v4.hero_more')) }}</V4GoLink>
         </div>
-        <figure class="col-[2/-1] m-0 ml-[26%] mt-10 md:col-[6/8] md:row-[1/6] md:ml-0 md:mt-0">
+        <figure class="v4-fade-in col-[2/-1] m-0 ml-[26%] mt-10 md:col-[6/8] md:row-[1/6] md:ml-0 md:mt-0" style="--ld: 350ms">
           <img :src="imgHero" :alt="t('home.v4.hero_img_alt')" class="block h-[360px] w-full object-cover [object-position:58%_center] md:h-[560px] lg:h-[640px]" />
           <figcaption class="v4-mono v4-paper px-0 pb-6 pt-3 text-xs leading-[1.8] md:px-4">
             {{ t('home.v4.hero_fig') }}<br />{{ t('home.v4.hero_fig_2') }}
@@ -94,14 +99,14 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
     <section class="v4-sec" aria-labelledby="how-t">
       <V4CrossRow />
       <div class="v4-grid pb-12 pt-10 lg:min-h-[420px] lg:pb-0 lg:pt-0">
-        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 self-start md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-11">
+        <div v-reveal class="v4-paper col-[2/3] flex flex-col gap-3.5 self-start md:col-[2/7] lg:col-[2/3] lg:px-6 lg:pt-11">
           <V4Label index="02" :text="t('home.v4.how_label')" />
           <h2 id="how-t" class="m-0 font-serif text-[28px] font-black leading-[1.35] md:text-[30px]">
             {{ t('home.v4.how_title_1') }}<br class="hidden lg:block" />{{ t('home.v4.how_title_2') }}
           </h2>
           <p class="m-0 text-[15px] leading-[1.8]">{{ t('home.v4.how_desc') }}</p>
         </div>
-        <V4Steps class="col-[2/3] mt-8 md:col-[2/7] lg:col-[3/8] lg:mt-0 lg:pr-12" :steps="steps" />
+        <V4Steps reveal class="col-[2/3] mt-8 md:col-[2/7] lg:col-[3/8] lg:mt-0 lg:pr-12" :steps="steps" />
       </div>
     </section>
 
@@ -109,7 +114,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
     <section id="services" class="v4-sec v4-anchor" aria-labelledby="svc-t">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_33.3333%_25%_23.3333%]">
-        <div class="v4-paper col-[2/3] flex flex-col gap-3.5 pb-6 pt-10 lg:row-[1/3] lg:px-6 lg:pt-11">
+        <div v-reveal class="v4-paper col-[2/3] flex flex-col gap-3.5 pb-6 pt-10 lg:row-[1/3] lg:px-6 lg:pt-11">
           <V4Label index="03" :text="t('home.v4.svc_label')" />
           <h2 id="svc-t" class="m-0 font-serif text-[30px] font-black leading-[1.35] md:text-[34px]">
             {{ t('home.v4.svc_title_1') }}<br class="hidden lg:block" />{{ t('home.v4.svc_title_2') }}
@@ -117,7 +122,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
           <p class="m-0 text-[15px] leading-[1.8]">{{ t('home.v4.svc_desc') }}</p>
         </div>
 
-        <article class="group col-[2/3] flex flex-col gap-4 border-t border-foundation-gray bg-paper py-10 lg:col-[3/4] lg:row-[1/3] lg:px-8 lg:pt-11 lg:border-t-0 lg:pb-12">
+        <article v-reveal class="group col-[2/3] flex flex-col gap-4 border-t border-foundation-gray bg-paper py-10 lg:col-[3/4] lg:row-[1/3] lg:px-8 lg:pt-11 lg:border-t-0 lg:pb-12">
           <span class="v4-mono text-xs">S-01 / EMERGENCY · {{ t('home.v4.s1_tag') }}</span>
           <h3 class="m-0 font-serif text-[36px] font-black leading-[1.2] lg:text-[48px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s1_title') }}</span></h3>
           <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.s1_desc') }}</p>
@@ -126,36 +131,36 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
             <div class="v4-dim v4-mono"><span>{{ t('home.v4.s1_dim') }}</span></div>
           </div>
           <p class="v4-mono m-0 text-[13px] leading-[1.9]">{{ t('home.v4.s1_note_1') }}<br />{{ t('home.v4.s1_note_2') }}</p>
-          <RouterLink to="/service-emergency" class="v4-link self-start">{{ t('home.v4.s1_more') }}</RouterLink>
+          <V4GoLink to="/service-emergency" class="self-start">{{ noArrow(t('home.v4.s1_more')) }}</V4GoLink>
         </article>
 
-        <article class="group col-[2/3] flex border-t border-foundation-gray bg-paper lg:col-[4/6] lg:row-[1/2] lg:border-b lg:border-l lg:border-t-0">
+        <article v-reveal="{ delay: 120 }" class="group col-[2/3] flex border-t border-foundation-gray bg-paper lg:col-[4/6] lg:row-[1/2] lg:border-b lg:border-l lg:border-t-0">
           <img :src="imgFall" :alt="t('home.v4.s2_img_alt')" class="block w-[34%] shrink-0 border-r border-foundation-gray bg-white object-contain lg:min-h-[340px] lg:w-[300px]" />
           <div class="flex flex-1 flex-col gap-3.5 px-5 py-8 md:px-8 lg:pb-9 lg:pt-11">
             <span class="v4-mono text-xs">S-02 / FALL DETECTION · {{ t('home.v4.s2_tag') }}</span>
             <h3 class="m-0 font-serif text-[26px] font-black leading-[1.2] lg:text-[40px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s2_title') }}</span></h3>
             <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.s2_desc') }}</p>
             <p class="m-0 text-[15px] leading-[1.9]"><span class="v4-hl font-bold">{{ t('home.v4.s2_subsidy') }}</span>　{{ t('home.v4.s2_subsidy_desc') }}</p>
-            <RouterLink to="/service-fall-detection" class="v4-link self-start">{{ t('home.v4.s2_more') }}</RouterLink>
+            <V4GoLink to="/service-fall-detection" class="self-start">{{ noArrow(t('home.v4.s2_more')) }}</V4GoLink>
           </div>
         </article>
 
-        <article class="group col-[2/3] flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-9 lg:col-[4/5] lg:px-8 lg:row-[2/3] lg:border-l lg:border-r lg:border-t-0 lg:pb-11">
+        <article v-reveal="{ delay: 200 }" class="group col-[2/3] flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-9 lg:col-[4/5] lg:px-8 lg:row-[2/3] lg:border-l lg:border-r lg:border-t-0 lg:pb-11">
           <span class="v4-mono text-xs">S-03 / TRACKING · {{ t('home.v4.s3_tag') }}</span>
           <h3 class="m-0 font-serif text-[26px] font-black leading-[1.2] lg:text-[32px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s3_title') }}</span></h3>
           <img :src="trackingImg" :alt="t('home.v4.s3_img_alt')" class="block h-[200px] w-full bg-white object-contain" />
           <p class="m-0 text-[15px] leading-[1.85]">{{ t('home.v4.s3_desc') }}</p>
-          <RouterLink to="/service-tracking" class="v4-link self-start">{{ t('home.v4.s3_more') }}</RouterLink>
+          <V4GoLink to="/service-tracking" class="self-start">{{ noArrow(t('home.v4.s3_more')) }}</V4GoLink>
         </article>
 
-        <article class="col-[1/-1] flex flex-col bg-foundation-blue text-white md:col-[2/3] lg:col-[5/6] lg:row-[2/3]">
+        <article v-reveal="{ delay: 280 }" class="col-[1/-1] flex flex-col bg-foundation-blue text-white md:col-[2/3] lg:col-[5/6] lg:row-[2/3]">
           <img :src="imgHomeCare" :alt="t('home.v4.s4_img_alt')" class="block h-[200px] w-full object-cover" />
           <div class="flex flex-col gap-3 px-7 pb-10 pt-7">
             <div aria-hidden="true" class="flex items-center"><span class="h-2 w-2 bg-foundation-lightblue" /><span class="h-0.5 flex-1 bg-foundation-lightblue" /></div>
             <span class="v4-mono text-xs">S-04 / FOR CLINICS · {{ t('home.v4.s4_tag') }}</span>
             <h3 class="m-0 font-serif text-[32px] font-black leading-[1.2]">{{ t('home.v4.s4_title') }}</h3>
             <p class="m-0 text-[15px] leading-[1.85]">{{ t('home.v4.s4_desc') }}</p>
-            <RouterLink to="/service-home-care" class="v4-link self-start hover:text-foundation-blue">{{ t('home.v4.s4_more') }}</RouterLink>
+            <V4GoLink to="/service-home-care" inverse class="self-start">{{ noArrow(t('home.v4.s4_more')) }}</V4GoLink>
           </div>
         </article>
       </div>
@@ -165,7 +170,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
     <section class="v4-sec" aria-labelledby="num-t">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_minmax(0,1fr)_5%] lg:grid-cols-[5%_13.3334%_repeat(4,minmax(0,20.4167%))]">
-        <div class="v4-paper col-[2/4] flex flex-col gap-3.5 py-10 lg:col-[2/3] lg:row-[1/3] lg:px-6">
+        <div v-reveal class="v4-paper col-[2/4] flex flex-col gap-3.5 py-10 lg:col-[2/3] lg:row-[1/3] lg:px-6">
           <V4Label index="04" :text="t('home.v4.num_label')" />
           <h2 id="num-t" class="m-0 font-serif text-[28px] font-black leading-[1.4] md:text-[30px]">
             {{ t('home.v4.num_title_1') }}<br class="hidden lg:block" />{{ t('home.v4.num_title_2') }}<br class="hidden lg:block" />{{ t('home.v4.num_title_3') }}
@@ -174,14 +179,15 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
         <div
           v-for="(s, i) in stats"
           :key="s.value"
+          v-reveal="{ delay: i * 100 }"
           class="flex flex-col gap-2 border-t border-foundation-gray bg-paper py-7 lg:border-t-0 lg:px-6 lg:py-9"
           :class="STAT_CELLS[i]"
         >
           <span class="v4-mono text-xs">D-0{{ i + 1 }}</span>
-          <b class="font-serif text-[44px] font-bold leading-none md:text-[clamp(40px,5.2vw,80px)]">{{ s.value }}</b>
+          <b class="font-serif text-[44px] font-bold leading-none md:text-[clamp(40px,5.2vw,80px)]"><V4CountUp :value="s.value" /></b>
           <span class="text-base"><b>{{ s.unit }}</b>｜{{ s.label }}</span>
         </div>
-        <blockquote class="col-[2/4] m-0 flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-10 lg:col-[3/7] lg:pb-12 lg:pl-6 lg:pr-[72px]">
+        <blockquote v-reveal class="col-[2/4] m-0 flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-10 lg:col-[3/7] lg:pb-12 lg:pl-6 lg:pr-[72px]">
           <p class="m-0 font-serif text-[20px] font-bold leading-[1.85] md:text-[26px]">「<span class="v4-hl">{{ t('home.v4.quote_hl') }}</span>{{ t('home.v4.quote_rest') }}」</p>
           <span class="v4-mono text-[13px]">{{ t('home.v4.quote_src') }}</span>
         </blockquote>
@@ -192,7 +198,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
     <section id="donate" class="v4-sec" :aria-label="t('home.v4.donate_label')">
       <V4CrossRow />
       <div class="grid grid-cols-[28px_minmax(0,1fr)_16px] md:grid-cols-[5%_minmax(0,1fr)_5%] lg:grid-cols-[5%_46.6667%_48.3333%]">
-        <div class="col-[2/3] flex flex-col gap-5 bg-paper py-12 lg:pb-14 lg:pl-6 lg:pr-12">
+        <div v-reveal class="col-[2/3] flex flex-col gap-5 bg-paper py-12 lg:pb-14 lg:pl-6 lg:pr-12">
           <V4Label index="05" :text="t('home.v4.sos_label')" />
           <h2 class="m-0 font-serif text-[32px] font-black leading-[1.35] lg:text-[44px]">
             {{ t('home.v4.sos_title_1') }}<br />{{ t('home.v4.sos_title_2') }}
@@ -205,7 +211,7 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
             {{ t('home.v4.sos_desc') }}<RouterLink to="/service-risk-check" class="font-bold underline underline-offset-[5px]">{{ t('home.v4.sos_check') }}</RouterLink>
           </p>
         </div>
-        <div class="relative col-[2/3] flex flex-col gap-5 border-t border-foundation-gray bg-paper py-12 lg:col-[3/4] lg:border-l lg:border-t-0 lg:pb-14 lg:pl-10 lg:pr-[72px]">
+        <div v-reveal="{ delay: 150 }" class="relative col-[2/3] flex flex-col gap-5 border-t border-foundation-gray bg-paper py-12 lg:col-[3/4] lg:border-l lg:border-t-0 lg:pb-14 lg:pl-10 lg:pr-[72px]">
           <span aria-hidden="true" class="absolute left-[-1px] top-14 hidden h-[150px] w-0.5 bg-foundation-lightblue lg:block" />
           <span aria-hidden="true" class="absolute left-[-4px] top-[202px] hidden h-2 w-2 bg-foundation-lightblue lg:block" />
           <V4Label index="06" :text="t('home.v4.donate_label')" />
