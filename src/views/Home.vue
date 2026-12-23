@@ -76,19 +76,20 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
           <span class="v4-line"><span class="v4-paper">{{ t('home.v4.hero_title_1') }}</span></span><br />
           <span class="v4-line"><span style="--ld: 160ms"><span class="v4-paper">{{ t('home.v4.hero_title_2a') }}</span><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t('home.v4.hero_title_2b') }}</span><span class="v4-paper">{{ t('home.v4.hero_title_2c') }}</span></span></span>
         </h1>
-        <p class="v4-paper col-[2/3] m-0 mt-6 text-base leading-[1.9] md:col-[3/5] md:mt-8 md:pl-4 md:text-lg">
+        <p class="v4-paper col-[2/3] m-0 mt-6 text-base leading-[1.9] md:col-[2/6] md:mt-8 md:pl-4 md:text-lg lg:col-[3/5]">
           {{ t('home.v4.hero_desc') }}
         </p>
         <p aria-hidden="true" class="col-[5/6] m-0 mt-8 hidden items-center gap-2.5 self-start pl-4 lg:flex">
           <span class="h-px w-10 shrink-0 bg-foundation-blue" /><span class="v4-mono v4-paper text-[13px]">{{ t('home.v4.hero_note') }}</span>
         </p>
-        <div class="col-[2/3] mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:col-[3/6] md:pb-12 md:pl-4">
+        <div class="col-[2/3] mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:col-[2/6] md:pb-12 md:pl-4 lg:col-[3/6]">
           <V4Button to="/service-risk-check" variant="blue" arrow class="w-full md:w-auto">{{ t('home.v4.hero_cta') }}</V4Button>
           <V4GoLink href="#services">{{ noArrow(t('home.v4.hero_more')) }}</V4GoLink>
         </div>
-        <figure class="v4-fade-in col-[2/-1] m-0 ml-[26%] mt-10 md:col-[6/8] md:row-[1/6] md:ml-0 md:mt-0" style="--ld: 350ms">
-          <img :src="imgHero" :alt="t('home.v4.hero_img_alt')" class="block h-[360px] w-full object-cover [object-position:58%_center] md:h-[560px] lg:h-[640px]" />
-          <figcaption class="v4-mono v4-paper px-0 pb-6 pt-3 text-xs leading-[1.8] md:px-4">
+        <!-- 手機／平板：文字下方、與內容欄同寬（和各服務頁主視覺一致）；電腦：右側直幅 -->
+        <figure class="v4-fade-in col-[2/3] m-0 mt-10 md:col-[2/7] md:mt-0 lg:col-[6/8] lg:row-[1/6]" style="--ld: 350ms">
+          <img :src="imgHero" :alt="t('home.v4.hero_img_alt')" class="block h-[260px] w-full object-cover [object-position:58%_center] md:h-[420px] lg:h-[640px]" />
+          <figcaption class="v4-mono v4-paper px-0 pb-6 pt-3 text-xs leading-[1.8] lg:px-4">
             {{ t('home.v4.hero_fig') }}<br />{{ t('home.v4.hero_fig_2') }}
           </figcaption>
         </figure>
@@ -125,36 +126,37 @@ const donateMethods = computed(() => tm('home.v4.donate_methods').map((m) => rt(
         <article v-reveal class="group col-[2/3] flex flex-col gap-4 border-t border-foundation-gray bg-paper py-10 lg:col-[3/4] lg:row-[1/3] lg:px-8 lg:pt-11 lg:border-t-0 lg:pb-12">
           <span class="v4-mono text-xs">S-01 / EMERGENCY · {{ t('home.v4.s1_tag') }}</span>
           <h3 class="m-0 font-serif text-[36px] font-black leading-[1.2] lg:text-[48px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s1_title') }}</span></h3>
-          <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.s1_desc') }}</p>
           <div>
-            <img :src="imgEmergency" :alt="t('home.v4.s1_img_alt')" class="block h-[240px] w-full bg-black object-cover md:h-[360px]" />
+            <img :src="imgEmergency" :alt="t('home.v4.s1_img_alt')" class="block h-[220px] w-full bg-black object-cover md:h-[320px] lg:h-[360px]" />
             <div class="v4-dim v4-mono"><span>{{ t('home.v4.s1_dim') }}</span></div>
           </div>
+          <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.s1_desc') }}</p>
           <p class="v4-mono m-0 text-[13px] leading-[1.9]">{{ t('home.v4.s1_note_1') }}<br />{{ t('home.v4.s1_note_2') }}</p>
           <V4GoLink to="/service-emergency" class="self-start">{{ noArrow(t('home.v4.s1_more')) }}</V4GoLink>
         </article>
 
-        <article v-reveal="{ delay: 120 }" class="group col-[2/3] flex border-t border-foundation-gray bg-paper lg:col-[4/6] lg:row-[1/2] lg:border-b lg:border-l lg:border-t-0">
-          <img :src="imgFall" :alt="t('home.v4.s2_img_alt')" class="block w-[34%] shrink-0 border-r border-foundation-gray bg-white object-contain lg:min-h-[340px] lg:w-[300px]" />
-          <div class="flex flex-1 flex-col gap-3.5 px-5 py-8 md:px-8 lg:pb-9 lg:pt-11">
+        <article v-reveal="{ delay: 120 }" class="group col-[2/3] flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-9 lg:col-[4/6] lg:row-[1/2] lg:flex-row lg:gap-0 lg:border-b lg:border-l lg:border-t-0 lg:py-0">
+          <!-- 手機／平板：文字區用 contents 攤平，靠 order 排成 標題 → 圖 → 說明；電腦：左圖右文 -->
+          <img :src="imgFall" :alt="t('home.v4.s2_img_alt')" class="order-1 block h-[220px] w-full shrink-0 bg-white object-contain md:h-[320px] lg:order-none lg:h-auto lg:min-h-[340px] lg:w-[300px] lg:border-r lg:border-foundation-gray" />
+          <div class="contents lg:flex lg:flex-1 lg:flex-col lg:gap-3.5 lg:px-8 lg:pb-9 lg:pt-11">
             <span class="v4-mono text-xs">S-02 / FALL DETECTION · {{ t('home.v4.s2_tag') }}</span>
             <h3 class="m-0 font-serif text-[26px] font-black leading-[1.2] lg:text-[40px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s2_title') }}</span></h3>
-            <p class="m-0 text-base leading-[1.85]">{{ t('home.v4.s2_desc') }}</p>
-            <p class="m-0 text-[15px] leading-[1.9]"><span class="v4-hl font-bold">{{ t('home.v4.s2_subsidy') }}</span>　{{ t('home.v4.s2_subsidy_desc') }}</p>
-            <V4GoLink to="/service-fall-detection" class="self-start">{{ noArrow(t('home.v4.s2_more')) }}</V4GoLink>
+            <p class="order-2 m-0 text-base leading-[1.85] lg:order-none">{{ t('home.v4.s2_desc') }}</p>
+            <p class="order-2 m-0 text-[15px] leading-[1.9] lg:order-none"><span class="v4-hl font-bold">{{ t('home.v4.s2_subsidy') }}</span>　{{ t('home.v4.s2_subsidy_desc') }}</p>
+            <V4GoLink to="/service-fall-detection" class="order-2 self-start lg:order-none">{{ noArrow(t('home.v4.s2_more')) }}</V4GoLink>
           </div>
         </article>
 
         <article v-reveal="{ delay: 200 }" class="group col-[2/3] flex flex-col gap-3.5 border-t border-foundation-gray bg-paper py-9 lg:col-[4/5] lg:px-8 lg:row-[2/3] lg:border-l lg:border-r lg:border-t-0 lg:pb-11">
           <span class="v4-mono text-xs">S-03 / TRACKING · {{ t('home.v4.s3_tag') }}</span>
           <h3 class="m-0 font-serif text-[26px] font-black leading-[1.2] lg:text-[32px]"><span class="group-hover:bg-foundation-beige">{{ t('home.v4.s3_title') }}</span></h3>
-          <img :src="trackingImg" :alt="t('home.v4.s3_img_alt')" class="block h-[200px] w-full bg-white object-contain" />
+          <img :src="trackingImg" :alt="t('home.v4.s3_img_alt')" class="block h-[220px] w-full bg-white object-contain md:h-[320px] lg:h-[200px]" />
           <p class="m-0 text-[15px] leading-[1.85]">{{ t('home.v4.s3_desc') }}</p>
           <V4GoLink to="/service-tracking" class="self-start">{{ noArrow(t('home.v4.s3_more')) }}</V4GoLink>
         </article>
 
-        <article v-reveal="{ delay: 280 }" class="col-[1/-1] flex flex-col bg-foundation-blue text-white md:col-[2/3] lg:col-[5/6] lg:row-[2/3]">
-          <img :src="imgHomeCare" :alt="t('home.v4.s4_img_alt')" class="block h-[200px] w-full object-cover" />
+        <article v-reveal="{ delay: 280 }" class="col-[2/3] mb-10 flex flex-col bg-foundation-blue text-white lg:col-[5/6] lg:row-[2/3] lg:mb-0">
+          <img :src="imgHomeCare" :alt="t('home.v4.s4_img_alt')" class="block h-[220px] w-full object-cover md:h-[320px] lg:h-[200px]" />
           <div class="flex flex-col gap-3 px-7 pb-10 pt-7">
             <div aria-hidden="true" class="flex items-center"><span class="h-2 w-2 bg-foundation-lightblue" /><span class="h-0.5 flex-1 bg-foundation-lightblue" /></div>
             <span class="v4-mono text-xs">S-04 / FOR CLINICS · {{ t('home.v4.s4_tag') }}</span>

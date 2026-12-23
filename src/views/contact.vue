@@ -50,7 +50,7 @@ const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIC
           <span class="text-sm leading-[1.8] md:text-[15px]">{{ t(K + 'sub') }}</span>
         </div>
         <h1 id="ct-h1" class="v4-paper col-[2/3] m-0 self-start justify-self-start pb-12 pt-6 font-serif text-[48px] font-black leading-[1.12] md:text-[80px] lg:col-[3/4] lg:px-6 lg:pt-10 lg:text-[clamp(80px,7.8vw,112px)]">
-          <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span>
+          <span class="v4-line"><span>{{ t(K + 'title_1') }}</span></span><br /><span class="v4-line"><span style="--ld: 160ms">{{ t(K + 'title_2a') }}<span class="whitespace-nowrap"><span class="inline-block bg-foundation-beige px-[.04em] leading-none">{{ t(K + 'title_hl') }}</span>{{ t(K + 'title_2b') }}</span></span></span>
         </h1>
       </div>
     </section>
