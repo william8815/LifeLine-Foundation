@@ -1,4 +1,5 @@
 <script setup>
+import { FB_PAGE_URL } from '@/utils/news/postView'
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -43,7 +44,7 @@ const LINKS = [
 
 // 社群連結（沿用原站頁尾的網址）
 const SOCIAL = [
-  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100070009235861&locale=zh_TW' },
+  { name: 'Facebook', href: FB_PAGE_URL },
   { name: 'YouTube', href: 'https://www.youtube.com/@%E7%94%9F%E5%91%BD%E9%80%A3%E7%B7%9A%E5%9F%BA%E9%87%91%E6%9C%83-y3z' },
 ]
 </script>

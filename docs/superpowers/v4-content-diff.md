@@ -44,7 +44,7 @@
 - **新增**標籤篩選（取貼文 hashtag 出現最多的前 6 個）。
 - 標題取貼文第一行（去掉 hashtag 與網址，上限 60 字），列表最多顯示兩行。
 - 內頁：分享改為三個動作（系統分享、複製連結、在 Facebook 查看）；設計稿的「上一則／下一則」**未做**（內頁只抓單一貼文，沒有列表資料）。
-- 「前往／追蹤 Facebook 粉絲專頁」連結用 `https://www.facebook.com/211410289347262`（取自抓取程式的 PAGE_ID）。注意：原站頁尾的 Facebook 連結是另一個 ID（`profile.php?id=100070009235861`），頁尾已照原站放回。→ **請確認哪一個才是正確的粉專，兩處應統一**。
+- 「前往／追蹤 Facebook 粉絲專頁」連結與頁尾統一用 `https://www.facebook.com/profile.php?id=100070009235861&locale=zh_TW`（2026-12-23 使用者確認；共用 `FB_PAGE_URL`）。抓貼文用的 PAGE_ID `211410289347262` 不變。
 - Facebook 抓取程式、token、`formatFBNews` 均未更動。
 
 ### 成立緣起 `/about-origin`
